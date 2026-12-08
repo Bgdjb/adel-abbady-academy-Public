@@ -2,15 +2,53 @@
   "id": "/adel-abbady-academy-Public/",
   "name": "ADEL ABBADY ENGLISH ACADEMY",
   "short_name": "ADEL ACADEMY",
-  "description": "منصة أكاديمية لتعلّم اللغة الإنجليزية",
+  "description": "أكاديمية تفاعلية لتعلّم الإنجليزية والتدريب على المهارات الست",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/adel-abbady-academy-Public/",
+  "start_url": "/adel-abbady-academy-Public/?source=pwa",
   "scope": "/adel-abbady-academy-Public/",
   "display": "standalone",
-  "background_color": "#f5f7fb",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#101c35",
   "theme_color": "#101c35",
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    {"src": "/adel-abbady-academy-Public/academy-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {
+      "src": "/adel-abbady-academy-Public/academy-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "معمل الإنجليزي",
+      "short_name": "التدريب",
+      "url": "/adel-abbady-academy-Public/?tab=practice",
+      "icons": [
+        {
+          "src": "/adel-abbady-academy-Public/academy-icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "الكورسات",
+      "short_name": "الكورسات",
+      "url": "/adel-abbady-academy-Public/?tab=courses",
+      "icons": [
+        {
+          "src": "/adel-abbady-academy-Public/academy-icon.svg",
+          "sizes": "any"
+        }
+      ]
+    }
   ]
 }
