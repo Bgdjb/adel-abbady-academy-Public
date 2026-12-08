@@ -1,4 +1,4 @@
-import{useEffect,useState}from'react';import{supabase,configured}from'./lib/supabase';import{BookOpen,GraduationCap,Users,ClipboardList,ChartNoAxesCombined,Settings,LogOut,Plus,ArrowRight,Menu,ShieldCheck,PlayCircle,CalendarDays,Globe,LockKeyhole,Library,Headphones,PenLine,Brain,Search,CheckCircle2,Clock3}from'lucide-react';
+import type React from 'react';import{useEffect,useState}from'react';import{supabase,configured}from'./lib/supabase';import{BookOpen,GraduationCap,Users,ClipboardList,ChartNoAxesCombined,Settings,LogOut,Plus,ArrowRight,Menu,ShieldCheck,PlayCircle,CalendarDays,Globe,LockKeyhole,Library,Headphones,PenLine,Brain,Search,CheckCircle2,Clock3}from'lucide-react';
 type Profile={id:string;full_name:string;academy_role:'admin'|'teacher'|'student'|'parent';phone?:string|null};
 type Course={id:string;title:string;description?:string;grade_level?:string;cefr_level?:string;published:boolean};
 type Assignment={id:string;title:string;instructions?:string;due_at?:string;max_score:number;course_id:string};
