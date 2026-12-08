@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useState} from 'react';
-import type {ReactNode} from 'react';
+import type {ReactNode,CSSProperties} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {BookOpen,Plus,PlayCircle,ClipboardList,CalendarCheck,Save,ChevronDown,ChevronUp,Search,GraduationCap} from 'lucide-react';
 type Profile={id:string;full_name:string;academy_role:'admin'|'teacher'|'student'|'parent'};
@@ -11,8 +11,8 @@ type Assignment={id:string;course_id:string;title:string;instructions:string|nul
 type Submission={id:string;assignment_id:string;student_id:string;answer_text:string|null;score:number|null;teacher_feedback:string|null;submitted_at:string};
 const labels:Record<string,string>={grammar:'القواعد',vocabulary:'المفردات',reading:'القراءة',writing:'الكتابة',listening:'الاستماع',speaking:'المحادثة'};
 const types:Record<string,string>={video:'فيديو',text:'شرح نصي',audio:'صوت',live:'حصة مباشرة',file:'ملف'};
-const input:React.CSSProperties={width:'100%',padding:11,border:'1px solid #dfe6f0',borderRadius:9,font:'inherit',fontSize:12};
-const label:React.CSSProperties={display:'grid',gap:6,fontSize:12,fontWeight:700,color:'#52627e'};
+const input:CSSProperties={width:'100%',padding:11,border:'1px solid #dfe6f0',borderRadius:9,font:'inherit',fontSize:12};
+const label:CSSProperties={display:'grid',gap:6,fontSize:12,fontWeight:700,color:'#52627e'};
 export default function AcademyWorkspace({tab,profile,supabase,onMessage,onError}:Props){
  const role=profile?.academy_role||'student',staff=role==='teacher'||role==='admin';
  const [courses,setCourses]=useState<Course[]>([]),[units,setUnits]=useState<Unit[]>([]),[lessons,setLessons]=useState<Lesson[]>([]),[assignments,setAssignments]=useState<Assignment[]>([]),[submissions,setSubmissions]=useState<Submission[]>([]),[students,setStudents]=useState<any[]>([]),[questions,setQuestions]=useState<any[]>([]),[attendance,setAttendance]=useState<any[]>([]),[parents,setParents]=useState<any[]>([]);
