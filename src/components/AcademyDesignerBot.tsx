@@ -85,7 +85,7 @@ export default function AcademyDesignerBot() {
       <aside className="designer-side">
         <b><Sparkles size={16}/> ابدأ من هنا</b>
         <p>اختار مجال، أو اكتب فكرتك بطريقتك.</p>
-        {suggestions.map((s,i)=><button key={s} className="designer-suggestion" onClick={()=>send(s)}>{[Palette,BookOpen,ClipboardCheck,Users,ShieldCheck,Sparkles][i]({size:16})}<span>{s}</span></button>)}
+        {suggestions.map((s,i)=>{const SuggestionIcon=[Palette,BookOpen,ClipboardCheck,Users,ShieldCheck,Sparkles][i];return <button key={s} className="designer-suggestion" onClick={()=>send(s)}><SuggestionIcon size={16}/><span>{s}</span></button>;})}
       </aside>
       <div className="designer-chat">
         <div className="designer-messages" aria-live="polite">
