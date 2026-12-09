@@ -11,6 +11,7 @@ type Assignment={id:string;course_id:string;title:string;instructions:string|nul
 type Submission={id:string;assignment_id:string;student_id:string;answer_text:string|null;file_path:string|null;score:number|null;teacher_feedback:string|null;submitted_at:string};
 const labels:Record<string,string>={grammar:'القواعد',vocabulary:'المفردات',reading:'القراءة',writing:'الكتابة',listening:'الاستماع',speaking:'المحادثة'};
 const types:Record<string,string>={video:'فيديو',text:'شرح نصي',audio:'صوت',live:'حصة مباشرة',file:'ملف'};
+const statusNames:Record<string,string>={pending:'قيد الانتظار',paid:'مدفوع',partial:'مدفوع جزئيًا',waived:'معفى',present:'حاضر',absent:'غائب',late:'متأخر',excused:'بعذر'};
 const input:CSSProperties={width:'100%',padding:11,border:'1px solid #dfe6f0',borderRadius:9,font:'inherit',fontSize:12};
 const label:CSSProperties={display:'grid',gap:6,fontSize:12,fontWeight:700,color:'#52627e'};
 export default function AcademyWorkspace({tab,profile,supabase,onMessage,onError}:Props){
@@ -101,7 +102,7 @@ function ParentCard({id,supabase}:{id:string;supabase:SupabaseClient}){
   <div className="ws-metrics">{progress.map(p=><Metric key={p.skill} title={labels[p.skill]||p.skill} value={Math.round(Number(p.mastery_percent))}/>)}</div>
   <h4>الواجبات القادمة</h4>{tasks.length?tasks.map(t=><div className="ws-row" key={t.id}><span><b>{t.title}</b><small>{t.due_at?new Date(t.due_at).toLocaleString('ar-EG'):'بدون موعد محدد'}</small></span><b>{t.max_score} درجة</b></div>):<p className="muted">لا توجد واجبات منشورة للكورسات المسجل بها الطالب حاليًا.</p>}
   <h4>النتائج والتصحيح</h4>{scores.length?scores.map(s=><div className="ws-row" key={s.id}><span>{new Date(s.submitted_at).toLocaleDateString('ar-EG')} · {s.teacher_feedback||'لا توجد ملاحظات'}</span><b>{s.score===null?'قيد التصحيح':s.score}</b></div>):<p className="muted">لا توجد تسليمات مسجلة حتى الآن.</p>}
-  <h4>الحضور</h4>{attendance.length?attendance.map(a=><div className="ws-row" key={a.id}><span>{new Date(a.session_at).toLocaleDateString('ar-EG')}</span><b>{statusName[a.status]||a.status}</b></div>):<p className="muted">لا توجد سجلات حضور بعد.</p>}
-  <h4>الرسوم والمدفوعات</h4><div className="ws-metrics"><Metric title="إجمالي المدفوع" value={money}/><Metric title="عدد العمليات" value={payments.length}/></div>{payments.map(p=><div className="ws-row" key={p.id}><span>{new Date(p.created_at).toLocaleDateString('ar-EG')} · {p.note||'رسوم دراسية'}</span><b>{Number(p.amount).toFixed(2)} {p.currency} · {statusName[p.status]||p.status}</b></div>)}
+  <h4>الحضور</h4>{attendance.length?attendance.map(a=><div className="ws-row" key={a.id}><span>{new Date(a.session_at).toLocaleDateString('ar-EG')}</span><b>{statusNames[a.status]||a.status}</b></div>):<p className="muted">لا توجد سجلات حضور بعد.</p>}
+  <h4>الرسوم والمدفوعات</h4><div className="ws-metrics"><Metric title="إجمالي المدفوع" value={money}/><Metric title="عدد العمليات" value={payments.length}/></div>{payments.map(p=><div className="ws-row" key={p.id}><span>{new Date(p.created_at).toLocaleDateString('ar-EG')} · {p.note||'رسوم دراسية'}</span><b>{Number(p.amount).toFixed(2)} {p.currency} · {statusNames[p.status]||p.status}</b></div>)}
  </div>
 }
