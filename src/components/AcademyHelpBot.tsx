@@ -1,26 +1,51 @@
-import {useMemo,useState} from 'react';
-import {Bot,Send,BookOpen,ClipboardCheck,Download,UploadCloud,Search,X,ArrowLeft,HelpCircle} from 'lucide-react';
-type Props={role:string;onNavigate:(tab:string)=>void};
+import {useEffect,useMemo,useState} from 'react';
+import type {FormEvent} from 'react';
+import type {SupabaseClient} from '@supabase/supabase-js';
+import {Bot,Send,Search,X,ArrowLeft,HelpCircle,LifeBuoy,AlertTriangle,CheckCircle2} from 'lucide-react';
+type Props={role:string;onNavigate:(tab:string)=>void;supabase:SupabaseClient;userId:string};
 const faq=[
  {q:'ألاقي كورساتي فين؟',a:'افتح «دروسي» من قائمة التعلّم. هتظهر الكورسات المرتبط بها حسابك واللي تم تفعيل التحاقك فيها.',tab:'my-learning',label:'افتح دروسي'},
  {q:'أنزّل الكتاب أو ملف PDF إزاي؟',a:'افتح «كتبي وملفاتي»، اختار الكورس ثم المورد المطلوب. استخدم زر فتح أو تنزيل الموجود بجوار الملف حسب نوعه.',tab:'library',label:'افتح مكتبتي'},
  {q:'أسلّم الواجب إزاي؟',a:'افتح «واجباتي»، اختار الواجب، اقرأ التعليمات وارفع أو اكتب إجابتك ثم اضغط تسليم. راجع حالة التسليم بعد ذلك.',tab:'my-assignments',label:'افتح واجباتي'},
- {q:'الاختبار أو الدرجة مش ظاهرين؟',a:'تأكد إنك داخل بالحساب الصحيح وإن الكورس مفعّل. لو المشكلة مستمرة ابعت اسم الكورس للمدرس أو الإدارة.',tab:'exams',label:'افتح اختباراتي'},
+ {q:'الاختبار أو الدرجة مش ظاهرين؟',a:'تأكد إنك داخل بالحساب الصحيح وإن الكورس مفعّل. افتح الاختبارات من جديد، ولو استمرت المشكلة أرسل بلاغًا من تبويب «الإبلاغ عن مشكلة».',tab:'exams',label:'افتح اختباراتي'},
  {q:'إزاي أتابع تقدمي؟',a:'الرئيسية تعرض ملخصًا، و«إنجازاتي» تعرض النقاط والمهام المكتملة، و«خطتي اليومية» لتنظيم المذاكرة.',tab:'achievements',label:'شوف إنجازاتي'},
  {q:'نسيت كلمة المرور؟',a:'سجّل الخروج وافتح شاشة الدخول، ثم اضغط «نسيت كلمة المرور؟» واكتب بريد حسابك.',tab:'overview',label:'العودة للرئيسية'}
 ];
-export default function AcademyHelpBot({role,onNavigate}:Props){
+const diagnostics=[
+ {keys:['تسجيل','دخول','login','password','كلمة المرور'],title:'مشكلة تسجيل الدخول',steps:['تأكد من البريد المكتوب وعدم وجود مسافات.','تأكد من اتصال الإنترنت ثم حدّث الصفحة.','استخدم «نسيت كلمة المرور؟» إذا كانت كلمة المرور غير مقبولة.']},
+ {keys:['واجب','تسليم','رفع','ملف','upload'],title:'مشكلة الواجب أو رفع الملف',steps:['تأكد أنك داخل بالحساب المسجل في الكورس.','جرّب ملف PDF أو صورة JPG/PNG بحجم أقل.','افتح «واجباتي» مرة أخرى وتحقق من حالة التسليم قبل إعادة المحاولة.']},
+ {keys:['امتحان','اختبار','درجة','نتيجة','quiz'],title:'مشكلة الاختبار أو النتيجة',steps:['تأكد أن الكورس مفعّل لحسابك.','حدّث الصفحة وتأكد من اكتمال إرسال الاختبار.','لا تعِد الاختبار إذا ظهرت رسالة نجاح التسليم؛ أرسل بلاغًا لمراجعة السجل.']},
+ {keys:['صفحة بيضاء','أبيض','تحميل','بطء','لا يعمل','مش شغال','مشكلة'],title:'مشكلة في فتح المنصة',steps:['حدّث الصفحة تحديثًا كاملًا.','جرّب فتح المنصة في Chrome وتأكد من تحديث المتصفح.','إذا استمرت المشكلة، أرسل اسم الصفحة ورسالة الخطأ كما ظهرت.']}
+];
+export default function AcademyHelpBot({role,onNavigate,supabase,userId}:Props){
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[selected,setSelected]=useState<(typeof faq)[number]|null>(null);
+ const [category,setCategory]=useState('technical'),[issueTitle,setIssueTitle]=useState(''),[issueDetails,setIssueDetails]=useState(''),[sending,setSending]=useState(false),[sent,setSent]=useState(false),[tickets,setTickets]=useState<any[]>([]),[ticketError,setTicketError]=useState('');
  const results=useMemo(()=>faq.filter(x=>(x.q+' '+x.a).toLowerCase().includes(query.trim().toLowerCase())),[query]);
+ const diagnosis=useMemo(()=>{const q=(query+' '+issueTitle+' '+issueDetails).toLowerCase();return diagnostics.find(d=>d.keys.some(k=>q.includes(k)))||null},[query,issueTitle,issueDetails]);
+ async function loadTickets(){const r=await supabase.from('academy_support_tickets').select('id,title,status,created_at,diagnosis,resolution').eq('student_id',userId).order('created_at',{ascending:false}).limit(5);if(!r.error)setTickets(r.data||[])}
+ useEffect(()=>{if(open&&userId)loadTickets()},[open,userId]);
+ async function submitTicket(e:FormEvent){e.preventDefault();if(!issueTitle.trim()||issueDetails.trim().length<5){setTicketError('اكتب عنوان المشكلة وتفاصيل لا تقل عن 5 أحرف.');return}setSending(true);setTicketError('');const r=await supabase.from('academy_support_tickets').insert({student_id:userId,category,title:issueTitle.trim(),description:issueDetails.trim(),page_key:new URLSearchParams(window.location.search).get('tab')||'overview',error_code:diagnosis?.title||null,browser_info:{userAgent:navigator.userAgent,language:navigator.language,platform:navigator.platform}});setSending(false);if(r.error){setTicketError('تعذر إرسال البلاغ: '+r.error.message);return}setSent(true);setIssueTitle('');setIssueDetails('');loadTickets()}
  if(role!=='student')return null;
  return <div className="academy-helpbot">
   {open&&<section className="helpbot-panel" aria-label="مساعد الطالب">
-   <header><div className="helpbot-avatar"><Bot size={20}/></div><div><b>مساعد الأكاديمية</b><small>إرشاد سريع للطالب · إجابات جاهزة</small></div><button onClick={()=>setOpen(false)} aria-label="إغلاق"><X size={18}/></button></header>
-   <div className="helpbot-welcome"><b>أهلاً بيك! 👋</b><p>اختار سؤالك أو ابحث عن اللي محتاجه، وأنا أوصلك للمكان المناسب.</p></div>
-   <label className="helpbot-search"><Search size={16}/><input value={query} onChange={e=>{setQuery(e.target.value);setSelected(null)}} placeholder="اكتب سؤالك هنا..."/></label>
-   <div className="helpbot-questions">{results.map(item=><button key={item.q} onClick={()=>setSelected(item)}>{item.q}<ArrowLeft size={14}/></button>)}{!results.length&&<p>مش لاقي إجابة مطابقة. جرّب كلمات أبسط أو تواصل مع المدرس.</p>}</div>
+   <header><div className="helpbot-avatar"><Bot size={20}/></div><div><b>مساعد الأكاديمية</b><small>إرشاد وتشخيص مبدئي وبلاغات الدعم</small></div><button onClick={()=>setOpen(false)} aria-label="إغلاق"><X size={18}/></button></header>
+   <div className="helpbot-welcome"><b>أهلاً بيك! 👋</b><p>اكتب اللي واقف معاك، أو اختار سؤالًا. هعرض خطوات مساعدة أولية، وتقدر تبعت بلاغًا للإدارة.</p></div>
+   <label className="helpbot-search"><Search size={16}/><input value={query} onChange={e=>{setQuery(e.target.value);setSelected(null)}} placeholder="اكتب سؤالك أو وصف المشكلة..."/></label>
+   {diagnosis&&<div className="helpbot-diagnosis"><span><AlertTriangle size={15}/> تشخيص مبدئي: {diagnosis.title}</span><ol>{diagnosis.steps.map(step=><li key={step}>{step}</li>)}</ol><small>دي خطوات إرشادية وليست فحصًا مباشرًا لجهازك أو حسابك.</small></div>}
+   <div className="helpbot-questions">{results.map(item=><button key={item.q} onClick={()=>setSelected(item)}>{item.q}<ArrowLeft size={14}/></button>)}{!results.length&&<p>مش لاقي إجابة جاهزة. اكتب تفاصيل المشكلة في نموذج البلاغ.</p>}</div>
    {selected&&<div className="helpbot-answer"><span><HelpCircle size={14}/> الإجابة</span><p>{selected.a}</p><button onClick={()=>{onNavigate(selected.tab);setOpen(false);setSelected(null)}}>{selected.label}<ArrowLeft size={14}/></button></div>}
-   <footer>المساعد الحالي يوجّهك بإجابات الأكاديمية المعتمدة، ولا يغيّر درجاتك أو بيانات حسابك.</footer>
+   <details className="helpbot-report" open={!!query&&!!diagnosis}>
+    <summary><LifeBuoy size={16}/> الإبلاغ عن مشكلة ومتابعتها</summary>
+    <form onSubmit={submitTicket}>
+     <label>نوع المشكلة<select value={category} onChange={e=>setCategory(e.target.value)}><option value="technical">مشكلة تقنية</option><option value="account">الحساب وتسجيل الدخول</option><option value="course">الكورسات والدروس</option><option value="assignment">الواجبات والتسليم</option><option value="exam">الاختبارات والنتائج</option><option value="other">أخرى</option></select></label>
+     <label>عنوان المشكلة<input required minLength={3} value={issueTitle} onChange={e=>setIssueTitle(e.target.value)} placeholder="مثال: الاختبار لا يفتح"/></label>
+     <label>اشرح اللي حصل<textarea required minLength={5} maxLength={4000} value={issueDetails} onChange={e=>setIssueDetails(e.target.value)} placeholder="اكتب الخطوات ورسالة الخطأ إن ظهرت..."/></label>
+     {ticketError&&<p className="helpbot-error">{ticketError}</p>}{sent&&<p className="helpbot-success"><CheckCircle2 size={14}/> تم إرسال البلاغ. تقدر تتابع حالته هنا.</p>}
+     <button className="helpbot-submit" disabled={sending}><Send size={14}/>{sending?'جارٍ الإرسال...':'إرسال البلاغ للدعم'}</button>
+    </form>
+   </details>
+   {tickets.length>0&&<div className="helpbot-tickets"><b>بلاغاتك الأخيرة</b>{tickets.map(t=><div key={t.id}><span>{t.title}</span><small>{t.status==='open'?'مفتوح':t.status==='in_progress'?'قيد المتابعة':t.status==='resolved'?'تم الحل':'مغلق'} · {new Date(t.created_at).toLocaleDateString('ar-EG')}</small>{t.resolution&&<p>{t.resolution}</p>}</div>)}</div>}
+   <footer>المساعد يعرض إرشادات مبدئية ويحفظ البلاغات. التشخيص الذكي التلقائي يحتاج ربط محرك AI آمن من جهة الخادم، ولم يتم تفعيله بعد.</footer>
   </section>}
   <button className="helpbot-launcher" onClick={()=>setOpen(v=>!v)} aria-label={open?'إغلاق مساعد الأكاديمية':'افتح مساعد الأكاديمية'}>{open?<X size={23}/>:<><Bot size={23}/><span>اسأل المساعد</span></>}</button>
  </div>
