@@ -392,3 +392,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .focus-timer{display:grid;align-content:center;justify-items:center;background:radial-gradient(circle at 50% 10%,#e4f6ef,#f8fbf9 70%);text-align:center}.timer-label{display:flex;align-items:center;gap:6px;color:#277b79;font-size:11px;font-weight:800}.timer-clock{font:900 clamp(35px,5vw,48px) Manrope;letter-spacing:2px;color:#153f48;margin:9px 0}.timer-presets{display:flex;gap:6px}.timer-presets button{border:1px solid #d8e9e2;border-radius:8px;background:#fff;color:#587774;padding:6px 10px;font-size:10px}.timer-presets button.selected{background:#d8f0e8;border-color:#9dd4c3;color:#087f83;font-weight:800}.timer-actions{display:flex;gap:7px;width:100%;margin:11px 0 8px}.timer-start{flex:1;border:0;border-radius:9px;background:#0b7f83;color:white;padding:10px;font-size:11px;font-weight:800}.timer-reset{border:1px solid #d9e8e2;border-radius:9px;background:#fff;color:#66817c;padding:9px 12px}.focus-timer>small{display:flex;align-items:center;gap:5px;color:#80958e;font-size:9px}
 .focus-footer{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:10px;background:#fff8e9;color:#87662e;font-size:10px;line-height:1.7}.focus-footer svg{flex:0 0 auto}
 @media(max-width:760px){.focus-center{padding:14px}.focus-layout{grid-template-columns:1fr}.focus-timer{padding:18px}.focus-head h3{font-size:15px}.focus-score{width:58px;height:58px;flex-basis:58px;border-radius:18px}}
+
+
+.ai-department-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 16px}
+.ai-department-tabs button{border:1px solid var(--academy-line,#dce8e5);background:var(--surface,#fff);color:inherit;border-radius:12px;padding:11px 16px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.ai-department-tabs button:hover{transform:translateY(-2px)}
+.ai-department-tabs button.selected{background:var(--academy-soft,#e9f5f2);border-color:var(--academy-accent,#168b7b);color:var(--academy-accent,#168b7b)}
+.ai-agent-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+@media(max-width:560px){.ai-department-tabs{display:grid;grid-template-columns:1fr}.ai-department-tabs button{width:100%}}
