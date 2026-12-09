@@ -26,3 +26,15 @@ test('service worker never handles cross-origin requests or non-GET requests', (
   assert.match(worker, /url\.origin\s*!==\s*self\.location\.origin/);
   assert.match(worker, /Auth and database requests are never cached/);
 });
+
+test('registered clients check for updates on startup and when returning to the app', () => {
+  assert.match(main, /registration\.update\(\)/);
+  assert.match(main, /window\.addEventListener\('focus'/);
+  assert.match(main, /document\.addEventListener\('visibilitychange'/);
+});
+
+test('existing installed clients reload once after a new worker takes control', () => {
+  assert.match(main, /navigator\.serviceWorker\.addEventListener\('controllerchange'/);
+  assert.match(main, /hadController/);
+  assert.match(main, /window\.location\.reload\(\)/);
+});

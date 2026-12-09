@@ -42,6 +42,33 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register(serviceWorkerUrl, {
       scope: baseUrl,
       updateViaCache: 'none',
+    }).then((registration) => {
+      // Check immediately, then whenever an installed app returns to the foreground.
+      // The browser downloads and installs a changed worker in the background.
+      const checkForUpdate = () => {
+        if (navigator.onLine) {
+          void registration.update().catch((error: unknown) => {
+            console.warn('Academy update check will retry later:', error);
+          });
+        }
+      };
+
+      checkForUpdate();
+      window.addEventListener('focus', checkForUpdate);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForUpdate();
+      });
+
+      // Do not reload on first install. Reload existing tabs once when a new
+      // worker takes control so every open client starts using the same release.
+      let hadController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController) {
+          window.location.reload();
+          return;
+        }
+        hadController = true;
+      });
     }).catch((error: unknown) => {
       console.error('Academy offline support could not be enabled:', error);
     });
