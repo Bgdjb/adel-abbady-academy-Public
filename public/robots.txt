@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bgdjb.github.io/adel-abbady-academy-Public/sitemap.xml
