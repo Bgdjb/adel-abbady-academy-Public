@@ -620,6 +620,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-item{transition:background .16s ease,color .16s ease,transform .16s ease}
 .nav-item:active{transform:scale(.985)}
 @media(max-width:700px){
+ .side-edge-toggle{display:grid}
  .app.sidebar-collapsed .sidebar{width:280px;padding:18px 17px 14px}
  .app.sidebar-collapsed .brand{justify-content:flex-start;padding:0 8px 22px}
  .app.sidebar-collapsed .brand>div:nth-child(2),.app.sidebar-collapsed .nav-search,.app.sidebar-collapsed .nav-group .side-label,.app.sidebar-collapsed .nav-item span,.app.sidebar-collapsed .nav-item i,.app.sidebar-collapsed .help-card b,.app.sidebar-collapsed .help-card small{display:initial}
