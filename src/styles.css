@@ -796,3 +796,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 [data-theme="dark"] .support-ticket>p{background:#1a3539;color:#e0eeea}
 [data-theme="dark"] .support-ticket-fields select,[data-theme="dark"] .support-ticket-fields textarea{background:#10252c;border-color:#345058;color:#e2eeea}
 @media(max-width:600px){.support-inbox-hero{align-items:flex-start;flex-direction:column}.support-ticket-fields{grid-template-columns:1fr}.support-ticket-fields label:first-child{grid-column:auto}.support-ticket-top{flex-direction:column}}
+
+
+/* ADEL visual identity refinement: editorial teal, warm gold and lighter navigation rhythm */
+.app .sidebar{background:radial-gradient(ellipse at 10% 8%,#1b5961 0%,transparent 37%),linear-gradient(160deg,#102c3a 0%,#102632 58%,#0c202b 100%)}
+.app .brand{border-bottom-color:#d4b36a35}
+.app .brand-mark{background:linear-gradient(145deg,#1aa99c,#0e706d);border:1px solid #e0c37b70}
+.app .nav-group{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border-color:#d8e8e51a}
+.app .nav-group-toggle{color:#d6c28f;letter-spacing:.8px}
+.app .nav-group-toggle span{background:#d9bd7540;color:#f3d992}
+.app .nav-item{border-radius:12px;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.app .nav-item.active{background:linear-gradient(105deg,#0e827b,#166e79 72%,#315c70);border-color:#d9c17d88;box-shadow:0 9px 22px #071a2c66,inset 0 1px #ffffff45}
+.app .nav-item.active:before{background:#e7c878;box-shadow:0 0 13px #e7c878aa}
+.app .nav-item.active>svg{color:#f5df9c;background:#ffffff1d}
+.app .nav-item:hover{border-color:#d8c17b45}
+.app .topbar{border-color:#d7c58b55;box-shadow:0 8px 25px #173a4410}
+.app .topbar .eyebrow{color:#9a7a3e}
+.app .content{animation:adelContentIn .24s ease-out}
+@keyframes adelContentIn{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+[data-theme="dark"] .app .topbar{border-color:#4d6260}
+[data-theme="dark"] .app .topbar .eyebrow{color:#d8c48e}
+.workspace-persistent-host{min-width:0}
+.student-contact-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(150px,1fr) minmax(150px,1fr) auto;align-items:end;gap:12px;margin:16px 0;padding:17px;border:1px solid #d8e7e2;border-radius:17px;background:linear-gradient(115deg,#f3faf7,#fff9eb)}
+.student-contact-card h3{margin:4px 0;color:#17434a;font-size:15px}
+.student-contact-card p{margin:0;color:#6d8280;font-size:10px;line-height:1.7}
+.student-contact-card label{display:grid;gap:6px;color:#456568;font-size:10px;font-weight:800}
+.student-contact-card input{width:100%;min-width:0;padding:10px;border:1px solid #d6e4df;border-radius:10px;background:#fff;color:#173b43;font:inherit;font-size:12px}
+.student-contact-card button{white-space:nowrap}
+.grade-whatsapp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0 12px}
+.grade-whatsapp-actions a{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid #b8dfce;border-radius:10px;background:#e8f8ef;color:#08794b;text-decoration:none;font-size:10px;font-weight:900;transition:transform .16s ease,box-shadow .16s ease}
+.grade-whatsapp-actions a:hover{transform:translateY(-1px);box-shadow:0 6px 15px #0a8a5520}
+.grade-whatsapp-actions small{font-size:9px;color:#9a7540}
+[data-theme="dark"] .student-contact-card{background:linear-gradient(115deg,#16353a,#2d3028);border-color:#36514f}
+[data-theme="dark"] .student-contact-card h3{color:#e1efea}
+[data-theme="dark"] .student-contact-card p,[data-theme="dark"] .student-contact-card label{color:#b6ceca}
+[data-theme="dark"] .student-contact-card input{background:#0f252b;border-color:#3a5758;color:#e6f0eb}
+[data-theme="dark"] .grade-whatsapp-actions a{background:#143c30;border-color:#28694e;color:#b5efd0}
+@media(max-width:900px){.student-contact-card{grid-template-columns:1fr 1fr}.student-contact-card>div:first-child{grid-column:1/-1}.student-contact-card button{grid-column:1/-1}}
+@media(max-width:520px){.student-contact-card{grid-template-columns:1fr}.student-contact-card>div:first-child,.student-contact-card button{grid-column:auto}.grade-whatsapp-actions{align-items:stretch}.grade-whatsapp-actions a{flex:1}}
