@@ -217,3 +217,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .drive-share-help a{width:max-content;color:var(--accent,#2864e8);font-weight:800;text-decoration:none}
 
 .course-price{font-size:.92rem;color:var(--accent,#8b6b2f);font-weight:800;white-space:nowrap}.course-foot{flex-wrap:wrap;align-items:center;gap:.65rem}.course-foot .text-btn{font-size:.85rem}
+
+.course-pricing{display:grid;gap:2px;min-width:74px}.course-pricing del{font-size:10px;color:#929db0}.course-pricing small{font-size:9px;color:#16804a}.course-price{font-size:12px;color:#1c355d}.course-foot{flex-wrap:wrap;row-gap:9px}.course-foot>*{max-width:100%}
