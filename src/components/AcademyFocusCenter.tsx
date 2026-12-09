@@ -7,15 +7,15 @@ const presets=[{title:'مراجعة درس اليوم',minutes:20},{title:'حل 
 export default function AcademyFocusCenter({studentId}:Props){
  const key='adel-focus-v1-'+studentId;
  const today=new Date().toLocaleDateString('en-CA');
- const [tasks,setTasks]=useState<Task[]>([]),[draft,setDraft]=useState(''),[minutes,setMinutes]=useState(20),[seconds,setSeconds]=useState(0),[running,setRunning]=useState(false),[sessionDone,setSessionDone]=useState(0);
+ const [tasks,setTasks]=useState<Task[]>([]),[draft,setDraft]=useState(''),[minutes,setMinutes]=useState(20),[remaining,setRemaining]=useState(20*60),[running,setRunning]=useState(false),[sessionDone,setSessionDone]=useState(0);
  useEffect(()=>{try{const raw=localStorage.getItem(key);const saved=raw?JSON.parse(raw):null;if(saved?.date===today){setTasks(saved.tasks||[]);setSessionDone(saved.sessionDone||0)}else setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}catch{setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}},[key,today]);
  useEffect(()=>{if(tasks.length||sessionDone)localStorage.setItem(key,JSON.stringify({date:today,tasks,sessionDone}))},[tasks,sessionDone,key,today]);
- useEffect(()=>{if(!running)return;const id=window.setInterval(()=>{setSeconds(s=>{if(s<=1){setRunning(false);setSessionDone(v=>v+1);return 0}return s-1})},1000);return()=>window.clearInterval(id)},[running]);
+ useEffect(()=>{if(!running)return;const id=window.setInterval(()=>{setRemaining(s=>{if(s<=1){setRunning(false);setSessionDone(v=>v+1);return 0}return s-1})},1000);return()=>window.clearInterval(id)},[running]);
  const completed=tasks.filter(t=>t.done).length,percent=tasks.length?Math.round(completed/tasks.length*100):0;
- const clock=useMemo(()=>String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0'),[minutes,seconds]);
+ const clock=useMemo(()=>String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'),[remaining]);
  function add(){const title=draft.trim();if(!title)return;setTasks(v=>[...v,{id:Date.now().toString(),title,minutes:15,done:false}]);setDraft('')}
- function start(){if(minutes===0&&seconds===0)setMinutes(20);setRunning(true)}
- function reset(){setRunning(false);setSeconds(0)}
+ function start(){if(remaining===0)setRemaining(minutes*60);setRunning(true)}
+ function reset(){setRunning(false);setRemaining(minutes*60)}
  return <section className="focus-center">
   <header className="focus-head"><div><span className="eyebrow">YOUR DAILY THINKING SPACE</span><h3><Target size={20}/> مساحة التركيز اليومية</h3><p>خطة بسيطة قابلة للتعديل. التقدم خطوة بخطوة، من غير ضغط.</p></div><div className="focus-score"><b>{percent}%</b><small>إنجاز اليوم</small></div></header>
   <div className="focus-layout">
