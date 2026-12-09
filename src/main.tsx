@@ -32,8 +32,21 @@ class AcademyErrorBoundary extends React.Component<React.PropsWithChildren, Boun
   }
 }
 
-// Service worker registration is intentionally disabled while recovering mobile browsers
-// from stale cached shells. The app remains fully usable online without it.
+// Register the project-scoped worker only in production. Using Vite's BASE_URL
+// keeps the worker and its scope correct on GitHub Pages project sites.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const baseUrl = import.meta.env.BASE_URL;
+    const serviceWorkerUrl = new URL('sw.js', new URL(baseUrl, window.location.origin)).toString();
+
+    navigator.serviceWorker.register(serviceWorkerUrl, {
+      scope: baseUrl,
+      updateViaCache: 'none',
+    }).catch((error: unknown) => {
+      console.error('Academy offline support could not be enabled:', error);
+    });
+  });
+}
 
 const root = document.getElementById('root');
 if (root) {
