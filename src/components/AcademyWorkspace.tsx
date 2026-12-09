@@ -59,7 +59,7 @@ export default function AcademyWorkspace({tab,profile,supabase,onMessage,onError
   if(!window.confirm('سيتم إنشاء نسخة مسودة من الكورس تشمل الوحدات والدروس والملفات والواجبات والأسئلة. هل تريد المتابعة؟'))return;
   setBusy(true);
   try{
-   const created=await supabase.from('courses').insert({title:source.title+' — نسخة جديدة',description:source.description,grade_level:source.grade_level,cefr_level:source.cefr_level,published:false,created_by:profile.id}).select('id').single();
+   const created=await supabase.from('courses').insert({title:source.title+' — نسخة جديدة',description:source.description,grade_level:source.grade_level,cefr_level:source.cefr_level,price_egp:(source as any).price_egp??0,published:false,created_by:profile.id}).select('id').single();
    if(created.error)throw created.error;
    const newCourseId=created.data.id;
    const unitMap=new Map<string,string>(),lessonMap=new Map<string,string>();
