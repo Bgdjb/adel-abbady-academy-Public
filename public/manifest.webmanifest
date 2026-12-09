@@ -29,6 +29,17 @@
   ],
   "shortcuts": [
     {
+      "name": "مهامي اليومية والصلوات",
+      "short_name": "روتيني اليومي",
+      "url": "/adel-abbady-academy-Public/?tab=daily-life",
+      "icons": [
+        {
+          "src": "/adel-abbady-academy-Public/academy-icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
       "name": "معمل الإنجليزي",
       "short_name": "التدريب",
       "url": "/adel-abbady-academy-Public/?tab=practice",
