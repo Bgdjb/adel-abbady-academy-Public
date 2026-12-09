@@ -174,3 +174,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .academy-certificate-print,.academy-certificate-print *{visibility:visible!important}
  .academy-certificate-print{position:fixed!important;inset:0!important;width:100%!important;box-shadow:none!important}
 }
+
+.ws-options{display:grid;gap:8px;margin-top:12px}
+.ws-option{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--academy-line);border-radius:10px;background:var(--surface);cursor:pointer}
+.ws-option:has(input:checked){border-color:var(--academy-teal);background:var(--academy-mint)}
+.ws-option input{accent-color:var(--academy-teal)}
+.ws-question{display:grid;gap:10px;padding:15px 0;border-bottom:1px solid var(--academy-line)}
+.ws-question b{line-height:1.7}
