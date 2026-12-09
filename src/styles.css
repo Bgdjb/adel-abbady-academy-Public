@@ -419,3 +419,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-search{position:sticky;top:0;z-index:2;background:#101c35;padding:12px 0 7px}
 @media(max-width:900px){.global-search{width:210px;min-width:150px}.admin-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-command-center{padding:15px}}
 @media(max-width:700px){.global-search{width:36px;min-width:36px;padding:0 9px;border:0;background:transparent}.global-search input{width:0;padding:0;opacity:0;position:absolute;pointer-events:none}.global-search:focus-within{position:absolute;left:12px;right:58px;top:14px;width:auto;z-index:8;background:#fff;border:1px solid #dce5f2;padding:0 10px}.global-search:focus-within input{width:100%;opacity:1;position:static;pointer-events:auto;padding:10px 0}.top-actions{gap:8px}.admin-command-center .section-head{align-items:flex-start;flex-direction:column}.admin-shortcuts{gap:8px}.admin-shortcuts button{padding:12px}.admin-shortcuts button small{font-size:9px}}
+
+
+/* Student motivation strip — mobile-first, data-backed */
+.motivation-bar{position:sticky;top:0;z-index:4;display:grid;gap:11px;margin:-8px 0 22px;padding:13px 15px;border:1px solid #dcebe6;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 10px 28px rgba(16,42,53,.09);backdrop-filter:blur(14px)}
+.motivation-message{display:flex;align-items:center;gap:10px;min-width:0}
+.motivation-spark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;color:#9b752d;background:linear-gradient(145deg,#fff5d9,#f7e7b9)}
+.motivation-message>div:nth-child(2){min-width:0;flex:1}
+.motivation-message b,.motivation-message small{display:block}
+.motivation-message b{font-size:12px;color:#193c43;line-height:1.6}
+.motivation-message small{font-size:10px;color:#71858a;margin-top:2px}
+.motivation-refresh{border:0;background:#f0f6f4;color:#587c78;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.motivation-refresh:disabled{opacity:.55}
+.motivation-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.motivation-metric{min-width:0;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;background:#f6f9f8;border:1px solid #edf2ef}
+.motivation-metric>span{width:29px;height:29px;flex:0 0 29px;border-radius:9px;display:grid;place-items:center}
+.motivation-metric div{min-width:0}
+.motivation-metric b,.motivation-metric small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.motivation-metric b{font-size:12px;color:#203f45}
+.motivation-metric small{font-size:9px;color:#82918e;margin-top:2px}
+.motivation-metric.streak>span{color:#c16b2c;background:#fff0e4}
+.motivation-metric.xp>span{color:#a67b22;background:#fff5d8}
+.motivation-metric.rank>span{color:#14827c;background:#e2f5ef}
+.motivation-metric.daily>span{color:#3973bb;background:#e8f0ff}
+.motivation-rank-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 13px}
+.motivation-rank-label{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:9px;color:#7c908b}
+.motivation-rank-label b{color:#9a772f}
+.motivation-track{height:5px;background:#edf2ef;border-radius:20px;overflow:hidden}
+.motivation-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#15918b,#d2aa59);transition:width .35s ease}
+.motivation-rank-progress>button{border:0;background:#123d49;color:#fff;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap}
+[data-theme="dark"] .motivation-bar{background:rgba(20,34,54,.96);border-color:#2c4655}
+[data-theme="dark"] .motivation-message b,[data-theme="dark"] .motivation-metric b{color:#e5f1ef}
+[data-theme="dark"] .motivation-message small,[data-theme="dark"] .motivation-metric small,[data-theme="dark"] .motivation-rank-label{color:#9db1b3}
+[data-theme="dark"] .motivation-metric{background:#1a2b40;border-color:#2b4052}
+[data-theme="dark"] .motivation-rank-progress>button{background:#176d70}
+.welcome{background-image:linear-gradient(110deg,rgba(12,27,52,.96) 0%,rgba(24,59,106,.86) 58%,rgba(24,59,106,.66) 100%),url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=82');background-position:center;background-size:cover}
+@media(max-width:760px){
+ .content{padding:16px 14px 26px}
+ .motivation-bar{top:0;margin:-5px 0 17px;padding:11px;border-radius:14px;gap:9px}
+ .motivation-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .motivation-metric{padding:8px;gap:7px}
+ .motivation-metric b{font-size:11px}
+ .motivation-metric small{font-size:8px}
+ .motivation-rank-progress{grid-template-columns:1fr auto}
+ .motivation-message b{font-size:11px}
+ .motivation-message small{font-size:9px}
+ .welcome{background-position:58% center}
+}
