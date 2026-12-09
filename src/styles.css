@@ -166,3 +166,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .auth-shell[data-theme="dark"] .auth-form>p,.auth-shell[data-theme="dark"] .auth-top .eyebrow{color:#a6bfbb}
 .auth-shell[data-theme="dark"] .auth-form input,.auth-shell[data-theme="dark"] .auth-form select{background:#142830;color:#e4efed;border-color:#35515a}
 .auth-shell[data-theme="dark"] .text-btn{color:#6bc3b5}
+
+:root{--surface:#fff}
+:root[data-theme="dark"]{--surface:#142830}
+@media print{
+ body *{visibility:hidden!important}
+ .academy-certificate-print,.academy-certificate-print *{visibility:visible!important}
+ .academy-certificate-print{position:fixed!important;inset:0!important;width:100%!important;box-shadow:none!important}
+}
