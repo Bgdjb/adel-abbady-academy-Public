@@ -400,3 +400,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ai-department-tabs button.selected{background:var(--academy-soft,#e9f5f2);border-color:var(--academy-accent,#168b7b);color:var(--academy-accent,#168b7b)}
 .ai-agent-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 @media(max-width:560px){.ai-department-tabs{display:grid;grid-template-columns:1fr}.ai-department-tabs button{width:100%}}
+
+/* Manager command center and platform-wide search */
+.global-search{display:flex;align-items:center;gap:9px;width:min(310px,28vw);min-width:190px;padding:0 11px;border:1px solid #e4eaf3;border-radius:10px;background:#f8faff;color:#8291aa}
+.global-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;padding:10px 0;font-size:11px;color:#263957}
+.global-search button{border:0;background:transparent;color:#7c8ba4;font-size:18px;padding:0 2px}
+.admin-command-center{margin:25px 0 28px;padding:20px;background:linear-gradient(145deg,#f2f6ff,#fff);border:1px solid #dfe8fa;border-radius:17px}
+.admin-command-center .section-head{margin:0 0 16px;align-items:center}
+.admin-role-pill{display:inline-flex;align-items:center;gap:7px;background:#e7efff;color:#285fbd;border-radius:30px;padding:8px 12px;font-size:10px;font-weight:800;white-space:nowrap}
+.admin-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.admin-shortcuts button{display:grid;justify-items:start;gap:7px;text-align:right;padding:15px;background:#fff;border:1px solid #e5ebf5;border-radius:12px;color:#2a4164;transition:transform .18s,border-color .18s,box-shadow .18s}
+.admin-shortcuts button:hover{transform:translateY(-2px);border-color:#9bb9f4;box-shadow:0 8px 20px #294d8712}
+.admin-shortcuts button svg{width:21px;height:21px;color:#246bfa}
+.admin-shortcuts button b{font-size:12px}
+.admin-shortcuts button small{font-size:10px;color:#8795aa;line-height:1.6}
+.nav-group-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;text-align:right;cursor:pointer}
+.nav-group-toggle span{font-size:15px;color:#9fb3d5}
+.nav-search{position:sticky;top:0;z-index:2;background:#101c35;padding:12px 0 7px}
+@media(max-width:900px){.global-search{width:210px;min-width:150px}.admin-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-command-center{padding:15px}}
+@media(max-width:700px){.global-search{width:36px;min-width:36px;padding:0 9px;border:0;background:transparent}.global-search input{width:0;padding:0;opacity:0;position:absolute;pointer-events:none}.global-search:focus-within{position:absolute;left:12px;right:58px;top:14px;width:auto;z-index:8;background:#fff;border:1px solid #dce5f2;padding:0 10px}.global-search:focus-within input{width:100%;opacity:1;position:static;pointer-events:auto;padding:10px 0}.top-actions{gap:8px}.admin-command-center .section-head{align-items:flex-start;flex-direction:column}.admin-shortcuts{gap:8px}.admin-shortcuts button{padding:12px}.admin-shortcuts button small{font-size:9px}}
