@@ -211,3 +211,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-empty{padding:16px 10px;color:#aebbd1;font-size:12px}
 @media(max-width:1050px){.public-feature-grid,.public-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-links{order:3;width:100%;justify-content:center}}
 @media(max-width:600px){.public-feature-grid,.public-role-grid{grid-template-columns:1fr}.public-features{padding:34px 16px}.public-links{gap:12px}.public-links a{font-size:12px}.public-nav{align-items:center}.public-actions{gap:8px}}
+
+.drive-share-help{border:1px solid var(--line,#dce6f2);background:var(--surface-soft,#f7f9fc);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:12px;line-height:1.8}
+.drive-share-help p{margin:0;color:var(--muted,#68758c)}
+.drive-share-help a{width:max-content;color:var(--accent,#2864e8);font-weight:800;text-decoration:none}
