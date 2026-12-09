@@ -32,15 +32,8 @@ class AcademyErrorBoundary extends React.Component<React.PropsWithChildren, Boun
   }
 }
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
-      scope: import.meta.env.BASE_URL,
-      updateViaCache: 'none'
-    }).then((registration) => registration.update())
-      .catch((error) => console.error('Academy offline shell registration failed:', error));
-  });
-}
+// Service worker registration is intentionally disabled while recovering mobile browsers
+// from stale cached shells. The app remains fully usable online without it.
 
 const root = document.getElementById('root');
 if (root) {
