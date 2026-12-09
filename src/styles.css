@@ -679,3 +679,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 [data-theme="dark"] .accent-choice.selected{background:color-mix(in srgb,var(--accent) 16%,#142830)}
 @media(max-width:800px){.accent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.appearance-hero{padding:18px}.appearance-preview{width:105px;height:82px}}
 @media(max-width:520px){.appearance-hero{align-items:flex-start}.appearance-hero h3{font-size:19px}.appearance-preview{width:85px;height:70px;padding:8px}.accent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.appearance-mode-row{gap:9px}.appearance-mode-row button{font-size:10px;padding:9px}}
+
+.ws-lesson-locked{display:flex;align-items:center;gap:11px;padding:13px 14px;margin-top:8px;border:1px dashed var(--accent-border,#b9d8d0);border-radius:11px;background:var(--accent-soft,#edf7f3);color:#526a68}
+.ws-lesson-locked>div{display:grid;gap:4px}.ws-lesson-locked b{font-size:12px}.ws-lesson-locked small{font-size:10px;color:#758d89;line-height:1.6}
+.ws-lesson-lock{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#ffffffa8;flex:none}
+.ws-lesson-assignments{display:grid;gap:8px;margin-top:14px;padding:13px;border-radius:12px;background:var(--accent-soft,#edf7f3);border:1px solid var(--accent-border,#b9d8d0)}
+.ws-lesson-assignments> b{font-size:11px;color:var(--accent-strong,#08756f)}
+.ws-lesson-assignments .ws-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;background:var(--surface,#fff);border:1px solid var(--accent-border,#b9d8d0);border-radius:9px;padding:10px 12px;color:var(--academy-ink,#173e49)}
+.ws-lesson-assignments .ws-pick>span:first-child{display:grid;gap:4px}.ws-lesson-assignments .ws-pick b{font-size:11px}.ws-lesson-assignments .ws-pick small{font-size:9px;color:var(--academy-muted,#71878a)}.ws-lesson-assignments .ws-pick>span:last-child{white-space:nowrap;font-size:10px;color:var(--accent-strong,#08756f);font-weight:800}
+[data-theme="dark"] .ws-lesson-locked{background:#1a3338;border-color:#345a5b;color:#e0eeea}
+[data-theme="dark"] .ws-lesson-locked small{color:#a9c5bd}
+[data-theme="dark"] .ws-lesson-assignments{background:#172f35;border-color:#345a5b}
+[data-theme="dark"] .ws-lesson-assignments .ws-pick{background:#10252c;border-color:#345a5b;color:#e0eeea}
