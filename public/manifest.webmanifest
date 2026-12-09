@@ -49,6 +49,28 @@
           "sizes": "any"
         }
       ]
+    },
+    {
+      "name": "الجوائز والإنجازات",
+      "short_name": "الجوائز",
+      "url": "/adel-abbady-academy-Public/?tab=achievements",
+      "icons": [
+        {
+          "src": "/adel-abbady-academy-Public/academy-icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "شهاداتي",
+      "short_name": "الشهادات",
+      "url": "/adel-abbady-academy-Public/?tab=certificates",
+      "icons": [
+        {
+          "src": "/adel-abbady-academy-Public/academy-icon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }
