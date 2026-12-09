@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const main = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8');
+const manifest = JSON.parse(await readFile(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
+const worker = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8');
+
+test('production app registers the service worker under the configured Vite base path', () => {
+  assert.match(main, /'serviceWorker'\s+in\s+navigator/);
+  assert.match(main, /import\.meta\.env\.PROD/);
+  assert.match(main, /import\.meta\.env\.BASE_URL/);
+  assert.match(main, /navigator\.serviceWorker\.register/);
+});
+
+test('PWA manifest keeps its entry point and scope inside the GitHub Pages project path', () => {
+  const basePath = '/adel-abbady-academy-Public/';
+  assert.equal(manifest.scope, basePath);
+  assert.ok(manifest.start_url.startsWith(basePath));
+  assert.ok(manifest.icons.every((icon) => icon.src.startsWith(basePath)));
+  assert.ok(manifest.shortcuts.every((shortcut) => shortcut.url.startsWith(basePath)));
+});
+
+test('service worker never handles cross-origin requests or non-GET requests', () => {
+  assert.match(worker, /request\.method\s*!==\s*'GET'/);
+  assert.match(worker, /url\.origin\s*!==\s*self\.location\.origin/);
+  assert.match(worker, /Auth and database requests are never cached/);
+});
