@@ -107,7 +107,7 @@ function ParentCard({id,supabase}:{id:string;supabase:SupabaseClient}){
  })();return()=>{active=false}},[id,supabase]);
  const money=payments.reduce((sum,p)=>sum+(p.status==='paid'?Number(p.amount):0),0);
  return <div className="ws-parent">
-  <h3><GraduationCap/>{name}</h3>
+  <div className="section-head"><h3><GraduationCap/>{name}</h3><button className="ws-action" type="button" onClick={()=>window.print()}>طباعة / حفظ PDF</button></div>
   <div className="ws-metrics">{progress.map(p=><Metric key={p.skill} title={labels[p.skill]||p.skill} value={Math.round(Number(p.mastery_percent))}/>)}</div>
   <h4>الواجبات القادمة</h4>{tasks.length?tasks.map(t=><div className="ws-row" key={t.id}><span><b>{t.title}</b><small>{t.due_at?new Date(t.due_at).toLocaleString('ar-EG'):'بدون موعد محدد'}</small></span><b>{t.max_score} درجة</b></div>):<p className="muted">لا توجد واجبات منشورة للكورسات المسجل بها الطالب حاليًا.</p>}
   <h4>النتائج والتصحيح</h4>{scores.length?scores.map(s=><div className="ws-row" key={s.id}><span>{new Date(s.submitted_at).toLocaleDateString('ar-EG')} · {s.teacher_feedback||'لا توجد ملاحظات'}</span><b>{s.score===null?'قيد التصحيح':s.score}</b></div>):<p className="muted">لا توجد تسليمات مسجلة حتى الآن.</p>}
