@@ -24,3 +24,5 @@ The connected Supabase project was extended additively with:
 - Parent account self-registration; parent accounts must be linked to a student by academy staff.
 
 All new operational tables have RLS enabled. Existing records and original tables were preserved. See `supabase/migrations/` for the SQL applied to the connected project.
+
+- Student course quizzes use a safe public question view and server-side grading; answer keys are not granted to authenticated browser clients.
