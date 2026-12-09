@@ -335,3 +335,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ai-notice>svg{flex:0 0 auto;margin-top:2px}
 .ai-notice b{font-size:12px}.ai-notice p{font-size:10px;line-height:1.9;margin:5px 0 0;color:#826f4d}
 @media(max-width:760px){.ai-hero{grid-template-columns:1fr;padding:22px 19px}.ai-hero-art{height:145px}.ai-agent-grid{grid-template-columns:1fr}.ai-detail-grid{grid-template-columns:1fr}.ai-agent{padding:11px}.ai-ready{font-size:8px}.ai-section-head h3{font-size:18px}}
+
+/* THINKING ENGINE — signature welcome visual */
+.thinking-art{isolation:isolate;background:radial-gradient(circle at 50% 46%,#1c7d83 0%,#123d52 34%,#10263e 74%);min-height:390px}
+.thinking-grid{position:absolute;inset:0;opacity:.17;background-image:linear-gradient(#b9eee7 1px,transparent 1px),linear-gradient(90deg,#b9eee7 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 75%)}
+.thinking-ring{position:absolute;border:1px solid #b6e9df55;border-radius:50%;aspect-ratio:1;left:50%;top:46%;transform:translate(-50%,-50%)}
+.ring-a{width:230px;animation:think-spin 18s linear infinite}
+.ring-b{width:300px;border-style:dashed;animation:think-spin 28s linear infinite reverse}
+.thinking-core{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:146px;height:146px;border-radius:44px;display:grid;place-items:center;align-content:center;gap:3px;color:#dffbf4;background:linear-gradient(145deg,#1b777b,#123e57);border:1px solid #bcece277;box-shadow:0 0 0 12px #b6eee00d,0 0 60px #4ee2c655,inset 0 0 35px #b6eee022;animation:think-breathe 4s ease-in-out infinite}
+.thinking-core svg{filter:drop-shadow(0 0 12px #a3fff0)}
+.thinking-core span{font:900 10px Manrope;letter-spacing:4px;color:#bcece2}
+.thinking-node{position:absolute;display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #b9eee044;border-radius:13px;background:#102f45d9;color:#dffbf4;font:800 10px Manrope;letter-spacing:1.2px;box-shadow:0 10px 26px #071d2c55;backdrop-filter:blur(8px);animation:think-float 5s ease-in-out infinite}
+.thinking-node svg{color:#e4bd72}
+.node-a{top:19%;right:8%}.node-b{bottom:22%;right:10%;animation-delay:-1.8s}.node-c{top:29%;left:7%;animation-delay:-3s}
+.thinking-caption{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:grid;gap:5px;text-align:center;color:#e3faf5;white-space:nowrap}
+.thinking-caption b{font:900 11px Manrope;letter-spacing:3px}.thinking-caption small{font:600 8px Manrope;letter-spacing:2px;color:#a8d7d4}
+@keyframes think-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes think-breathe{0%,100%{box-shadow:0 0 0 12px #b6eee00d,0 0 45px #4ee2c633,inset 0 0 25px #b6eee022;transform:translate(-50%,-50%) scale(.97)}50%{box-shadow:0 0 0 20px #b6eee011,0 0 75px #4ee2c677,inset 0 0 45px #b6eee044;transform:translate(-50%,-50%) scale(1.03)}}
+@keyframes think-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+/* Forty-point academy roadmap */
+.upgrade-map{display:grid;gap:18px;color:var(--academy-ink)}
+.upgrade-map-hero{display:flex;align-items:center;gap:23px;padding:25px;border-radius:19px;background:linear-gradient(120deg,#102a35,#174f5c 60%,#236e76);color:#f3fffc;overflow:hidden;position:relative}
+.upgrade-map-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d4fff122;border-radius:50%;left:-80px;top:-125px;box-shadow:0 0 0 28px #d4fff10a,0 0 0 58px #d4fff108}
+.upgrade-map-hero .eyebrow{color:#b5e6d9}
+.upgrade-map-hero h2{font-size:24px;margin:6px 0}.upgrade-map-hero p{font-size:12px;line-height:1.9;color:#c2dbd9;max-width:700px;margin:0}
+.upgrade-map-orb{flex:0 0 100px;height:100px;border-radius:30px;display:grid;place-items:center;color:#d8fff4;background:linear-gradient(145deg,#2b8990,#174b60);border:1px solid #c6f9e755;box-shadow:0 0 38px #55d4bb44;position:relative;z-index:1}
+.upgrade-map-orb span{position:absolute;width:75px;height:75px;border:1px dashed #d9fff877;border-radius:50%;animation:think-spin 15s linear infinite}
+.upgrade-map-stats{display:flex;gap:18px;margin-top:14px;color:#c5dfda;font-size:10px}.upgrade-map-stats span{display:flex;align-items:center;gap:5px}.upgrade-map-stats b{font:900 17px Manrope;color:#f0c779}
+.upgrade-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.upgrade-group{background:#fff;border:1px solid var(--academy-line);border-radius:15px;padding:17px;box-shadow:0 8px 24px #102a3508;min-width:0}
+.upgrade-group header{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid #edf1ef}
+.upgrade-group-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#e5f4ef;color:#087f8c}
+.upgrade-group header div{flex:1}.upgrade-group header small{font:800 8px Manrope;letter-spacing:1.3px;color:#94a5a1}.upgrade-group h3{font-size:14px;margin:2px 0;color:#183b43}
+.upgrade-group-count{font:900 13px Manrope;color:#b68a3b;background:#fbf5e9;padding:6px 8px;border-radius:8px}
+.upgrade-group ol{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:8px}
+.upgrade-group li{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.7;color:#596f73}
+.upgrade-group li span{font:800 9px Manrope;color:#0c8a8c;background:#e8f5f2;border-radius:6px;padding:3px 5px;flex:0 0 auto;margin-top:2px}
+.upgrade-map-note{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;background:#fff8e9;border:1px solid #f1e3c7;border-radius:12px;color:#795c2b}
+.upgrade-map-note svg{flex:0 0 auto;margin-top:2px}.upgrade-map-note p{font-size:11px;line-height:1.8;margin:0}
+@media(max-width:760px){.thinking-art{min-height:280px}.ring-a{width:170px}.ring-b{width:220px}.thinking-core{width:116px;height:116px;border-radius:36px}.thinking-core svg{width:58px;height:58px}.thinking-node{font-size:8px;padding:8px 10px}.thinking-caption{bottom:7%}.upgrade-map-hero{align-items:flex-start;padding:19px;gap:14px}.upgrade-map-orb{flex-basis:66px;height:66px;border-radius:20px}.upgrade-map-orb svg{width:30px}.upgrade-map-orb span{width:52px;height:52px}.upgrade-map-hero h2{font-size:19px}.upgrade-map-stats{gap:9px;flex-wrap:wrap}.upgrade-groups{grid-template-columns:1fr}.upgrade-group{padding:14px}}
+@media(prefers-reduced-motion:reduce){.thinking-ring,.thinking-core,.thinking-node,.upgrade-map-orb span{animation:none!important}}
