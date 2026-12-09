@@ -224,3 +224,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 .guide-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.guide-print{border:1px solid #ffffff50;background:#ffffff14;color:#fff;border-radius:9px;padding:8px 12px;font:700 10px inherit;cursor:pointer}
 @media print{body{background:#fff!important}.sidebar,.topbar,.notice,footer,.mobile-menu{display:none!important}.main{margin:0!important;width:100%!important}.content{padding:0!important}.academy-guide{max-width:900px;margin:0 auto}.guide-step,.guide-hero,.guide-intro,.guide-bottom{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.guide-print{display:none!important}}
+
+
+/* Visual polish: real course photography, gentle page transitions and accessible motion */
+.course-cover{position:relative;isolation:isolate;overflow:hidden;background:#172e4e}
+.course-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s ease,filter .4s ease;filter:saturate(.86) brightness(.72)}
+.course-cover:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#102344b8,#10234420 75%);z-index:-1}
+.course-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.course-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #172e4e18;border-color:#cbd9f0}
+.course-card:hover .course-cover>img{transform:scale(1.055);filter:saturate(1.08) brightness(.82)}
+.nav-group{animation:navIn .35s ease both}
+.nav-item{transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav-item:hover{transform:translateX(-3px)}
+.content{animation:pageEnter .38s cubic-bezier(.2,.7,.25,1) both}
+.content>.section-head,.content>.welcome,.content>.course-grid,.content>.ws-card,.content>.academy-guide{animation:contentRise .42s ease both}
+.primary,.ws-action,.text-btn,.icon-btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.primary:hover,.ws-action:hover{transform:translateY(-1px);filter:brightness(1.04)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes contentRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes navIn{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}
+.academy-helpbot{position:fixed;z-index:30;left:22px;bottom:22px;direction:rtl;font-family:'Cairo',sans-serif}
+.helpbot-launcher{border:0;border-radius:999px;background:linear-gradient(135deg,#246bfa,#1749a5);color:#fff;box-shadow:0 12px 30px #1749a54a;display:flex;align-items:center;gap:9px;padding:13px 18px;font-weight:800;font-size:12px;transition:transform .2s ease,box-shadow .2s ease}
+.helpbot-launcher:hover{transform:translateY(-3px);box-shadow:0 16px 36px #1749a566}
+.helpbot-panel{position:absolute;left:0;bottom:66px;width:min(365px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 115px));overflow:auto;background:#fff;border:1px solid #e2e9f4;border-radius:19px;box-shadow:0 22px 65px #10234435;animation:pageEnter .22s ease both}
+.helpbot-panel>header{display:flex;align-items:center;gap:10px;padding:15px;background:#112344;color:#fff;position:sticky;top:0;z-index:1}
+.helpbot-panel>header>div:nth-child(2){flex:1}
+.helpbot-panel>header b,.helpbot-panel>header small{display:block}
+.helpbot-panel>header b{font-size:13px}
+.helpbot-panel>header small{font-size:10px;color:#b9c9e5;margin-top:3px}
+.helpbot-panel>header button{border:0;background:#ffffff18;color:white;border-radius:8px;padding:7px;display:grid;place-items:center}
+.helpbot-avatar{width:37px;height:37px;border-radius:12px;background:#246bfa;display:grid;place-items:center}
+.helpbot-welcome{padding:15px 16px 6px}
+.helpbot-welcome b{font-size:13px;color:#1a2c4a}
+.helpbot-welcome p{font-size:11px;line-height:1.8;color:#7b8aa2;margin:4px 0}
+.helpbot-search{margin:8px 14px 10px;border:1px solid #e1e8f2;border-radius:10px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#8292a9}
+.helpbot-search input{width:100%;min-width:0;border:0;outline:0;padding:11px 0;font:inherit;font-size:11px}
+.helpbot-questions{padding:0 14px;display:grid;gap:7px}
+.helpbot-questions button{border:1px solid #e8edf5;background:#fff;border-radius:9px;padding:10px;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#314663;font-size:11px;transition:background .18s,border-color .18s}
+.helpbot-questions button:hover{background:#f3f7ff;border-color:#b9cff5}
+.helpbot-questions p{font-size:11px;color:#8a96a9;padding:8px}
+.helpbot-answer{margin:12px 14px;padding:12px;border-radius:11px;background:#edf4ff;color:#2a4e82}
+.helpbot-answer>span{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800}
+.helpbot-answer p{font-size:11px;line-height:1.9;margin:8px 0}
+.helpbot-answer button{border:0;border-radius:8px;background:#246bfa;color:white;padding:8px 11px;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800}
+.helpbot-panel>footer{margin:0;padding:12px 15px;border-top:1px solid #edf0f5;font:500 9px/1.8 'Cairo',sans-serif;letter-spacing:0;color:#8b97a9}
+@media(max-width:700px){.academy-helpbot{left:13px;bottom:14px}.helpbot-launcher{padding:12px 15px}.helpbot-panel{bottom:60px;left:-2px}.course-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
