@@ -16,7 +16,7 @@ export default function AcademyStudentHub({tab,profile,supabase}:{tab:string;pro
    if(taskError)throw taskError;if(pointsError)throw pointsError;
    let list=(rows||[]) as Task[];
    if(!list.length){
-    let legacy:Task[]=[];try{const raw=localStorage.getItem(storageKey(profile.id));if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))legacy=parsed.filter((x:any)=>x&&typeof x.title==='string').map((x:any)=>({title:x.title,subject:x.subject||'English',minutes:Math.max(5,Math.min(240,Number(x.minutes)||30)),done:Boolean(x.done)}))}}catch{}
+    let legacy:Task[]=[];try{const raw=localStorage.getItem(storageKey(profile.id));if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))legacy=parsed.filter((x:any)=>x&&typeof x.title==='string').map((x:any)=>({id:crypto.randomUUID(),title:x.title,subject:x.subject||'English',minutes:Math.max(5,Math.min(240,Number(x.minutes)||30)),done:Boolean(x.done)}))}}catch{}
     if(legacy.length){const {data:migrated,error}=await supabase.from('academy_study_tasks').insert(legacy.map(t=>({...t,student_id:profile.id}))).select('id,title,subject,minutes,done,planned_for');if(error)throw error;list=(migrated||[]) as Task[];try{localStorage.removeItem(storageKey(profile.id))}catch{}}
    }
    setTasks(list);setServerPoints((ledger||[]).reduce((n:any,x:any)=>n+Number(x.points||0),0));
