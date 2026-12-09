@@ -26,3 +26,7 @@ The connected Supabase project was extended additively with:
 All new operational tables have RLS enabled. Existing records and original tables were preserved. See `supabase/migrations/` for the SQL applied to the connected project.
 
 - Student course quizzes use a safe public question view and server-side grading; answer keys are not granted to authenticated browser clients.
+
+- Quiz delivery is via `academy_exam_questions` (security-invoker view) and server-side grading RPC. Authenticated clients cannot select `question_bank.answer_key`; anonymous users cannot invoke grading.
+- Teacher access to course content, assignments, enrollments, submissions, and quiz attempts is restricted to courses they created or groups assigned to them.
+- Enrollments are unique per student/course; duplicate enroll attempts return an explanatory message.
