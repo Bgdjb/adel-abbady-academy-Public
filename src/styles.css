@@ -588,3 +588,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .no-print,.certificate-actions,.rewards-modal-close{display:none!important}
  .rewards-hero-actions{display:none!important}
 }
+
+@media print{
+ body.printing-certificate *{visibility:hidden!important}
+ body.printing-certificate .certificate-paper,body.printing-certificate .certificate-paper *{visibility:visible!important}
+ body.printing-certificate .certificate-paper{position:absolute!important;inset:0!important;width:100%!important;box-shadow:none!important;padding:0!important}
+ body.printing-certificate .certificate-frame{min-height:180mm!important}
+}
