@@ -7,9 +7,9 @@ const presets=[{title:'مراجعة درس اليوم',minutes:20},{title:'حل 
 export default function AcademyFocusCenter({studentId}:Props){
  const key='adel-focus-v1-'+studentId;
  const today=new Date().toLocaleDateString('en-CA');
- const [tasks,setTasks]=useState<Task[]>([]),[draft,setDraft]=useState(''),[minutes,setMinutes]=useState(20),[remaining,setRemaining]=useState(20*60),[running,setRunning]=useState(false),[sessionDone,setSessionDone]=useState(0);
- useEffect(()=>{try{const raw=localStorage.getItem(key);const saved=raw?JSON.parse(raw):null;if(saved?.date===today){setTasks(saved.tasks||[]);setSessionDone(saved.sessionDone||0)}else setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}catch{setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}},[key,today]);
- useEffect(()=>{if(tasks.length||sessionDone)localStorage.setItem(key,JSON.stringify({date:today,tasks,sessionDone}))},[tasks,sessionDone,key,today]);
+ const [tasks,setTasks]=useState<Task[]>([]),[draft,setDraft]=useState(''),[minutes,setMinutes]=useState(20),[remaining,setRemaining]=useState(20*60),[running,setRunning]=useState(false),[sessionDone,setSessionDone]=useState(0),[loaded,setLoaded]=useState(false);
+ useEffect(()=>{try{const raw=localStorage.getItem(key);const saved=raw?JSON.parse(raw):null;if(saved?.date===today){setTasks(saved.tasks||[]);setSessionDone(saved.sessionDone||0)}else setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}catch{setTasks(presets.map((p,i)=>({id:'starter-'+i,...p,done:false})))}finally{setLoaded(true)}},[key,today]);
+ useEffect(()=>{if(loaded)localStorage.setItem(key,JSON.stringify({date:today,tasks,sessionDone}))},[tasks,sessionDone,key,today,loaded]);
  useEffect(()=>{if(!running)return;const id=window.setInterval(()=>{setRemaining(s=>Math.max(0,s-1))},1000);return()=>window.clearInterval(id)},[running]);
  useEffect(()=>{if(running&&remaining===0){setRunning(false);setSessionDone(v=>v+1)}},[running,remaining]);
  const completed=tasks.filter(t=>t.done).length,percent=tasks.length?Math.round(completed/tasks.length*100):0;
