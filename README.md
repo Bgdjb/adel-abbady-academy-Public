@@ -13,3 +13,14 @@ Connect this repository to Cloudflare Pages. Build command: `npm run build`; out
 
 ## Current scope
 Authentication, role-aware portal shell, course browsing, teacher course creation, student enrollment, assignments/submissions, parent linked-student view, and admin overview use the existing Supabase schema. This is an initial working foundation, not a claim that all planned LMS capabilities are complete. No service-role key belongs in the browser. Staff roles must be assigned securely by an administrator; never trust a role selected in a public signup form.
+
+## Operations extension (December 2026)
+The connected Supabase project was extended additively with:
+- Academy groups and group membership, with teacher ownership and parent-linked read access.
+- Manual payment records in EGP (no card data or payment gateway processing).
+- Targeted academy announcements and per-user in-app notifications.
+- Issued certificates with unique verification codes and browser print / Save as PDF.
+- Course ownership and teacher-scoped access for course units, lessons, resources, assignments, enrollments, question bank, grading, and quiz attempts.
+- Parent account self-registration; parent accounts must be linked to a student by academy staff.
+
+All new operational tables have RLS enabled. Existing records and original tables were preserved. See `supabase/migrations/` for the SQL applied to the connected project.
