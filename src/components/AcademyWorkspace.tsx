@@ -89,19 +89,21 @@ function Heading({title,desc}:{title:string;desc:string}){return <div className=
 function Panel({title,children}:{title:string;children:ReactNode}){return <div className="workspace"><section className="ws-card"><h3>{title}</h3><p>{children}</p></section></div>}
 function Metric({title,value}:{title:string;value:number}){return <div className="ws-metric"><small>{title}</small><b>{value}</b></div>}
 function ParentCard({id,supabase}:{id:string;supabase:SupabaseClient}){
- const[name,setName]=useState('الطالب'),[scores,setScores]=useState<any[]>([]),[attendance,setAttendance]=useState<any[]>([]),[progress,setProgress]=useState<any[]>([]),[tasks,setTasks]=useState<any[]>([]),[payments,setPayments]=useState<any[]>([]);
+ const[name,setName]=useState('الطالب'),[scores,setScores]=useState<any[]>([]),[quizScores,setQuizScores]=useState<any[]>([]),[challengeScores,setChallengeScores]=useState<any[]>([]),[attendance,setAttendance]=useState<any[]>([]),[progress,setProgress]=useState<any[]>([]),[tasks,setTasks]=useState<any[]>([]),[payments,setPayments]=useState<any[]>([]);
  useEffect(()=>{let active=true;(async()=>{
-  const [p,s,a,k,e,pm]=await Promise.all([
+  const [p,s,a,k,e,pm,q,ca]=await Promise.all([
    supabase.from('academy_profiles').select('full_name').eq('id',id).maybeSingle(),
    supabase.from('submissions').select('id,assignment_id,score,submitted_at,teacher_feedback').eq('student_id',id).order('submitted_at',{ascending:false}).limit(10),
    supabase.from('attendance').select('id,status,session_at').eq('student_id',id).order('session_at',{ascending:false}).limit(10),
    supabase.from('skill_progress').select('skill,mastery_percent').eq('student_id',id),
    supabase.from('enrollments').select('course_id').eq('student_id',id).eq('status','active'),
-   supabase.from('academy_payments').select('id,amount,currency,status,created_at,note').eq('student_id',id).order('created_at',{ascending:false}).limit(12)
+   supabase.from('academy_payments').select('id,amount,currency,status,created_at,note').eq('student_id',id).order('created_at',{ascending:false}).limit(12),
+   supabase.from('quiz_attempts').select('id,title,score,max_score,submitted_at').eq('student_id',id).not('submitted_at','is',null).order('submitted_at',{ascending:false}).limit(10),
+   supabase.from('academy_challenge_attempts').select('id,score,max_score,teacher_feedback,submitted_at,academy_challenges(title)').eq('student_id',id).order('submitted_at',{ascending:false}).limit(10)
   ]);
   let taskRows:any[]=[];
   if(!e.error&&e.data?.length){const ids=e.data.map((x:any)=>x.course_id);const ar=await supabase.from('assignments').select('id,title,due_at,max_score,course_id').in('course_id',ids).eq('published',true).order('due_at',{ascending:true}).limit(20);if(!ar.error)taskRows=ar.data||[]}
-  if(active){setName(p.data?.full_name||'الطالب');setScores(s.data||[]);setAttendance(a.data||[]);setProgress(k.data||[]);setTasks(taskRows);setPayments(pm.data||[])}
+  if(active){setName(p.data?.full_name||'الطالب');setScores(s.data||[]);setQuizScores(q.data||[]);setChallengeScores(ca.data||[]);setAttendance(a.data||[]);setProgress(k.data||[]);setTasks(taskRows);setPayments(pm.data||[])}
  })();return()=>{active=false}},[id,supabase]);
  const money=payments.reduce((sum,p)=>sum+(p.status==='paid'?Number(p.amount):0),0);
  return <div className="ws-parent">
@@ -109,7 +111,7 @@ function ParentCard({id,supabase}:{id:string;supabase:SupabaseClient}){
   <div className="ws-metrics">{progress.map(p=><Metric key={p.skill} title={labels[p.skill]||p.skill} value={Math.round(Number(p.mastery_percent))}/>)}</div>
   <h4>الواجبات القادمة</h4>{tasks.length?tasks.map(t=><div className="ws-row" key={t.id}><span><b>{t.title}</b><small>{t.due_at?new Date(t.due_at).toLocaleString('ar-EG'):'بدون موعد محدد'}</small></span><b>{t.max_score} درجة</b></div>):<p className="muted">لا توجد واجبات منشورة للكورسات المسجل بها الطالب حاليًا.</p>}
   <h4>النتائج والتصحيح</h4>{scores.length?scores.map(s=><div className="ws-row" key={s.id}><span>{new Date(s.submitted_at).toLocaleDateString('ar-EG')} · {s.teacher_feedback||'لا توجد ملاحظات'}</span><b>{s.score===null?'قيد التصحيح':s.score}</b></div>):<p className="muted">لا توجد تسليمات مسجلة حتى الآن.</p>}
-  <h4>الحضور</h4>{attendance.length?attendance.map(a=><div className="ws-row" key={a.id}><span>{new Date(a.session_at).toLocaleDateString('ar-EG')}</span><b>{statusNames[a.status]||a.status}</b></div>):<p className="muted">لا توجد سجلات حضور بعد.</p>}
+  <h4>نتائج الاختبارات الإلكترونية</h4>{quizScores.length?quizScores.map(x=><div className="ws-row" key={x.id}><span>{x.title}<small>{new Date(x.submitted_at).toLocaleDateString('ar-EG')}</small></span><b>{x.score} / {x.max_score}</b></div>):<p className="muted">لا توجد نتائج اختبارات إلكترونية بعد.</p>}<h4>التحديات وملاحظات المدرس</h4>{challengeScores.length?challengeScores.map(x=><div className="ws-row" key={x.id}><span>{x.academy_challenges?.title||'تحدٍ'}<small>{x.teacher_feedback||'لا توجد ملاحظات'}</small></span><b>{x.score===null?'بانتظار التقييم':`${x.score}/${x.max_score||100}`}</b></div>):<p className="muted">لا توجد مشاركات تحديات بعد.</p>}<h4>الحضور</h4>{attendance.length?attendance.map(a=><div className="ws-row" key={a.id}><span>{new Date(a.session_at).toLocaleDateString('ar-EG')}</span><b>{statusNames[a.status]||a.status}</b></div>):<p className="muted">لا توجد سجلات حضور بعد.</p>}
   <h4>الرسوم والمدفوعات</h4><div className="ws-metrics"><Metric title="إجمالي المدفوع" value={money}/><Metric title="عدد العمليات" value={payments.length}/></div>{payments.map(p=><div className="ws-row" key={p.id}><span>{new Date(p.created_at).toLocaleDateString('ar-EG')} · {p.note||'رسوم دراسية'}</span><b>{Number(p.amount).toFixed(2)} {p.currency} · {statusNames[p.status]||p.status}</b></div>)}
  </div>
 }
