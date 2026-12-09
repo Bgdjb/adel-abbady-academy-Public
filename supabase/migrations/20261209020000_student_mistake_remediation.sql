@@ -8,18 +8,19 @@ begin
  if v_user is null or private.current_academy_role() is distinct from 'student' then raise exception 'Student authentication required' using errcode='42501'; end if;
  if not exists(select 1 from public.enrollments e join public.courses c on c.id=e.course_id where e.student_id=v_user and e.course_id=p_course_id and e.status='active' and c.published=true) then raise exception 'Active enrollment required' using errcode='42501'; end if;
  return query
- with wrong as (
-  select q.id,max(qa.submitted_at) last_wrong
+ with latest as (
+  select distinct on(q.id) q.id,qa.submitted_at,
+   lower(btrim(coalesce(q.answer_key->>'answer','')))=lower(btrim(coalesce(ans.value #>> '{}',''))) as is_correct
   from public.quiz_attempts qa
   cross join lateral jsonb_each(coalesce(qa.answers,'{}'::jsonb)) ans
   join public.question_bank q on q.id=(ans.key)::uuid and q.course_id=p_course_id
   where qa.student_id=v_user and qa.course_id=p_course_id and qa.submitted_at is not null
-   and lower(btrim(coalesce(q.answer_key->>'answer','')))<>lower(btrim(coalesce(ans.value #>> '{}','')))
-  group by q.id
- )
+   and q.question_type in ('mcq','true_false')
+  order by q.id,qa.submitted_at desc,qa.id desc
+ ), wrong as (select id,submitted_at from latest where is_correct=false)
  select q.id,q.course_id,q.skill,q.question_type,q.prompt,q.options,q.explanation,q.difficulty
  from wrong w join public.question_bank q on q.id=w.id
- order by w.last_wrong desc,q.difficulty asc
+ order by w.submitted_at desc,q.difficulty asc
  limit greatest(1,least(coalesce(p_limit,20),30));
 end; $$;
 revoke all on function private.get_student_mistake_questions(uuid,integer) from public,anon,authenticated;
