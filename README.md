@@ -8,8 +8,11 @@ Arabic-first English learning platform. React + TypeScript + Vite + Supabase.
 3. Run `npm install`, then `npm run dev`.
 4. Run `npm run build` to type-check and build.
 
-## Deploy
-Connect this repository to Cloudflare Pages. Build command: `npm run build`; output directory: `dist`. Add both VITE_ environment variables in Pages settings.
+## Deploy (GitHub Pages)
+1. Open repository Settings → Pages.
+2. Under Build and deployment, set Source to **GitHub Actions** (not Deploy from a branch). The repository root contains Vite source files; serving the root directly causes a blank page because browsers cannot execute TSX source files.
+3. The `Build and deploy academy` workflow runs `npm run build` and deploys the generated `dist/` artifact.
+4. Keep the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` configured if overriding the safe public defaults.
 
 ## Current scope
 Authentication, role-aware portal shell, course browsing, teacher course creation, student enrollment, assignments/submissions, parent linked-student view, and admin overview use the existing Supabase schema. This is an initial working foundation, not a claim that all planned LMS capabilities are complete. No service-role key belongs in the browser. Staff roles must be assigned securely by an administrator; never trust a role selected in a public signup form.
