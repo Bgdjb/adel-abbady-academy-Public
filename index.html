@@ -10,6 +10,32 @@
     <meta name="apple-mobile-web-app-title" content="ADEL ACADEMY" />
     <meta name="description" content="ADEL ABBADY ENGLISH ACADEMY — تعلّم الإنجليزية بثقة، من الأساس إلى الإتقان." />
     <title>ADEL ABBADY ENGLISH ACADEMY</title>
+    <script>
+      // One-time recovery from stale app-shell/service-worker caches on mobile browsers.
+      (function () {
+        if (!('serviceWorker' in navigator)) return;
+        window.addEventListener('load', async function () {
+          try {
+            var registrations = await navigator.serviceWorker.getRegistrations();
+            var appRegistrations = registrations.filter(function (registration) {
+              return new URL(registration.scope).pathname.startsWith('/adel-abbady-academy-Public/');
+            });
+            var removed = await Promise.all(appRegistrations.map(function (registration) {
+              return registration.unregister();
+            }));
+            var cacheNames = 'caches' in window ? await caches.keys() : [];
+            var deleted = await Promise.all(cacheNames.filter(function (name) {
+              return name.startsWith('adel-academy-');
+            }).map(function (name) { return caches.delete(name); }));
+            if (removed.some(Boolean) || deleted.some(Boolean)) {
+              window.location.reload();
+            }
+          } catch (error) {
+            console.warn('Academy cache recovery skipped:', error);
+          }
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root">
