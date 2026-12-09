@@ -131,8 +131,8 @@ function Metric({title,value}:{title:string;value:number}){return <div className
 function GradeWhatsAppActions({student,assignmentTitle,score,maxScore,feedback}:{student?:{full_name?:string;phone?:string|null;parent_phone?:string|null};assignmentTitle:string;score:number|null;maxScore:number;feedback?:string|null}){
  if(score===null)return null;
  const percent=maxScore>0?Math.round(score/maxScore*100):0;
- const message=['تقرير درجات من ADEL ABBADY ENGLISH ACADEMY','الطالب: '+(student?.full_name||'طالب'),'الواجب: '+assignmentTitle,'الدرجة: '+score+' من '+maxScore+' ('+percent+'%)',...(feedback?['ملاحظة المدرس: '+feedback]:[]),'تابع المستوى والواجبات من منصة ADEL.'].join('\\n');
- const url=(phone?:string|null)=>{const digits=(phone||'').replace(/\\D/g,'');const normalized=digits.startsWith('00')?digits.slice(2):digits.startsWith('0')?'20'+digits.slice(1):digits;if(normalized.length<10||normalized.length>15)return null;return 'https://wa.me/'+normalized+'?text='+encodeURIComponent(message)};
+ const message=['تقرير درجات من ADEL ABBADY ENGLISH ACADEMY','الطالب: '+(student?.full_name||'طالب'),'الواجب: '+assignmentTitle,'الدرجة: '+score+' من '+maxScore+' ('+percent+'%)',...(feedback?['ملاحظة المدرس: '+feedback]:[]),'تابع المستوى والواجبات من منصة ADEL.'].join('\n');
+ const url=(phone?:string|null)=>{const digits=(phone||'').replace(/\D/g,'');const normalized=digits.startsWith('00')?digits.slice(2):digits.startsWith('0')?'20'+digits.slice(1):digits;if(normalized.length<10||normalized.length>15)return null;return 'https://wa.me/'+normalized+'?text='+encodeURIComponent(message)};
  const parentUrl=url(student?.parent_phone),studentUrl=url(student?.phone);
  return <div className="grade-whatsapp-actions">{studentUrl?<a href={studentUrl} target="_blank" rel="noreferrer">واتساب الطالب ↗</a>:<small>أضف رقم الطالب من ملفه</small>}{parentUrl?<a href={parentUrl} target="_blank" rel="noreferrer">واتساب ولي الأمر ↗</a>:<small>أضف رقم ولي الأمر من ملف الطالب</small>}</div>;
 }
