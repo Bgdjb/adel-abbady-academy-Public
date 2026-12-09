@@ -270,3 +270,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .helpbot-panel>footer{margin:0;padding:12px 15px;border-top:1px solid #edf0f5;font:500 9px/1.8 'Cairo',sans-serif;letter-spacing:0;color:#8b97a9}
 @media(max-width:700px){.academy-helpbot{left:13px;bottom:14px}.helpbot-launcher{padding:12px 15px}.helpbot-panel{bottom:60px;left:-2px}.course-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.resource-upload-drop{display:grid;gap:7px;padding:17px;border:1.5px dashed #9bb5df;border-radius:12px;background:linear-gradient(135deg,#f4f8ff,#fff);color:#315b99;cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.resource-upload-drop:hover{border-color:#246bfa;background:#edf4ff;transform:translateY(-1px)}
+.resource-upload-drop span{font-size:13px;font-weight:800}
+.resource-upload-drop small{font-size:10px;color:#8090a8}
+.resource-upload-drop input{width:100%;font-size:11px;color:#53647d}
+.resource-upload-drop b{font-size:10px;color:#1f754e;overflow-wrap:anywhere}
