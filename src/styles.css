@@ -949,3 +949,33 @@ input:focus,textarea:focus,select:focus{border-color:#0f8b83!important;box-shado
 .daily-routine-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;background:var(--surface,#f7f9fc);color:var(--muted,#78869c);font-size:10px}.daily-routine-footer>div{display:flex;gap:8px;flex-wrap:wrap}.daily-routine-footer button:last-child{background:transparent;color:var(--muted,#78869c);border:1px solid var(--line,#dce4ee)}.daily-notice{padding:10px 13px;border-radius:10px;background:#fff7e5;color:#8a5b0a;font-size:12px}
 @media(max-width:850px){.daily-routine-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.daily-routine-page{padding:8px}.daily-routine-hero{align-items:flex-start;padding:17px}.daily-progress-ring{width:76px;height:76px;flex-basis:76px}.daily-progress-ring b{font-size:19px}.daily-summary{gap:7px}.daily-summary>div{padding:10px;grid-template-columns:28px 1fr;column-gap:6px}.daily-summary svg{width:27px;height:27px;padding:6px}.daily-summary b{font-size:16px}.daily-summary span{font-size:9px}.daily-panel{padding:14px}.daily-add-form{grid-template-columns:1fr 95px}.daily-add-form button{grid-column:1/-1}.prayer-state{font-size:9px}}
+
+
+/* ADEL Academy identity refresh — midnight navy, teal and warm gold */
+:root{
+ --adel-navy:#0b1730;--adel-navy-2:#122746;--adel-teal:#14b8a6;
+ --adel-teal-soft:#e5f7f4;--adel-gold:#e7b65a;--adel-ink:#17263f;
+ --adel-muted:#71809a;--adel-line:#e3eaf2;
+ --academy-teal:#0f9f91;--accent:#0f9f91;--accent-soft:#e5f7f4;
+}
+body{background:#f3f6fb;color:var(--adel-ink)}
+.sidebar{background:linear-gradient(180deg,#09152c 0%,#102542 58%,#12354a 100%);border-inline-end:1px solid #ffffff12;box-shadow:10px 0 36px #09152c18}
+.sidebar .brand-mark,.brand-mark{background:linear-gradient(135deg,#13a99a,#0e6474);box-shadow:0 9px 24px #0e9b9040}
+.sidebar .nav-item.active{background:linear-gradient(110deg,#0f9f91,#137e8d);border-color:#7ce3d455;box-shadow:0 8px 20px #0f9f9140}
+.sidebar .nav-item.active:before{background:var(--adel-gold)}
+.nav-item svg{color:#8ce0d5}
+.nav-group{border-color:#ffffff14;background:linear-gradient(145deg,#ffffff0d,#ffffff04)}
+.nav-group-toggle{color:#d2dfef}
+.topbar,.top-actions{color:var(--adel-ink)}
+.content{background:transparent}
+.stat-card,.course-card,.list-card,.ws-card,.panel,.card,.settings-card{border-color:var(--adel-line);box-shadow:0 10px 28px #14274608}
+button.primary,.primary,.btn-primary{background:linear-gradient(115deg,#0e9f91,#137e8d);border-color:transparent;box-shadow:0 7px 16px #0e9f9125}
+button.primary:hover,.primary:hover,.btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+input:focus,textarea:focus,select:focus{outline:2px solid #14b8a655!important;border-color:#14a99b!important}
+.auth-shell{background:radial-gradient(ellipse at 12% 8%,#d8f5ef 0,transparent 32%),radial-gradient(ellipse at 92% 88%,#f7e8c6 0,transparent 30%),linear-gradient(135deg,#f6f8fc,#eaf0f8)}
+.auth-panel{border:1px solid #e0e8f1;border-radius:24px;box-shadow:0 24px 70px #0b1c3820}
+.auth-panel h1,.auth-panel h2{color:#122746}
+.auth-panel .eyebrow{color:#0f9288;letter-spacing:.12em}
+.auth-panel .primary{background:linear-gradient(115deg,#0f9f91,#126b80)}
+.public-home .hero,.dashboard-hero,.welcome-banner{background:radial-gradient(circle at 88% 12%,#1bb5a733,transparent 30%),linear-gradient(120deg,#0b1730,#12385a 65%,#116d70);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
