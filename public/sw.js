@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adel-academy-shell-v4';
+const CACHE_NAME = 'adel-academy-shell-v5';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
 
