@@ -41,9 +41,10 @@ export default function AcademyEcosystem({userId,lang='ar'}:{userId:string;lang?
  useEffect(()=>{
   if(!loaded)return;
   try{localStorage.setItem(key,JSON.stringify(data))}catch{}
-  if(!supabase){setCloudStatus('محفوظة على هذا الجهاز فقط.');return}
+  const client=supabase;
+  if(!client){setCloudStatus('محفوظة على هذا الجهاز فقط.');return}
   const timer=window.setTimeout(async()=>{
-   const {error}=await supabase.from('academy_personal_workspaces').upsert({user_id:userId,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   const {error}=await client.from('academy_personal_workspaces').upsert({user_id:userId,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
    setCloudStatus(error?'تعذر المزامنة الآن؛ النسخة المحلية محفوظة.':'تم حفظ ومزامنة بياناتك.');
   },650);
   return()=>window.clearTimeout(timer);
