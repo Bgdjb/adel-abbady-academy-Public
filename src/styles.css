@@ -1042,3 +1042,28 @@ input:focus,textarea:focus,select:focus{outline:2px solid #14b8a655!important;bo
 .notice{border-radius:13px}
 @media(max-width:900px){.sidebar{width:min(286px,86vw)}.topbar{min-height:72px}.content{padding:16px}}
 @media(max-width:600px){.public-nav{padding:10px 14px}.public-hero{min-height:400px;padding:44px 22px}.public-hero h1{font-size:clamp(34px,10vw,48px)}.auth-shell{padding:12px}.auth-brand{padding:24px}.auth-panel{padding:22px}.topbar{gap:8px}.top-actions{flex-wrap:wrap}.user-chip{max-width:145px}.user-chip b{max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Per-account personalization studio */
+:root{--accent:#0f8b83;--academy-teal:var(--accent);--adel-page-surface:#f4f7fb;--adel-card-radius:16px;--adel-font-scale:1;--adel-sidebar-width:286px}
+body{font-size:calc(1rem * var(--adel-font-scale))}
+.app{background:var(--adel-page-surface)}
+.sidebar{width:var(--adel-sidebar-width)}
+.stat-card,.course-card,.list-card,.ws-card,.panel,.card,.settings-card,.appearance-panel{border-radius:var(--adel-card-radius)}
+[data-density="compact"] .nav-item{min-height:37px;padding-block:5px}
+[data-density="compact"] .content{padding:clamp(12px,1.6vw,22px)}
+[data-density="compact"] .stat-card,[data-density="compact"] .course-card,[data-density="compact"] .list-card{padding:12px}
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.personalizer-panel{display:grid;gap:18px;margin-top:18px}
+.personalizer-field{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line,#e2e8f0)}
+.personalizer-colors{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.personalizer-colors>button{width:34px;height:34px;border:2px solid #ffffff;border-radius:50%;box-shadow:0 0 0 1px #9aa8b8;cursor:pointer}
+.personalizer-colors label{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
+.personalizer-colors input[type=color]{width:38px;height:34px;padding:2px;border:1px solid #cbd5e1;border-radius:9px;background:#fff}
+.personalizer-actions{display:flex;gap:9px;flex-wrap:wrap}
+.personalizer-range{display:grid;gap:8px}
+.personalizer-range label{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.personalizer-range input{width:100%;accent-color:var(--accent)}
+.personalizer-check{display:flex;align-items:center;gap:10px;font-size:13px}
+.personalizer-check input{accent-color:var(--accent)}
+.personalizer-footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.personalizer-footer small{color:#087f60}
