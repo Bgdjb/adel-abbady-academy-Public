@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { supabase } from '../lib/supabase';
 import { BookOpen, Brain, CalendarClock, Check, CheckCircle2, Clock3, FileText, Flame, Lightbulb, Plus, Search, Sparkles, Target, Trash2, Trophy } from 'lucide-react';
 
 type Note = { id:string; title:string; body:string; tags:string; createdAt:number };
@@ -17,10 +18,36 @@ const styles:Record<string,CSSProperties>={panel:{background:'var(--surface,#fff
 export default function AcademyEcosystem({userId,lang='ar'}:{userId:string;lang?:'ar'|'en'}){
  const [data,setData]=useState<Data>(empty),[tab,setTab]=useState('mind'),[query,setQuery]=useState('');
  const [title,setTitle]=useState(''),[body,setBody]=useState(''),[extra,setExtra]=useState(''),[date,setDate]=useState('');
+ const [loaded,setLoaded]=useState(false),[cloudStatus,setCloudStatus]=useState('جاري تحميل بياناتك...');
  const key='adel-ecosystem-v1-'+userId;
  const ar=lang==='ar';
- useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw) as Partial<Data>;setData({...empty,...parsed})}}catch{setData(empty)}},[key]);
- useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{}},[data,key]);
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   let local:Data=empty;
+   try{const raw=localStorage.getItem(key);if(raw)local={...empty,...JSON.parse(raw) as Partial<Data>}}catch{local=empty}
+   if(!supabase){if(active){setData(local);setCloudStatus('الحفظ المحلي فقط — الاتصال السحابي غير مهيأ.');setLoaded(true)}return}
+   const {data:remote,error}=await supabase.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
+   if(!active)return;
+   if(error){setData(local);setCloudStatus('تعذر تحميل النسخة السحابية؛ تم فتح النسخة المحفوظة على الجهاز.');setLoaded(true);return}
+   if(remote?.payload&&typeof remote.payload==='object')setData({...empty,...remote.payload as Partial<Data>});
+   else setData(local);
+   setCloudStatus(remote?.payload?'تم تحميل بياناتك من السحابة.':'جاهز للحفظ السحابي.');
+   setLoaded(true);
+  };
+  void load();
+  return()=>{active=false};
+ },[key,userId]);
+ useEffect(()=>{
+  if(!loaded)return;
+  try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+  if(!supabase){setCloudStatus('محفوظة على هذا الجهاز فقط.');return}
+  const timer=window.setTimeout(async()=>{
+   const {error}=await supabase.from('academy_personal_workspaces').upsert({user_id:userId,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   setCloudStatus(error?'تعذر المزامنة الآن؛ النسخة المحلية محفوظة.':'تم حفظ ومزامنة بياناتك.');
+  },650);
+  return()=>window.clearTimeout(timer);
+ },[data,key,loaded,userId]);
  const visibleCapsules=data.capsules.filter(c=>c.revealAt<=today());
  const tabs=[['mind',ar?'MIND OS · ملاحظاتي':'MIND OS · Notes'],['space',ar?'PERSONAL SPACE · مهامي':'PERSONAL SPACE · Tasks'],['habits',ar?'HABIT ZERO · عاداتي':'HABIT ZERO · Habits'],['polyglot',ar?'POLYGLOT · مفرداتي':'POLYGLOT · Vocabulary'],['books',ar?'BOOK GENIUS · مكتبتي':'BOOK GENIUS · Library'],['capsule',ar?'TIME CAPSULE · كبسولة الزمن':'TIME CAPSULE · Time capsule'],['mystery',ar?'MYSTERY BOX · لغز اليوم':'MYSTERY BOX · Daily puzzle']];
  const add=(kind:string)=>{if(!title.trim())return;const id=uid();setData(d=>kind==='mind'?{...d,notes:[{id,title:title.trim(),body,tags:extra,createdAt:Date.now()},...d.notes]}:kind==='space'?{...d,tasks:[{id,title:title.trim(),done:false,due:date},...d.tasks]}:kind==='habits'?{...d,habits:[{id,title:title.trim(),checks:[]},...d.habits]}:kind==='polyglot'?{...d,words:[{id,word:title.trim(),meaning:body,example:extra},...d.words]}:kind==='books'?{...d,books:[{id,title:title.trim(),url:body,note:extra},...d.books]}:{...d,capsules:[{id,title:title.trim(),body,revealAt:date||today()},...d.capsules]});setTitle('');setBody('');setExtra('');setDate('')};
@@ -42,7 +69,7 @@ export default function AcademyEcosystem({userId,lang='ar'}:{userId:string;lang?
   {tab==='books'&&<div style={{display:'grid',gap:12}}>{form('books',[ar?'اسم الكتاب أو المورد':'Book or resource title',ar?'رابط الملف أو الصفحة':'File or page URL',ar?'ملاحظة':'Note'])}<section style={styles.panel}><h3><BookOpen size={18}/> {ar?'مكتبتي':'My library'}</h3>{data.books.map(b=>item(b.title,b.note,()=>remove('books',b.id),b.url?<a href={b.url} target="_blank" rel="noreferrer" style={{color:'#087f8c',fontWeight:700}}>{ar?'فتح':'Open'}</a>:null))}</section></div>}
   {tab==='capsule'&&<div style={{display:'grid',gap:12}}>{form('capsule',[ar?'عنوان الكبسولة':'Capsule title',ar?'اكتب الرسالة أو الذكرى':'Write your message...', ''],true)}<section style={styles.panel}><h3><CalendarClock size={18}/> {ar?'الكبسولات المتاحة':'Available capsules'}</h3>{visibleCapsules.map(c=>item(c.title,c.body,()=>remove('capsule',c.id)))}<h4>{ar?'مقفولة لحد موعدها':'Locked until reveal date'}</h4>{data.capsules.filter(c=>c.revealAt>today()).map(c=><div style={styles.row} key={c.id}><Clock3 size={16}/><b>{c.title}</b><span style={styles.muted}>{c.revealAt}</span></div>)}</section></div>}
   {tab==='mystery'&&<Mystery lang={lang} onWin={()=>setData(d=>({...d,xp:d.xp+15}))}/>}
-  <p style={{...styles.muted,textAlign:'center'}}>{ar?'الحفظ الحالي على هذا الجهاز والمتصفح فقط؛ لا تتم مزامنة هذه البيانات بين الأجهزة أو حسابات المستخدمين.':'Saved on this device and browser only; this version does not sync across devices or accounts.'}</p>
+  <p role="status" aria-live="polite" style={{...styles.muted,textAlign:'center'}}>{cloudStatus}</p>
  </section>;
 }
 function Mystery({lang,onWin}:{lang:'ar'|'en';onWin:()=>void}){const [answer,setAnswer]=useState(''),[done,setDone]=useState(false);const ar=lang==='ar';return <section style={styles.panel}><h3><Lightbulb size={18}/> {ar?'لغز منطقي':'Logic puzzle'}</h3><p style={styles.muted}>{ar?'ثلاثة كتب: أحمر وأزرق وأخضر. الأحمر ليس الأول، والأخضر يأتي بعد الأزرق مباشرة. ما الترتيب الصحيح؟':'Three books: red, blue and green. Red is not first, and green comes immediately after blue. What is the correct order?'}</p><select style={styles.field} value={answer} onChange={e=>setAnswer(e.target.value)}><option value="">{ar?'اختر الترتيب':'Choose an order'}</option><option value="RGB">Red · Green · Blue</option><option value="BGR">Blue · Green · Red</option><option value="BRG">Blue · Red · Green</option><option value="GBR">Green · Blue · Red</option></select><button style={{...styles.btn,marginTop:10}} disabled={!answer||done} onClick={()=>{if(answer==='BGR'){setDone(true);onWin()}}}>{ar?'تحقق من الإجابة':'Check answer'}</button>{done&&<p style={{color:'#16804a',fontWeight:700}}>{ar?'إجابة صحيحة! حصلت على 15 XP.':'Correct! You earned 15 XP.'}</p>}{answer&&answer!=='BGR'&&!done&&<p style={{color:'#b45353'}}>{ar?'جرّب مرة تانية.':'Try again.'}</p>}</section>}
