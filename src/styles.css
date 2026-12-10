@@ -1067,3 +1067,10 @@ body{font-size:calc(1rem * var(--adel-font-scale))}
 .personalizer-check input{accent-color:var(--accent)}
 .personalizer-footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .personalizer-footer small{color:#087f60}
+
+/* Reorderable, per-account navigation */
+.nav-item[draggable="true"]{cursor:grab;touch-action:pan-y}
+.nav-item[draggable="true"]:active{cursor:grabbing}
+.nav-item-dragging{opacity:.42;outline:2px dashed #8ce8d8;outline-offset:2px}
+.nav-item[draggable="true"] span{user-select:none}
+@media(prefers-reduced-motion:reduce){.nav-item-dragging{transition:none}}
