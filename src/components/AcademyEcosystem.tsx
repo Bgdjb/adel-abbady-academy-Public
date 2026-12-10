@@ -20,28 +20,29 @@ const styles:Record<string,CSSProperties>={panel:{background:'var(--surface,#fff
 export default function AcademyEcosystem({userId,lang='ar',role='student'}:{userId:string;lang?:'ar'|'en';role?:'admin'|'teacher'|'student'|'parent'}){
  const [data,setData]=useState<Data>(empty),[tab,setTab]=useState('mind'),[query,setQuery]=useState('');
  const [title,setTitle]=useState(''),[body,setBody]=useState(''),[extra,setExtra]=useState(''),[date,setDate]=useState('');
- const [loaded,setLoaded]=useState(false),[cloudStatus,setCloudStatus]=useState('جاري تحميل بياناتك...');
+ const [loadedKey,setLoadedKey]=useState(''),[cloudStatus,setCloudStatus]=useState('جاري تحميل بياناتك...');
  const key='adel-ecosystem-v1-'+userId;
  const ar=lang==='ar';
  useEffect(()=>{
   let active=true;
+  setLoadedKey('');
   const load=async()=>{
    let local:Data=empty;
    try{const raw=localStorage.getItem(key);if(raw)local={...empty,...JSON.parse(raw) as Partial<Data>}}catch{local=empty}
-   if(!supabase){if(active){setData(local);setCloudStatus('الحفظ المحلي فقط — الاتصال السحابي غير مهيأ.');setLoaded(true)}return}
+   if(!supabase){if(active){setData(local);setCloudStatus('الحفظ المحلي فقط — الاتصال السحابي غير مهيأ.');setLoadedKey(key)}return}
    const {data:remote,error}=await supabase.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
    if(!active)return;
-   if(error){setData(local);setCloudStatus('تعذر تحميل النسخة السحابية؛ تم فتح النسخة المحفوظة على الجهاز.');setLoaded(true);return}
+   if(error){setData(local);setCloudStatus('تعذر تحميل النسخة السحابية؛ تم فتح النسخة المحفوظة على الجهاز.');setLoadedKey(key);return}
    if(remote?.payload&&typeof remote.payload==='object')setData({...empty,...remote.payload as Partial<Data>});
    else setData(local);
    setCloudStatus(remote?.payload?'تم تحميل بياناتك من السحابة.':'جاهز للحفظ السحابي.');
-   setLoaded(true);
+   setLoadedKey(key);
   };
   void load();
   return()=>{active=false};
  },[key,userId]);
  useEffect(()=>{
-  if(!loaded)return;
+  if(loadedKey!==key)return;
   try{localStorage.setItem(key,JSON.stringify(data))}catch{}
   const client=supabase;
   if(!client){setCloudStatus('محفوظة على هذا الجهاز فقط.');return}
@@ -50,10 +51,10 @@ export default function AcademyEcosystem({userId,lang='ar',role='student'}:{user
    setCloudStatus(error?'تعذر المزامنة الآن؛ النسخة المحلية محفوظة.':'تم حفظ ومزامنة بياناتك.');
   },650);
   return()=>window.clearTimeout(timer);
- },[data,key,loaded,userId]);
+ },[data,key,loadedKey,userId]);
  const visibleCapsules=data.capsules.filter(c=>c.revealAt<=today());
  const tabs=[['mind',ar?'MIND OS · ملاحظاتي':'MIND OS · Notes'],['space',ar?'PERSONAL SPACE · مهامي':'PERSONAL SPACE · Tasks'],['habits',ar?'HABIT ZERO · عاداتي':'HABIT ZERO · Habits'],['polyglot',ar?'POLYGLOT · مفرداتي':'POLYGLOT · Vocabulary'],['books',ar?'BOOK GENIUS · مكتبتي':'BOOK GENIUS · Library'],['capsule',ar?'TIME CAPSULE · كبسولة الزمن':'TIME CAPSULE · Time capsule'],['mystery',ar?'MYSTERY BOX · لغز اليوم':'MYSTERY BOX · Daily puzzle'],['level',ar?'LEVEL UP · مستواي':'LEVEL UP · My level'],['exam',ar?'EXAM IQ · تحليل نتائجي':'EXAM IQ · Exam tracker'],...(role==='teacher'||role==='admin'?[['music',ar?'MUSIC STUDIO · مشاريعي':'MUSIC STUDIO · Projects']]:[])];
- const add=(kind:string)=>{if(!title.trim())return;const id=uid();setData(d=>kind==='mind'?{...d,notes:[{id,title:title.trim(),body,tags:extra,createdAt:Date.now()},...d.notes]}:kind==='space'?{...d,tasks:[{id,title:title.trim(),done:false,due:date},...d.tasks]}:kind==='habits'?{...d,habits:[{id,title:title.trim(),checks:[]},...d.habits]}:kind==='polyglot'?{...d,words:[{id,word:title.trim(),meaning:body,example:extra},...d.words]}:kind==='books'?{...d,books:[{id,title:title.trim(),url:body,note:extra},...d.books]}:kind==='exam'?{...d,exams:[{id,subject:title.trim(),score:Math.max(0,Math.min(100,Number(body)||0)),total:100,date:date||today(),note:extra},...d.exams],xp:d.xp+5}:kind==='music'?{...d,music:[{id,title:title.trim(),idea:body,status:extra||'فكرة جديدة'},...d.music]}:{...d,capsules:[{id,title:title.trim(),body,revealAt:date||today()},...d.capsules]});setTitle('');setBody('');setExtra('');setDate('')};
+ const add=(kind:string)=>{if(!title.trim())return;if(kind==='books'&&body.trim()&&!/^https?:\/\//i.test(body.trim())){setCloudStatus(ar?'الرابط لازم يبدأ بـ http:// أو https://':'Links must start with http:// or https://');return;}const id=uid();setData(d=>kind==='mind'?{...d,notes:[{id,title:title.trim(),body,tags:extra,createdAt:Date.now()},...d.notes]}:kind==='space'?{...d,tasks:[{id,title:title.trim(),done:false,due:date},...d.tasks]}:kind==='habits'?{...d,habits:[{id,title:title.trim(),checks:[]},...d.habits]}:kind==='polyglot'?{...d,words:[{id,word:title.trim(),meaning:body,example:extra},...d.words]}:kind==='books'?{...d,books:[{id,title:title.trim(),url:body,note:extra},...d.books]}:kind==='exam'?{...d,exams:[{id,subject:title.trim(),score:Math.max(0,Math.min(100,Number(body)||0)),total:100,date:date||today(),note:extra},...d.exams],xp:d.xp+5}:kind==='music'?{...d,music:[{id,title:title.trim(),idea:body,status:extra||'فكرة جديدة'},...d.music]}:{...d,capsules:[{id,title:title.trim(),body,revealAt:date||today()},...d.capsules]});setTitle('');setBody('');setExtra('');setDate('')};
  const remove=(kind:string,id:string)=>setData(d=>({...d,notes:kind==='mind'?d.notes.filter(x=>x.id!==id):d.notes,tasks:kind==='space'?d.tasks.filter(x=>x.id!==id):d.tasks,habits:kind==='habits'?d.habits.filter(x=>x.id!==id):d.habits,words:kind==='polyglot'?d.words.filter(x=>x.id!==id):d.words,books:kind==='books'?d.books.filter(x=>x.id!==id):d.books,capsules:kind==='capsule'?d.capsules.filter(x=>x.id!==id):d.capsules,exams:kind==='exam'?d.exams.filter(x=>x.id!==id):d.exams,music:kind==='music'?d.music.filter(x=>x.id!==id):d.music}));
  const toggleTask=(id:string)=>setData(d=>{const tasks=d.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);const before=d.tasks.find(t=>t.id===id)?.done;return {...d,tasks,xp:Math.max(0,d.xp+(before?-10:10))}});
  const checkHabit=(id:string)=>setData(d=>({...d,habits:d.habits.map(h=>h.id===id?{...h,checks:h.checks.includes(today())?h.checks.filter(x=>x!==today()):[...h.checks,today()]}:h)}));
