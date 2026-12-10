@@ -47,7 +47,10 @@ export default function AcademyEcosystem({userId,lang='ar',role='student'}:{user
   const client=supabase;
   if(!client){setCloudStatus('محفوظة على هذا الجهاز فقط.');return}
   const timer=window.setTimeout(async()=>{
-   const {error}=await client.from('academy_personal_workspaces').upsert({user_id:userId,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   const {data:existing,error:readError}=await client.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
+   if(readError){setCloudStatus('تعذر قراءة بياناتك السحابية؛ النسخة المحلية محفوظة.');return}
+   const payload={...(existing?.payload||{}),...data};
+   const {error}=await client.from('academy_personal_workspaces').upsert({user_id:userId,payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});
    setCloudStatus(error?'تعذر المزامنة الآن؛ النسخة المحلية محفوظة.':'تم حفظ ومزامنة بياناتك.');
   },650);
   return()=>window.clearTimeout(timer);
