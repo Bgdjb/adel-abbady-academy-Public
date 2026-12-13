@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import type {FormEvent} from 'react';
 import {supabase} from '../lib/supabase';
-import {BookOpen,Brain,CheckCircle2,ClipboardList,Download,FileText,GraduationCap,Layers,Plus,RefreshCw,Save,Sparkles,Target,Trash2,Volume2,Printer} from 'lucide-react';
+import {BookOpen,Brain,CheckCircle2,ClipboardList,Download,FileText,GraduationCap,Layers,Plus,RefreshCw,Save,Sparkles,Target,Trash2,Volume2} from 'lucide-react';
 
 type Role='admin'|'teacher'|'student'|'parent';
 type WordCard={id:string;word:string;meaning:string;example:string;dueAt:string;interval:number;ease:number;reps:number};
