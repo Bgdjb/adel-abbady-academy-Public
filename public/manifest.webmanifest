@@ -1,8 +1,8 @@
 {
   "id": "/adel-abbady-academy-Public/",
-  "name": "ADEL ABBADY ENGLISH ACADEMY",
-  "short_name": "ADEL ACADEMY",
-  "description": "أكاديمية تفاعلية لتعلّم الإنجليزية والتدريب على المهارات الست",
+  "name": "ENGLISH MAN · ADEL ABBADY ENGLISH ACADEMY",
+  "short_name": "ENGLISH MAN",
+  "description": "منصة ENGLISH MAN لتعلّم الإنجليزية بالدروس المصوّرة والاختبارات الذكية ومتابعة التقدم.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/adel-abbady-academy-Public/?source=pwa",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#102a35",
-  "theme_color": "#102a35",
+  "background_color": "#071426",
+  "theme_color": "#071426",
   "categories": [
     "education",
     "productivity"
