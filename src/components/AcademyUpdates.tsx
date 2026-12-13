@@ -1,0 +1,19 @@
+import {useCallback,useEffect,useState} from 'react';
+import {BellRing,CalendarClock,ExternalLink,RefreshCw,Sparkles,GitCommit,Info} from 'lucide-react';
+type Entry={sha:string;html_url:string;commit:{message:string;author?:{date?:string;name?:string}}};
+const API='https://api.github.com/repos/Bgdjb/adel-abbady-academy-Public/commits?per_page=12';
+const CACHE='adel-academy-updates-v1';
+function dateLabel(value?:string){if(!value)return'التاريخ غير متاح';const d=new Date(value);return Number.isNaN(d.getTime())?'التاريخ غير متاح':d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}
+export default function AcademyUpdates(){
+ const [items,setItems]=useState<Entry[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[updatedAt,setUpdatedAt]=useState(''),[cached,setCached]=useState(false);
+ const refresh=useCallback(async(force=false)=>{setLoading(true);setError('');try{const raw=localStorage.getItem(CACHE);if(!force&&raw){const saved=JSON.parse(raw);if(saved.day===new Date().toISOString().slice(0,10)&&Array.isArray(saved.items)){setItems(saved.items);setUpdatedAt(saved.fetchedAt);setCached(true);setLoading(false);return}}
+ const response=await fetch(API,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error(response.status===403?'وصلنا للحد المؤقت لطلبات سجل التحديثات. حاول لاحقًا.':'تعذر تحميل سجل التحديثات الآن.');const data=(await response.json()) as Entry[];const safe=Array.isArray(data)?data.filter(x=>x?.sha&&x?.commit?.message).slice(0,12):[];const stamp=new Date().toISOString();setItems(safe);setUpdatedAt(stamp);setCached(false);localStorage.setItem(CACHE,JSON.stringify({day:new Date().toISOString().slice(0,10),fetchedAt:stamp,items:safe}))}catch(e:any){setError(e?.message||'تعذر تحميل التحديثات.');try{const raw=localStorage.getItem(CACHE);if(raw){const saved=JSON.parse(raw);if(Array.isArray(saved.items)){setItems(saved.items);setUpdatedAt(saved.fetchedAt);setCached(true)}}}catch{}}finally{setLoading(false)}},[]);
+ useEffect(()=>{void refresh()},[refresh]);
+ return <section className="academy-updates" dir="rtl">
+  <header className="updates-hero"><div className="updates-hero-icon"><BellRing size={30}/></div><div><span className="eyebrow">ACADEMY CHANGELOG</span><h2>التحديثات اليومية</h2><p>آخر التعديلات المنشورة على الأكاديمية، مرتبة من الأحدث للأقدم.</p></div><button type="button" onClick={()=>void refresh(true)} disabled={loading}><RefreshCw size={16}/>{loading?'جارٍ التحديث':'تحديث الآن'}</button></header>
+  <div className="updates-note"><Info size={17}/><span>يتم جلب سجل التغييرات العام من مستودع الأكاديمية مرة يوميًا، ويمكنك طلب التحديث يدويًا. هذا السجل يعرض تغييرات المشروع المنشورة، وليس إشعارات درجات أو رسائل شخصية.</span></div>
+  {error&&<p className="updates-error">{error}</p>}
+  {loading&&!items.length?<div className="updates-empty">جارٍ جلب آخر التحديثات…</div>:items.length?<div className="updates-list">{items.map((item,i)=><article className="updates-item" key={item.sha}><div className="updates-item-icon"><GitCommit size={17}/></div><div className="updates-item-body"><div className="updates-item-top"><b>{i===0?'أحدث تحديث':'تحديث '+(items.length-i)}</b><small><CalendarClock size={13}/>{dateLabel(item.commit.author?.date)}</small></div><p>{item.commit.message.split('\n')[0]}</p><small className="updates-sha">{item.sha.slice(0,8)} · {item.commit.author?.name||'Academy team'}</small><a href={item.html_url} target="_blank" rel="noreferrer">تفاصيل التغيير <ExternalLink size={13}/></a></div></article>)}</div>:<div className="updates-empty"><Sparkles size={25}/><b>لسه مفيش تحديثات معروضة</b><span>لما تنزل تعديلات جديدة هتظهر هنا.</span></div>}
+  {updatedAt&&<small className="updates-footer">آخر مزامنة: {dateLabel(updatedAt)} {cached?' · من النسخة المحفوظة لهذا اليوم':''}</small>}
+ </section>
+}
