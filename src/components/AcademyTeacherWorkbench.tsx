@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { ClipboardList, CalendarDays, Megaphone, Users, Plus, Trash2, Copy, CheckCircle2, Clock3 } from 'lucide-react';
 
