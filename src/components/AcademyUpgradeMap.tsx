@@ -1,4 +1,4 @@
-import {Activity,AudioLines,Award,BrainCircuit,CalendarCheck,ChartNoAxesCombined,ClipboardList,Compass,GraduationCap,Lightbulb,LockKeyhole,MessageCircle,Puzzle,Rocket,Sparkles,Target,Users,Workflow,BookOpen,Palette} from 'lucide-react';
+import {AudioLines,BrainCircuit,ChartNoAxesCombined,ClipboardList,Compass,GraduationCap,Rocket,Sparkles,Users,Workflow,BookOpen} from 'lucide-react';
 
 type Item={title:string;status:'موجود'|'تطوير'|'جديد'};
 const make=(titles:string[],existing:number[],improve:number[]=[]):Item[]=>titles.map((title,i)=>({title,status:existing.includes(i)?'موجود':improve.includes(i)?'تطوير':'جديد'}));
@@ -20,7 +20,7 @@ const groups=[
  ],[0,1,6,7,8],[2,3,4,5])},
  {title:'ولي الأمر والدعم الأسري',icon:Users,items:make([
   'ربط حساب ولي الأمر بحساب الطالب بموافقة','ملخص درجات الاختبارات للطالب وولي الأمر','إشعار بنتيجة الاختبار داخل المنصة','إشعار حضور وغياب الحصة','تقرير أسبوعي للتقدم والالتزام','تصدير تقرير PDF واضح لولي الأمر','تقويم موحد للاختبارات والتسليمات','اقتراحات دعم منزلية بسيطة وغير ضاغطة','متابعة أكثر من ابن من حساب واحد','قناة تواصل منظمة مع المدرس'
- ],[0,1,2],[4,5,6],[3,7,8,9])},
+ ],[0,1,2],[4,5,6])},
  {title:'المجتمع والتحفيز',icon:Award,items:make([
   'مجتمع أكاديمي بإشراف المدرس','مجموعات تعلم حسب الصف أو المستوى','تحديات أسبوعية فردية وجماعية','لوحة إنجاز تقارن الطالب بتقدمه الشخصي','سلاسل مراجعة مرنة دون عقوبات','شارات لإنجازات الفهم والاستمرارية','مشاركة ملف أو سؤال مع المجموعة','مراجعة أقران للكتابة وفق Rubric','جلسات أسئلة وأجوبة مجدولة','أدوات إبلاغ وإشراف وحماية للمجتمع'
  ],[0,1,5],[2,3,4,6],[7,8,9])},
@@ -40,7 +40,6 @@ export default function AcademyUpgradeMap(){
  const existing=groups.reduce((n,g)=>n+g.items.filter(x=>x.status==='موجود').length,0);
  const improve=groups.reduce((n,g)=>n+g.items.filter(x=>x.status==='تطوير').length,0);
  const fresh=total-existing-improve;
- const icons=[Lightbulb,Target,Palette,Puzzle,MessageCircle,Activity];
  return <section className="upgrade-map">
   <div className="upgrade-map-hero"><div className="upgrade-map-orb"><BrainCircuit size={42}/><span/></div><div><span className="eyebrow">THE 100-FEATURE ACADEMY BLUEPRINT</span><h2>خريطة تطوير الأكاديمية · 100 فكرة</h2><p>خريطة مستخلصة من أنماط المزايا الظاهرة في المنصات المرجعية، ومكيّفة لتعليم الإنجليزية وتشغيل أكاديميتك. الحالة توضح ما هو موجود بالفعل أو يحتاج تطويرًا أو ما زال اقتراحًا.</p><div className="upgrade-map-stats"><span><b>{total}</b> فكرة</span><span><b>{groups.length}</b> محاور</span><span><b>{existing}</b> موجودة</span><span><b>{improve}</b> تطوير</span><span><b>{fresh}</b> جديدة</span></div></div></div>
   <div className="upgrade-status-legend"><span className="existing">موجود بالفعل</span><span className="improve">يحتاج استكمال أو تحسين</span><span className="fresh">اقتراح جديد</span></div>
