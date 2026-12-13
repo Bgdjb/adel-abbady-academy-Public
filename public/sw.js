@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Cache only the static application shell. Auth and database requests are never cached.
-  if (url.pathname.includes('/assets/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest')) {
+  if (url.pathname.includes('/assets/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/share-system.js')) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok && response.type === 'basic') {
