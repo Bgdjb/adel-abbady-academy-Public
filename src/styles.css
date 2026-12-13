@@ -1233,3 +1233,57 @@ body{background:#f1f5fb;color:var(--adel-ink)}
 @media(max-width:900px){.sidebar{width:278px}.main{margin-right:278px;width:calc(100% - 278px)}}
 @media(max-width:700px){.sidebar{width:min(88vw,330px);padding:16px 13px}.main{margin-right:0;width:100%}.sidebar .nav-item{min-height:48px}.nav-group{margin-bottom:9px}.sidebar.collapsed{width:min(88vw,330px)}.sidebar.collapsed .brand>div:nth-child(2),.sidebar.collapsed .nav-search,.sidebar.collapsed .nav-master-toggle span,.sidebar.collapsed .nav-group-heading span,.sidebar.collapsed .nav-group-meta,.sidebar.collapsed .nav-item span,.sidebar.collapsed .help-card{display:initial}.sidebar.collapsed .nav-item{justify-content:flex-start;padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.sidebar .nav-item,.nav-group{transition:none}}
+
+
+/* ADEL ABBADY Academy — unified premium learning identity */
+:root{
+ --adel-ink:#173437;--adel-deep:#102d31;--adel-teal:#087e78;--adel-lime:#b5cf73;
+ --adel-paper:#f4f2e9;--adel-mist:#e8eee7;--adel-coral:#d87969;
+ --accent:#087e78;--academy-teal:#087e78;--adel-page-surface:#f4f2e9;
+ --adel-card-radius:18px;
+}
+body{background:var(--adel-paper);color:var(--adel-ink)}
+.app{background:radial-gradient(ellipse at 78% 0%,#dcebe1 0,transparent 27%),radial-gradient(ellipse at 4% 85%,#e9eadb 0,transparent 25%),var(--adel-paper)}
+.sidebar{background:linear-gradient(165deg,#102d31 0%,#153d3d 58%,#0b252a 100%);box-shadow:12px 0 38px #102d311c}
+.sidebar .brand-mark{background:linear-gradient(145deg,#b5cf73,#3da99a);color:#102d31;box-shadow:0 9px 24px #061d1b50}
+.sidebar .brand small{color:#b8d8bb}
+.sidebar .nav-group{background:linear-gradient(145deg,#ffffff10,#ffffff04);border-color:#c9e2d01c}
+.sidebar .nav-group-heading>svg,.sidebar .nav-item>svg{color:#a8d8c8}
+.sidebar .nav-item.active{background:linear-gradient(100deg,#087e78,#459b79);box-shadow:inset -3px 0 #c0dc7e,0 8px 20px #031d1b55}
+.sidebar .nav-item:hover{background:#ffffff14;color:#fff}
+.sidebar .help-card{background:linear-gradient(140deg,#1b514d,#183a3c);border-color:#8ac7a433;color:#c3e3a0}
+.topbar{background:#fbfaf4e8;border-bottom-color:#dce4d9;backdrop-filter:blur(16px)}
+.topbar .eyebrow{color:#087e78}.topbar h2{color:#173437}
+.icon-btn,.lang{background:#fffef8;border-color:#dce4d9;color:#31534e}
+.content{padding-top:clamp(20px,2.6vw,36px)}
+.welcome{background:radial-gradient(circle at 82% 12%,#b5cf7330,transparent 25%),linear-gradient(115deg,#102d31 0%,#18504b 62%,#087e78 100%);border:1px solid #ffffff22;border-radius:25px;box-shadow:0 22px 50px #103d361c}
+.welcome .eyebrow{color:#c4df91}.welcome h1{color:#fffdf3}.welcome p{color:#d4e6d9}
+.welcome .primary,.primary,.auth-panel .primary{background:linear-gradient(110deg,#087e78,#2f9c83);box-shadow:0 9px 22px #087e7829}
+.welcome .primary:hover,.primary:hover{background:linear-gradient(110deg,#076e69,#268b75)}
+.welcome-art{color:#c6df95}.welcome-art-core{background:linear-gradient(145deg,#ffffff27,#ffffff0b);border-color:#d9edb35a}
+.section-head h3{color:#173437}
+.stat-card{background:linear-gradient(145deg,#fffef9,#f2f4e9);border-color:#dce4d9;box-shadow:0 8px 24px #1734370a}
+.stat-card:nth-child(4n+1) .stat-icon{background:#dff0e7;color:#087e78}
+.stat-card:nth-child(4n+2) .stat-icon{background:#e9efd8;color:#668b36}
+.stat-card:nth-child(4n+3) .stat-icon{background:#f6e8df;color:#b86b56}
+.stat-card:nth-child(4n) .stat-icon{background:#e4eef0;color:#3b7e83}
+.course-card,.list-card,.ws-card{background:#fffef9;border-color:#dce4d9;box-shadow:0 8px 24px #1734370a}
+.course-cover{background:radial-gradient(circle at 88% 18%,#ffffff3b,transparent 22%),linear-gradient(125deg,#153d3d,#087e78 64%,#91b85c)}
+.course-cover:after{border-color:#ffffff55}
+.pill{background:#e3f0e8;color:#176b5f}
+.skill-icon{background:#e3f0e8;color:#087e78}
+.notice{background:#e8f1e8;color:#24594d}
+.auth-shell{background:radial-gradient(circle at 5% 12%,#dcebe1 0,transparent 30%),radial-gradient(circle at 94% 86%,#f2e2d8 0,transparent 29%),linear-gradient(135deg,#f7f5ed,#eaf0e8)}
+.auth-brand{background:radial-gradient(circle at 78% 22%,#b5cf7330,transparent 25%),linear-gradient(145deg,#102d31,#18504b 68%,#087e78)}
+.auth-brand .brand-mark{background:linear-gradient(135deg,#b5cf73,#2ca494);color:#102d31}
+.auth-panel{background:#fffef9;border-color:#e2e8dc;box-shadow:0 25px 70px #17343718}
+.auth-panel input,.auth-panel select{background:#fafaf4;border-color:#dce5d9}
+.auth-panel input:focus,.auth-panel select:focus{border-color:#087e78;box-shadow:0 0 0 4px #087e781a}
+.public-home{background:var(--adel-paper);color:var(--adel-ink)}
+.public-nav{background:#fffef9;border-bottom-color:#dce4d9}
+.public-hero{background:radial-gradient(circle at 82% 28%,#b5cf7330,transparent 25%),linear-gradient(120deg,#102d31 0%,#18504b 57%,#087e78 100%)}
+.public-hero h1{color:#fffdf3}.public-hero h1 em{color:#c7df91}.public-hero p{color:#d5e6dc}
+.public-points span{background:#e3f0e8;color:#1c6b60}
+.public-art{background:linear-gradient(140deg,#153d3d,#087e78);color:#e5f0d6}
+.ws-card h3{color:#173437}.ws-action{background:#e6f1e8;color:#087e78;border-color:#cfe1d3}
+@media(max-width:700px){.topbar{background:#fbfaf4}.welcome{border-radius:20px}.content{padding-inline:14px}}
