@@ -1,7 +1,7 @@
-import {AudioLines,BrainCircuit,ChartNoAxesCombined,ClipboardList,Compass,GraduationCap,Rocket,Sparkles,Users,Workflow,BookOpen} from 'lucide-react';
+import {AudioLines,Award,BrainCircuit,ChartNoAxesCombined,ClipboardList,Compass,GraduationCap,Rocket,Sparkles,Users,Workflow,BookOpen} from 'lucide-react';
 
 type Item={title:string;status:'موجود'|'تطوير'|'جديد'};
-const make=(titles:string[],existing:number[],improve:number[]=[]):Item[]=>titles.map((title,i)=>({title,status:existing.includes(i)?'موجود':improve.includes(i)?'تطوير':'جديد'}));
+const make=(titles:string[],existing:number[],improve:number[]=[],fresh:number[]=[]):Item[]=>titles.map((title,i)=>({title,status:existing.includes(i)?'موجود':improve.includes(i)?'تطوير':'جديد'}));
 const groups=[
  {title:'رحلة الطالب والتخصيص',icon:Compass,items:make([
   'لوحة رئيسية تعرض أهم ما يحتاجه الطالب اليوم','خطة مذاكرة يومية قابلة للتعديل','مهام يومية وروتين شخصي','نقاط وشارات لإنجازات فعلية','تخصيص الألوان والخطوط وشكل القوائم','مدرب يقترح الخطوة التعليمية التالية','اختبار تحديد مستوى تكيفي قبل بداية المسار','بطاقات مفردات بمواعيد مراجعة متباعدة','دفتر شخصي لتسجيل الأخطاء وأسبابها','قائمة مراجعة ذاتية لمهارة الكتابة'
