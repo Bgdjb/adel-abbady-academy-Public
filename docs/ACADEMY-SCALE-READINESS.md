@@ -69,4 +69,4 @@ create index if not exists academy_profiles_pending_created_idx
 - Do not call the target production-ready until test results are reviewed.
 
 ## Important distinction
-A 10,000-student account roster is not the same as 1,000 concurrent users. Supabase Free currently allows up to 200 Realtime concurrent connections, so realtime-heavy usage at the requested scale needs a plan review and measured testing.
+A 10,000-student account roster is not the same as 10,000 concurrent sessions. Define expected peak concurrency from real class schedules and test that workload. Supabase Free currently allows up to 200 Realtime concurrent connections, so realtime-heavy usage at the requested scale needs a plan review and measured testing.
