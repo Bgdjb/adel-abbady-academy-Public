@@ -1,49 +1,71 @@
-import {AudioLines,Award,BrainCircuit,ChartNoAxesCombined,ClipboardList,Compass,GraduationCap,Rocket,Sparkles,Users,Workflow,BookOpen} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { BrainCircuit, Sparkles, Search, Filter } from 'lucide-react';
+import { academyIdeas, academyIdeaCategories } from '../data/academy400Ideas';
 
-type Item={title:string;status:'موجود'|'تطوير'|'جديد'};
-const make=(titles:string[],existing:number[],improve:number[]=[],_fresh:number[]=[]):Item[]=>titles.map((title,i)=>({title,status:existing.includes(i)?'موجود':improve.includes(i)?'تطوير':'جديد'}));
-const groups=[
- {title:'رحلة الطالب والتخصيص',icon:Compass,items:make([
-  'لوحة رئيسية تعرض أهم ما يحتاجه الطالب اليوم','خطة مذاكرة يومية قابلة للتعديل','مهام يومية وروتين شخصي','نقاط وشارات لإنجازات فعلية','تخصيص الألوان والخطوط وشكل القوائم','مدرب يقترح الخطوة التعليمية التالية','اختبار تحديد مستوى تكيفي قبل بداية المسار','بطاقات مفردات بمواعيد مراجعة متباعدة','دفتر شخصي لتسجيل الأخطاء وأسبابها','قائمة مراجعة ذاتية لمهارة الكتابة'
- ],[0,1,2,3,4,5],[7,8,9])},
- {title:'تعلّم اللغة الإنجليزية والمهارات الست',icon:AudioLines,items:make([
-  'مسارات Grammar مرتبة حسب المستوى','مجموعات Vocabulary حسب الموضوع والمستوى','تدريب قراءة بنصوص وأسئلة فهم','تدريب Listening مع نص مفرغ وأسئلة','مهام Speaking بتسجيل صوت الطالب','معمل نطق للأصوات والكلمات الصعبة','Rubric واضح لتقييم الكتابة','قاموس ثنائي اللغة مع أمثلة سياقية','دروس قصيرة من 5 إلى 10 دقائق','خريطة تقدم منفصلة لكل مهارة'
- ],[0,1,8,9],[6])},
- {title:'الكورسات وتجربة الدرس',icon:BookOpen,items:make([
-  'تصنيف الكورسات حسب الصف والمستوى','تقسيم الكورس إلى وحدات ودروس','مشغل فيديو مع حفظ موضع المشاهدة','ملفات الدرس وروابطه في مكان واحد','إشارات مرجعية للعودة إلى نقطة مهمة','ملاحظات خاصة مرتبطة بكل درس','جدولة نزول المحتوى ومواعيد فتحه','وسوم للمهارة والدرس والصعوبة','مسار متطلبات سابق قبل فتح درس متقدم','منطقة أسئلة مرتبطة بالدرس للطلاب'
- ],[0,1,3,6],[2,4,5,7])},
- {title:'الاختبارات وبنك الأسئلة',icon:ClipboardList,items:make([
-  'بنك أسئلة مصنف حسب المهارة والدرس','اختبارات بوقت محدد وتعليمات واضحة','تصحيح تلقائي للأسئلة الموضوعية','مراجعة الإجابات بعد تسليم الاختبار','تدريبات علاجية من الأخطاء السابقة','مخطط توزيع أسئلة الامتحان والدرجات','نماذج متعددة بترتيب أسئلة متغير','رفع مستوى الصعوبة تدريجيًا حسب الأداء','تحليل الأسئلة الأكثر تسببًا في الأخطاء','سجل محاولات يوضح التقدم عبر الزمن'
- ],[0,1,2,3,4],[5,6,7,8,9])},
- {title:'استوديو المدرس وصناعة المحتوى',icon:GraduationCap,items:make([
-  'إنشاء كورس ووحدات ودروس من لوحة المدرس','استوديو محتوى لإدارة الدروس والملفات','مهندس خطة درس بالأهداف والتوقيت والأنشطة','مصنع أوراق عمل قابلة للتصدير والطباعة','مخطط امتحان يوزع المهارات والصعوبة','قوالب جاهزة لحصص Grammar وVocabulary','مكتبة وسائط ومصادر مصنفة','إدارة حضور وغياب المجموعات','لوحة متابعة تسليم الواجبات','تقرير تحضير أسبوعي للمدرس'
- ],[0,1,6,7,8],[2,3,4,5])},
- {title:'ولي الأمر والدعم الأسري',icon:Users,items:make([
-  'ربط حساب ولي الأمر بحساب الطالب بموافقة','ملخص درجات الاختبارات للطالب وولي الأمر','إشعار بنتيجة الاختبار داخل المنصة','إشعار حضور وغياب الحصة','تقرير أسبوعي للتقدم والالتزام','تصدير تقرير PDF واضح لولي الأمر','تقويم موحد للاختبارات والتسليمات','اقتراحات دعم منزلية بسيطة وغير ضاغطة','متابعة أكثر من ابن من حساب واحد','قناة تواصل منظمة مع المدرس'
- ],[0,1,2],[4,5,6])},
- {title:'المجتمع والتحفيز',icon:Award,items:make([
-  'مجتمع أكاديمي بإشراف المدرس','مجموعات تعلم حسب الصف أو المستوى','تحديات أسبوعية فردية وجماعية','لوحة إنجاز تقارن الطالب بتقدمه الشخصي','سلاسل مراجعة مرنة دون عقوبات','شارات لإنجازات الفهم والاستمرارية','مشاركة ملف أو سؤال مع المجموعة','مراجعة أقران للكتابة وفق Rubric','جلسات أسئلة وأجوبة مجدولة','أدوات إبلاغ وإشراف وحماية للمجتمع'
- ],[0,1,5],[2,3,4,6],[7,8,9])},
- {title:'التحليلات والتقارير',icon:ChartNoAxesCombined,items:make([
-  'لوحة تقدم لكل طالب','تحليل إتقان المهارات الست','تقرير الواجبات المتأخرة والمكتملة','رصد مبكر للتعثر للمساعدة لا للعقاب','مقارنة الطالب بأدائه السابق','تقرير أداء كل مجموعة وصف','تحليل جودة الأسئلة ونتائجها','ملخص أسبوعي للمدرس قابل للتصدير','مؤشرات التزام مشاهدة الدروس والتدريب','تقرير نهاية وحدة مع توصيات مراجعة'
- ],[0,1,2,5],[4,8,9],[3,6,7])},
- {title:'تشغيل الأكاديمية والإدارة',icon:Workflow,items:make([
-  'مراجعة واعتماد طلبات المدرسين','إدارة الأدوار والصلاحيات','إدارة تسجيل الطلاب والالتحاق بالكورسات','إدارة أسعار الكورسات والعروض الزمنية','سجل مالي للمدفوعات والاشتراكات','صندوق دعم وبلاغات الطلاب','سجل تدقيق لتغييرات الدرجات والصلاحيات','نسخ احتياطي واستعادة بيانات المستخدم','إدارة الإعلانات والإشعارات','لوحة صحة تشغيلية للأعطال والمهام المتأخرة'
- ],[0,1,2,3,4,5,8],[7],[6,9])},
- {title:'التقنية وتجربة الاستخدام',icon:Rocket,items:make([
-  'تثبيت المنصة كتطبيق PWA','واجهة عربية RTL وإنجليزية LTR','الوضع الفاتح والداكن','مظهر شخصي لكل حساب','مشاركة الملفات والروابط من الهاتف','بحث موحد في الأقسام والمحتوى','وضع منخفض استهلاك البيانات','إتاحة أفضل لقارئات الشاشة ولوحة المفاتيح','إدارة الجلسات والأجهزة وتسجيل الخروج الآمن','تكامل منظم مع MEMO وBOOK GENIUS وMIND OS'
- ],[0,1,2,3,4,5,9],[6,7,8])}
-];
-
-export default function AcademyUpgradeMap(){
- const total=groups.reduce((n,g)=>n+g.items.length,0);
- const existing=groups.reduce((n,g)=>n+g.items.filter(x=>x.status==='موجود').length,0);
- const improve=groups.reduce((n,g)=>n+g.items.filter(x=>x.status==='تطوير').length,0);
- const fresh=total-existing-improve;
- return <section className="upgrade-map">
-  <div className="upgrade-map-hero"><div className="upgrade-map-orb"><BrainCircuit size={42}/><span/></div><div><span className="eyebrow">THE 100-FEATURE ACADEMY BLUEPRINT</span><h2>خريطة تطوير الأكاديمية · 100 فكرة</h2><p>خريطة مستخلصة من أنماط المزايا الظاهرة في المنصات المرجعية، ومكيّفة لتعليم الإنجليزية وتشغيل أكاديميتك. الحالة توضح ما هو موجود بالفعل أو يحتاج تطويرًا أو ما زال اقتراحًا.</p><div className="upgrade-map-stats"><span><b>{total}</b> فكرة</span><span><b>{groups.length}</b> محاور</span><span><b>{existing}</b> موجودة</span><span><b>{improve}</b> تطوير</span><span><b>{fresh}</b> جديدة</span></div></div></div>
-  <div className="upgrade-status-legend"><span className="existing">موجود بالفعل</span><span className="improve">يحتاج استكمال أو تحسين</span><span className="fresh">اقتراح جديد</span></div>
-  <div className="upgrade-groups">{groups.map((g,i)=>{const Icon=g.icon;return <article className="upgrade-group" key={g.title}><header><span className="upgrade-group-icon"><Icon size={19}/></span><div><small>TRACK {String(i+1).padStart(2,'0')}</small><h3>{g.title}</h3></div><b className="upgrade-group-count">{g.items.length}</b></header><ol>{g.items.map((item,j)=><li key={item.title}><span>{String(i*10+j+1).padStart(3,'0')}</span><div className="upgrade-item-copy">{item.title}<small className={'upgrade-state '+(item.status==='موجود'?'existing':item.status==='تطوير'?'improve':'fresh')}>{item.status}</small></div></li>)}</ol></article>})}</div>
-  <div className="upgrade-map-note"><Sparkles size={18}/><p><b>مهم:</b> وجود الفكرة في الخريطة لا يعني أن كل تفاصيلها مكتملة. الأدوات الجديدة التي أضيفت في «معمل التعلّم والتدريس» أصبحت قابلة للاستخدام والحفظ، أما التكاملات التي تحتاج خدمة خارجية أو تشغيلًا من الإدارة فستظل معلّمة كمقترحات حتى تفعيلها واختبارها.</p></div>
- </section>
+export default function AcademyUpgradeMap() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('الكل');
+  const [priority, setPriority] = useState('الكل');
+  const filtered = useMemo(() => academyIdeas.filter((idea) => {
+    const matchesText = !query.trim() || (idea.title + ' ' + idea.category).toLowerCase().includes(query.trim().toLowerCase());
+    const matchesCategory = category === 'الكل' || idea.category === category;
+    const matchesPriority = priority === 'الكل' || idea.priority === priority;
+    return matchesText && matchesCategory && matchesPriority;
+  }), [query, category, priority]);
+  const grouped = academyIdeaCategories.map((name) => ({
+    name,
+    items: filtered.filter((idea) => idea.category === name),
+  })).filter((group) => group.items.length > 0);
+  const high = academyIdeas.filter((idea) => idea.priority === 'عالية').length;
+  return <section className="upgrade-map">
+    <div className="upgrade-map-hero">
+      <div className="upgrade-map-orb"><BrainCircuit size={42}/><span/></div>
+      <div>
+        <span className="eyebrow">THE 400-FEATURE ACADEMY BLUEPRINT</span>
+        <h2>خريطة تطوير الأكاديمية · 400 فكرة</h2>
+        <p>كتالوج تنفيذي من 20 محورًا، مع بحث وفلاتر للأولوية. الحالة لا تتحول إلى «منفذ» إلا بعد برمجة الميزة واختبارها فعليًا.</p>
+        <div className="upgrade-map-stats">
+          <span><b>{academyIdeas.length}</b> فكرة</span>
+          <span><b>{academyIdeaCategories.length}</b> محورًا</span>
+          <span><b>{high}</b> أولوية عالية</span>
+          <span><b>{filtered.length}</b> نتيجة ظاهرة</span>
+        </div>
+      </div>
+    </div>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:10,margin:'18px 0'}}>
+      <label style={{display:'grid',gap:6,fontWeight:700}}>ابحث في الأفكار
+        <div style={{display:'flex',alignItems:'center',gap:8,border:'1px solid var(--border,#d9e1e8)',borderRadius:12,padding:'9px 12px'}}>
+          <Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="مثال: الاختبارات، ولي الأمر..." style={{width:'100%',border:0,outline:0,background:'transparent',color:'inherit'}}/>
+        </div>
+      </label>
+      <label style={{display:'grid',gap:6,fontWeight:700}}>المحور
+        <select value={category} onChange={e=>setCategory(e.target.value)} style={{padding:11,borderRadius:12,border:'1px solid var(--border,#d9e1e8)',background:'var(--card,#fff)',color:'inherit'}}>
+          <option value="الكل">كل المحاور</option>{academyIdeaCategories.map(x=><option key={x} value={x}>{x}</option>)}
+        </select>
+      </label>
+      <label style={{display:'grid',gap:6,fontWeight:700}}>الأولوية
+        <select value={priority} onChange={e=>setPriority(e.target.value)} style={{padding:11,borderRadius:12,border:'1px solid var(--border,#d9e1e8)',background:'var(--card,#fff)',color:'inherit'}}>
+          <option value="الكل">كل الأولويات</option><option value="عالية">عالية</option><option value="متوسطة">متوسطة</option><option value="عادية">عادية</option>
+        </select>
+      </label>
+    </div>
+    <div className="upgrade-status-legend">
+      <span className="fresh">مقترحة — لم تُنفّذ بعد</span>
+      <span className="existing">أدوات منفذة سابقًا في المعمل</span>
+    </div>
+    <div className="upgrade-groups">
+      {grouped.map((group,index)=><article className="upgrade-group" key={group.name}>
+        <header><span className="upgrade-group-icon"><Filter size={19}/></span><div><small>TRACK {String(academyIdeaCategories.indexOf(group.name)+1).padStart(2,'0')}</small><h3>{group.name}</h3></div><b className="upgrade-group-count">{group.items.length}</b></header>
+        <ol>{group.items.map(idea=><li key={idea.id}>
+          <span>{String(idea.id).padStart(3,'0')}</span>
+          <div className="upgrade-item-copy">{idea.title}
+            <small className="upgrade-state fresh">{idea.status}</small>
+            <small style={{display:'block',opacity:.72,marginTop:3}}>الأولوية: {idea.priority} · التعقيد التقديري: {idea.complexity}</small>
+          </div>
+        </li>)}</ol>
+      </article>)}
+    </div>
+    {!filtered.length&&<p style={{padding:20,textAlign:'center'}}>لا توجد أفكار مطابقة للبحث الحالي.</p>}
+    <div className="upgrade-map-note"><Sparkles size={18}/><p><b>حالة التنفيذ بوضوح:</b> هذه الـ400 فكرة أُضيفت ككتالوج وخطة عمل، وليست 400 ميزة مفعّلة. الأدوات الموجودة مسبقًا في «معمل التعلّم والتدريس» هي بطاقات المفردات بالتكرار المتباعد، دفتر الأخطاء، مراجعة الكتابة، مخطط الدرس، منشئ أوراق العمل، ومخطط الامتحان. أما بقية الأفكار فتحتاج تنفيذًا واختبارات واعتماديات؛ خصوصًا المدفوعات والرسائل الخارجية والحصص المباشرة والتكاملات.</p></div>
+  </section>;
 }
