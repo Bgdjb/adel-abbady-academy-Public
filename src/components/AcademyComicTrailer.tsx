@@ -7,6 +7,7 @@ export default function AcademyComicTrailer(){
  const playVoice=()=>{const v=videoRef.current,a=audioRef.current;if(!v||!a)return;a.currentTime=v.currentTime;a.playbackRate=v.playbackRate;void a.play().catch(()=>{})};
  const pauseVoice=()=>audioRef.current?.pause();
  const changeRate=()=>{if(videoRef.current&&audioRef.current)audioRef.current.playbackRate=videoRef.current.playbackRate};
+ const changeVolume=()=>{if(videoRef.current&&audioRef.current)audioRef.current.volume=videoRef.current.volume};
  return <section className="public-trailer academy-comic-trailer" aria-label="الفيديو الكوميكس التعريفي بالأكاديمية">
   <div className="public-trailer-copy">
    <span className="eyebrow">THE ACADEMY · COMIC STORY</span>
@@ -15,7 +16,7 @@ export default function AcademyComicTrailer(){
    <div className="trailer-audio-box"><b><Volume2 size={15}/> التعليق الصوتي العربي متزامن مع الفيديو</b><small>اضغط تشغيل الفيديو، وسيعمل التعليق الصوتي تلقائيًا معه. ويمكنك التحكم في مستوى الصوت من إعدادات الجهاز.</small></div>
    <audio ref={audioRef} preload="auto" src="https://v3b.fal.media/files/b/0ab632e7/301XtSu5zk-pq8WENEuUi_output.mp3" aria-label="التعليق الصوتي العربي"/>
   </div>
-  <video ref={videoRef} controls playsInline preload="metadata" poster="./academy-splash.svg" onPlay={playVoice} onPause={pauseVoice} onSeeked={sync} onRateChange={changeRate} onEnded={pauseVoice} aria-label="الفيديو الكوميكس التعريفي للأكاديمية">
+  <video ref={videoRef} controls playsInline preload="metadata" poster="./academy-splash.svg" onPlay={playVoice} onPause={pauseVoice} onSeeked={sync} onRateChange={changeRate} onVolumeChange={changeVolume} onEnded={pauseVoice} aria-label="الفيديو الكوميكس التعريفي للأكاديمية">
    <source src="https://v3b.fal.media/files/b/0ab632ea/PPrQ4wrxCj4ho-ENDZrI1_minimax-h3.mp4" type="video/mp4"/>
    متصفحك لا يدعم تشغيل الفيديو.
   </video>
