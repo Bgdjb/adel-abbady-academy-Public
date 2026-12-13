@@ -1614,3 +1614,25 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 @media(max-width:560px){.fantasy-page{padding:10px;gap:16px}.fantasy-admin-grid{grid-template-columns:1fr}.fantasy-stats{gap:7px}.fantasy-stats>div{padding:9px;grid-template-columns:19px 1fr}.fantasy-stats b{font-size:18px}.fantasy-stats small{font-size:9px}.fantasy-podium{gap:7px}.fantasy-podium-card{padding:12px 5px}.fantasy-podium-card>b{font-size:10px}.fantasy-podium-card>strong{font-size:17px}.fantasy-podium-card.rank-1{min-height:160px}.fantasy-podium-card.rank-2{min-height:144px}.fantasy-podium-card.rank-3{min-height:130px}.fantasy-section-title h2{font-size:16px}.fantasy-toolbar-actions{width:100%;justify-content:space-between}}
 
 .academy-comic-trailer .trailer-audio-box b{display:flex;align-items:center;gap:7px}.academy-comic-trailer .trailer-audio-box audio{display:none}
+
+
+/* Academy comic learning universe */
+.academy-comic-gallery{margin:24px 0 30px;padding:clamp(16px,2.4vw,28px);border:1px solid #d9e2ef;border-radius:24px;background:linear-gradient(135deg,#101d36 0%,#152b49 58%,#173c4a 100%);color:#f8fafc;overflow:hidden;box-shadow:0 18px 45px #0b1b321c}
+.academy-comic-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.academy-comic-heading>div:first-child>span{font-size:10px;letter-spacing:2px;font-weight:900;color:#e8c47d}
+.academy-comic-heading h2{margin:7px 0;font-size:clamp(19px,3vw,27px);color:#fff}
+.academy-comic-heading p{margin:0;color:#c7d3e2;font-size:13px;line-height:1.8}
+.academy-comic-stamp{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #d7b46c66;border-radius:14px;background:#e4bb6415;color:#f4d99c;font-size:10px;font-weight:900;white-space:nowrap}
+.academy-comic-frame{margin:0;position:relative;border:3px solid #f4d99c;border-radius:17px;overflow:hidden;background:#0b1425;box-shadow:0 14px 35px #050b1666}
+.academy-comic-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.academy-comic-frame figcaption{position:absolute;bottom:0;right:0;left:0;padding:10px 14px;background:linear-gradient(transparent,#07111fe8);color:#fff;font-size:11px;font-weight:800}
+.academy-comic-panels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:14px}
+.academy-comic-panels article{position:relative;display:grid;justify-items:start;gap:7px;min-width:0;padding:13px 11px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0b}
+.academy-comic-panels article>svg{color:#f3cf83}
+.academy-comic-panels article>b{font-size:12px;color:#fff}
+.academy-comic-panels article p{margin:0;color:#c4d1e0;font-size:10px;line-height:1.7}
+.academy-comic-number{position:absolute;left:10px;top:9px;color:#e8c47d;font-size:9px;font-weight:900}
+.academy-comic-note{display:flex;align-items:center;gap:8px;margin-top:13px;color:#d3deeb;font-size:10px;line-height:1.7}
+.academy-comic-note svg{flex:0 0 auto;color:#f3cf83}
+@media(max-width:900px){.academy-comic-panels{grid-template-columns:repeat(3,minmax(0,1fr))}.academy-comic-stamp{display:none}}
+@media(max-width:560px){.academy-comic-gallery{padding:13px;border-radius:17px}.academy-comic-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.academy-comic-panels article{padding:11px 9px}.academy-comic-frame{border-width:2px}.academy-comic-heading h2{font-size:19px}}
