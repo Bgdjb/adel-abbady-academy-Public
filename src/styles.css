@@ -1287,3 +1287,40 @@ body{background:var(--adel-paper);color:var(--adel-ink)}
 .public-art{background:linear-gradient(140deg,#153d3d,#087e78);color:#e5f0d6}
 .ws-card h3{color:#173437}.ws-action{background:#e6f1e8;color:#087e78;border-color:#cfe1d3}
 @media(max-width:700px){.topbar{background:#fbfaf4}.welcome{border-radius:20px}.content{padding-inline:14px}}
+
+
+/* ADEL ABBADY — unified premium application workspace */
+.unified-suite{display:grid;gap:16px;min-width:0;color:var(--text,#173437)}
+.unified-suite-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(18px,3vw,30px);border-radius:24px;background:radial-gradient(circle at 82% 15%,#b5cf7330,transparent 23%),linear-gradient(118deg,#102d31,#18504b 65%,#087e78);color:#fffdf3;box-shadow:0 18px 42px #103d361c}
+.unified-suite-brand{display:flex;align-items:center;gap:15px;min-width:0}
+.unified-suite-mark{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#c4df91,#70b78e);color:#123a36;box-shadow:inset 0 1px #ffffff8a}
+.unified-suite-brand .eyebrow{color:#c5df96}
+.unified-suite-brand h1{font-size:clamp(20px,3vw,29px);margin:5px 0;color:#fffdf3}
+.unified-suite-brand p{margin:0;color:#d5e6dc;font-size:13px;line-height:1.8}
+.unified-suite-count{display:grid;justify-items:center;min-width:86px;padding:12px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff12}
+.unified-suite-count b{font-size:27px;color:#c7df91}
+.unified-suite-count span{font-size:10px;color:#e2eee4}
+.unified-suite-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 7px;scrollbar-width:thin}
+.unified-suite-tabs button{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:11px 15px;border:1px solid #dce4d9;border-radius:13px;background:#fffef9;color:#31534e;font-weight:800;font-size:12px;transition:transform .18s,border-color .18s,background .18s}
+.unified-suite-tabs button:hover{transform:translateY(-2px);border-color:#83b6a0}
+.unified-suite-tabs button.active{background:#e3f0e8;border-color:#75aa91;color:#087e78;box-shadow:inset 0 0 0 1px #087e7810}
+.unified-suite-info{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #dce4d9;border-radius:16px;background:#fffef9}
+.unified-suite-app-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e3f0e8;color:#087e78;flex:0 0 40px}
+.unified-suite-app-copy{display:grid;gap:3px;min-width:0;flex:1}
+.unified-suite-app-copy b{font-size:13px;color:#173437}
+.unified-suite-app-copy span{font-size:11px;color:#71877e;line-height:1.6}
+.unified-suite-action{width:36px;height:36px;display:grid;place-items:center;border:1px solid #dce4d9;border-radius:11px;background:#fbfaf4;color:#31534e;text-decoration:none}
+.unified-suite-action:hover{background:#e3f0e8;color:#087e78}
+.unified-suite-frame-wrap{overflow:hidden;border:1px solid #dce4d9;border-radius:18px;background:#fffef9;box-shadow:0 12px 32px #17343710}
+.unified-suite-frame{display:block;width:100%;height:min(76vh,900px);min-height:620px;border:0;background:#fff}
+.unified-suite-footnote{display:flex;align-items:flex-start;gap:7px;margin:0;padding:12px 14px;border-radius:12px;background:#f3f1e7;color:#687c70;font-size:11px;line-height:1.8}
+.unified-suite-footnote svg{flex:0 0 auto;margin-top:3px;color:#087e78}
+@media(max-width:700px){
+ .unified-suite-hero{align-items:flex-start;border-radius:18px}
+ .unified-suite-count{min-width:66px;padding:9px}
+ .unified-suite-brand{gap:10px}
+ .unified-suite-mark{width:44px;height:44px;flex-basis:44px;border-radius:14px}
+ .unified-suite-frame{height:72vh;min-height:540px}
+ .unified-suite-info{gap:8px;padding:10px}
+ .unified-suite-app-copy span{font-size:10px}
+}
