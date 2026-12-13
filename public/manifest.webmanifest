@@ -83,5 +83,23 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/adel-abbady-academy-Public/share-target/",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "*/*"
+          ]
+        }
+      ]
+    }
+  }
 }
