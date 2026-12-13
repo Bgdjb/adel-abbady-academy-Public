@@ -23,26 +23,12 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
  const [featuredNote,setFeaturedNote]=useState('');
  const [showBonus,setShowBonus]=useState(false);
  const [showFeature,setShowFeature]=useState(false);
- const [students,setStudents]=useState<any[]>([]);
- const [courses,setCourses]=useState<any[]>([]);
- const [examStudent,setExamStudent]=useState('');
- const [examCourse,setExamCourse]=useState('');
- const [examTitle,setExamTitle]=useState('امتحان إنجليزي');
- const [examScore,setExamScore]=useState('');
- const [examMax,setExamMax]=useState('100');
- const [examDate,setExamDate]=useState(new Date().toISOString().slice(0,10));
  const activeSeason=useMemo(()=>seasons.filter(s=>s.grade_level===grade&&s.active).sort((a,b)=>b.created_at?.localeCompare(a.created_at||'')||0)[0],[seasons,grade]);
  const load=useCallback(async()=>{
   if(!supabase)return;setLoading(true);
   const {data:seasonData,error:seasonError}=await supabase.from('academy_fantasy_seasons').select('*').eq('grade_level',grade).order('created_at',{ascending:false});
   if(seasonError){onError(seasonError.message);setLoading(false);return;}
   setSeasons(seasonData||[]);
-  const [studentRows,courseRows]=await Promise.all([
-   supabase.from('academy_profiles').select('id,full_name,grade_level').eq('academy_role','student').eq('grade_level',grade).order('full_name'),
-   supabase.from('courses').select('id,title').order('title')
-  ]);
-  if(studentRows.error)onError(studentRows.error.message);else setStudents(studentRows.data||[]);
-  if(courseRows.error)onError(courseRows.error.message);else setCourses(courseRows.data||[]);
   const {data:board,error:boardError}=await supabase.rpc('academy_fantasy_leaderboard',{p_grade_level:grade});
   if(boardError)onError(boardError.message);else setPlayers((board||[]) as Player[]);
   setLoading(false);
@@ -60,33 +46,6 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
   setLoading(false);
   if(insertError){onError(insertError.message);return;}
   onMessage('تم إنشاء موسم جديد لهذا الصف.');setSeasonName('موسم جديد');load();
- }
- async function addManualExamResult(){
-  if(!isAdmin||!examStudent||!examCourse||!examTitle.trim())return;
-  const score=Number(examScore),max=Number(examMax);
-  if(!Number.isFinite(score)||!Number.isFinite(max)||max<=0||score<0||score>max){onError('راجع الدرجة والدرجة النهائية.');return;}
-  setLoading(true);
-  const submittedAt=new Date(examDate+'T12:00:00').toISOString();
-  const inserted=await supabase.from('quiz_attempts').insert({
-   student_id:examStudent,course_id:examCourse,title:examTitle.trim(),
-   score,max_score:max,started_at:submittedAt,submitted_at:submittedAt
-  }).select('id').single();
-  if(inserted.error){setLoading(false);onError('تعذر حفظ درجة الامتحان: '+inserted.error.message);return;}
-  const awarded=await supabase.rpc('award_academy_quiz_points',{p_attempt_id:inserted.data.id});
-  let note=awarded.error?'تم حفظ الدرجة، لكن تعذر تحديث نقاط الدوري تلقائيًا: '+awarded.error.message:'تم حفظ الدرجة وتحديث نقاط الدوري تلقائيًا.';
-  if(score===max){
-   const code='ADEL-PERF-'+crypto.randomUUID().slice(0,8).toUpperCase();
-   const cert=await supabase.from('academy_certificates').insert({
-    student_id:examStudent,course_id:examCourse,title:'شهادة التميّز في اللغة الإنجليزية · '+examTitle.trim(),
-    certificate_code:code,issued_by:profile.id,exam_attempt_id:inserted.data.id,score,max_score:max,design_theme:'noir-gold'
-   });
-   if(cert.error)note+=' تعذر إصدار الشهادة تلقائيًا: '+cert.error.message;
-   else {
-    await supabase.from('academy_notifications').insert({user_id:examStudent,title:'🏆 شهادة تقدير جديدة!',body:'مبروك! حصلت على الدرجة النهائية في '+examTitle.trim()+'. تم إصدار شهادة التميّز في اللغة الإنجليزية من ADEL ABBADY ENGLISH ACADEMY.',notification_type:'achievement'});
-    note+=' وتم إصدار شهادة تقدير تلقائيًا للدرجة النهائية.';
-   }
-  }
-  setLoading(false);setExamScore('');onMessage(note);load();
  }
  async function addBonus(){
   if(!activeSeason||!bonusStudent||!reason.trim())return;
@@ -119,17 +78,7 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
    <label>اختر السنة الدراسية<select value={grade} disabled={profile?.academy_role==='student'} onChange={e=>setGrade(e.target.value)}>{GRADES.map(g=><option key={g} value={g}>{g}</option>)}</select></label>
    <div className="fantasy-toolbar-actions">{activeSeason&&<span className="fantasy-active-season">{activeSeason.season_name}</span>}<button className="fantasy-refresh" onClick={load} disabled={loading}><RefreshCw size={15}/> تحديث</button></div>
   </div>
-  {isAdmin&&<div className="fantasy-admin-panel">
-   <div className="fantasy-admin-heading"><Award/><div><b>تسجيل نتيجة امتحان يدويًا</b><small>اكتب الدرجة بعد التصحيح؛ نقاط الدوري تُحسب تلقائيًا، والدرجة النهائية تصدر شهادة تقدير.</small></div></div>
-   <div className="fantasy-admin-grid"><div className="fantasy-admin-card"><b>نتيجة امتحان جديد</b><div className="fantasy-form">
-    <select value={examStudent} onChange={e=>setExamStudent(e.target.value)}><option value="">اختر الطالب</option>{students.map(s=><option key={s.id} value={s.id}>{s.full_name}</option>)}</select>
-    <select value={examCourse} onChange={e=>setExamCourse(e.target.value)}><option value="">اختر الكورس</option>{courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select>
-    <input value={examTitle} onChange={e=>setExamTitle(e.target.value)} placeholder="اسم الامتحان"/>
-    <div className="fantasy-score-fields"><input type="number" min="0" value={examScore} onChange={e=>setExamScore(e.target.value)} placeholder="درجة الطالب"/><input type="number" min="1" value={examMax} onChange={e=>setExamMax(e.target.value)} placeholder="من كام؟"/></div>
-    <input type="date" value={examDate} onChange={e=>setExamDate(e.target.value)}/>
-    <button onClick={addManualExamResult} disabled={loading||!examStudent||!examCourse||!examScore}>حفظ الدرجة وتحديث الدوري</button>
-   </div></div></div>
-  </div>}
+  {isAdmin&&<div className="fantasy-admin-panel"><div className="fantasy-admin-heading"><Award/><div><b>احتساب درجات الامتحانات</b><small>أدخل الدرجة يدويًا من قسم الواجبات والامتحانات بعد التصحيح؛ الدوري يضيف نقاطها تلقائيًا حسب النسبة، ويحسب الدرجة النهائية ضمن سجل التفوق.</small></div></div><p className="fantasy-rules">طريقة الحساب: كل امتحان مصحح يضيف نقاطًا متناسبة مع نسبته (حتى 20 نقطة لكل امتحان). التحديات والنقاط الإدارية تظل مسارات إضافية منفصلة.</p></div>}
   {isAdmin&&<div className="fantasy-admin-panel">
    <div className="fantasy-admin-heading"><ShieldCheck/><div><b>لوحة تحكم المدرّس</b><small>أنت تتحكم في المواسم والنقاط وقائمة الطلاب المميزين.</small></div></div>
    <div className="fantasy-admin-grid">
