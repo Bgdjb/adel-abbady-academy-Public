@@ -6,7 +6,7 @@ const GRADES=[
 'الصف الأول الثانوي العام','الصف الثاني الثانوي العام','الصف الثالث الثانوي العام',
 'الأول الثانوي بكالوريا','الثاني الثانوي بكالوريا'
 ];
-type Season={id:string;grade_level:string;season_name:string;starts_at:string;ends_at:string|null;active:boolean};
+type Season={id:string;grade_level:string;season_name:string;starts_at:string;ends_at:string|null;active:boolean;created_at:string};
 type Player={student_id:string;full_name:string;grade_level:string;quiz_points:number;challenge_points:number;bonus_points:number;total_points:number;perfect_exams:number;featured:boolean;badge_title:string|null;featured_note:string|null};
 export default function AcademyFantasyLeague({supabase,profile,onMessage,onError}:{supabase:any;profile:any;onMessage:(s:string)=>void;onError:(s:string)=>void}){
  const isAdmin=profile?.academy_role==='admin';
@@ -14,7 +14,7 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
  const [seasons,setSeasons]=useState<Season[]>([]);
  const [players,setPlayers]=useState<Player[]>([]);
  const [loading,setLoading]=useState(false);
- const [seasonName,setSeasonName]=useState('الموسم الدراسي 2026–2027');
+ const [seasonName,setSeasonName]=useState('موسم جديد');
  const [bonusStudent,setBonusStudent]=useState('');
  const [bonus,setBonus]=useState('10');
  const [reason,setReason]=useState('');
