@@ -1726,3 +1726,40 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
  .app .sidebar .nav-group-heading>span{font-size:11px}
  .app .sidebar .nav-item>span{font-size:11.5px}
 }
+
+/* Definitive sidebar fix: grid keeps Arabic heading and count in separate columns */
+.app .sidebar .nav-group-toggle{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;column-gap:10px;
+ width:100%;min-width:0;box-sizing:border-box;
+ direction:rtl;text-align:right;
+}
+.app .sidebar .nav-group-heading{
+ display:flex;align-items:center;gap:8px;
+ width:auto!important;min-width:0;flex:initial!important;
+ direction:rtl;
+}
+.app .sidebar .nav-group-heading>svg{display:block;flex:0 0 25px}
+.app .sidebar .nav-group-heading>span{
+ display:block;flex:1 1 auto;min-width:0;width:auto;
+ font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;
+ line-height:1.55;text-align:right;
+ white-space:normal;word-break:normal;overflow-wrap:break-word;
+}
+.app .sidebar .nav-group-meta{
+ display:flex;align-items:center;justify-self:end;
+ flex:0 0 auto;gap:7px;white-space:nowrap;
+}
+.app .sidebar .nav-item{
+ display:flex!important;align-items:center;gap:10px;
+ width:100%;min-width:0;box-sizing:border-box;direction:rtl;
+}
+.app .sidebar .nav-item>svg{display:block;flex:0 0 30px}
+.app .sidebar .nav-item>span{
+ display:block;flex:1 1 0%;min-width:0;width:auto;
+ font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
+ line-height:1.55;text-align:right;
+ white-space:normal;word-break:normal;overflow-wrap:break-word;
+}
+.app .sidebar .nav-item>i{flex:0 0 auto}
