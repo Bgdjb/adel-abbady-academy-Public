@@ -1,29 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Users, Search, RefreshCw, MessageCircle, CalendarDays, ClipboardCheck, Award, UserRound, ChevronLeft, ChevronRight, ShieldCheck, Info } from 'lucide-react';
 
 type Student = { id:string; full_name:string; phone:string|null; parent_phone:string|null; grade_level:string|null; parent_whatsapp_consent:boolean; student_whatsapp_consent:boolean };
 type Props = { supabase:SupabaseClient; onMessage:(message:string)=>void; onError:(message:string)=>void };
 type Report = { attendance:any[]; attempts:any[]; submissions:any[] };
-const panel:React.CSSProperties={background:'var(--surface,#fff)',border:'1px solid var(--academy-line,#e2ebe9)',borderRadius:16,padding:18,display:'grid',gap:14,minWidth:0};
-const field:React.CSSProperties={width:'100%',padding:11,border:'1px solid var(--academy-line,#dce8e5)',borderRadius:10,font:'inherit',fontSize:13,background:'var(--surface,#fff)',color:'inherit'};
-const action:React.CSSProperties={border:0,borderRadius:10,padding:'10px 13px',fontWeight:800,cursor:'pointer',display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7};
+const panel:CSSProperties={background:'var(--surface,#fff)',border:'1px solid var(--academy-line,#e2ebe9)',borderRadius:16,padding:18,display:'grid',gap:14,minWidth:0};
+const field:CSSProperties={width:'100%',padding:11,border:'1px solid var(--academy-line,#dce8e5)',borderRadius:10,font:'inherit',fontSize:13,background:'var(--surface,#fff)',color:'inherit'};
+const action:CSSProperties={border:0,borderRadius:10,padding:'10px 13px',fontWeight:800,cursor:'pointer',display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7};
 function whatsappNumber(raw:string|null){if(!raw)return '';const digits=raw.replace(/\D/g,'');const national=digits.startsWith('0020')?digits.slice(4):digits.startsWith('20')?digits.slice(2):digits.startsWith('0')?digits.slice(1):digits;return /^1[0125]\d{8}$/.test(national)?'20'+national:''}
 function dateLabel(value:Date){return value.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}
 export default function AcademyParentReports({supabase,onMessage,onError}:Props){
  const [students,setStudents]=useState<Student[]>([]),[selectedId,setSelectedId]=useState(''),[search,setSearch]=useState(''),[appliedSearch,setAppliedSearch]=useState(''),[page,setPage]=useState(0),[total,setTotal]=useState(0),[loading,setLoading]=useState(true),[reportLoading,setReportLoading]=useState(false),[report,setReport]=useState<Report>({attendance:[],attempts:[],submissions:[]});
  const pageSize=20,selected=students.find(s=>s.id===selectedId)||null;
- const loadStudents=useCallback(async()=>{setLoading(true);let q=supabase.from('academy_profiles').select('id,full_name,phone,parent_phone,grade_level,parent_whatsapp_consent,student_whatsapp_consent',{count:'exact'}).eq('academy_role','student').eq('account_status','active').order('full_name').range(page*pageSize,(page+1)*pageSize-1);if(appliedSearch.trim())q=q.ilike('full_name','%'+appliedSearch.trim().replace(/[%_]/g,'')+'%');const r=await q;if(r.error){onError('تعذر تحميل قائمة الطلاب: '+r.error.message);setStudents([]);setTotal(0)}else{const rows=(r.data||[]) as Student[];setStudents(rows);setTotal(r.count||0);if(!rows.some(x=>x.id===selectedId))setSelectedId(rows[0]?.id||'')}setLoading(false)},[supabase,page,appliedSearch,selectedId,onError]);
+ const loadStudents=useCallback(async()=>{setLoading(true);let q=supabase.from('academy_profiles').select('id,full_name,phone,parent_phone,grade_level,parent_whatsapp_consent,student_whatsapp_consent',{count:'exact'}).eq('academy_role','student').eq('account_status','active').order('full_name').range(page*pageSize,(page+1)*pageSize-1);if(appliedSearch.trim())q=q.ilike('full_name','%'+appliedSearch.trim().replace(/[%_]/g,'')+'%');const r=await q;if(r.error){onError('تعذر تحميل قائمة الطلاب: '+r.error.message);setStudents([]);setTotal(0)}else{const rows=(r.data||[]) as Student[];setStudents(rows);setTotal(r.count||0);setSelectedId(current=>rows.some(x=>x.id===current)?current:(rows[0]?.id||''))}setLoading(false)},[supabase,page,appliedSearch,onError]);
  useEffect(()=>{void loadStudents()},[loadStudents]);
  const loadReport=useCallback(async(id:string)=>{setReportLoading(true);const since=new Date(Date.now()-7*24*60*60*1000).toISOString();const [a,q,s]=await Promise.all([
   supabase.from('attendance').select('status,session_at,group_label').eq('student_id',id).gte('session_at',since).order('session_at',{ascending:false}).limit(100),
   supabase.from('quiz_attempts').select('title,score,max_score,submitted_at').eq('student_id',id).not('submitted_at','is',null).gte('submitted_at',since).order('submitted_at',{ascending:false}).limit(50),
-  supabase.from('submissions').select('score,submitted_at,graded_at,assignments(title)').eq('student_id',id).not('graded_at','is',null).gte('graded_at',since).order('graded_at',{ascending:false}).limit(50)
+  supabase.from('submissions').select('score,submitted_at,graded_at,assignments(title,max_score)').eq('student_id',id).not('graded_at','is',null).gte('graded_at',since).order('graded_at',{ascending:false}).limit(50)
  ]);const error=a.error||q.error||s.error;if(error){onError('تعذر تجهيز الملخص الأسبوعي: '+error.message);setReport({attendance:[],attempts:[],submissions:[]})}else setReport({attendance:a.data||[],attempts:q.data||[],submissions:s.data||[]});setReportLoading(false)},[supabase,onError]);
  useEffect(()=>{if(selectedId)void loadReport(selectedId);else setReport({attendance:[],attempts:[],submissions:[]})},[selectedId,loadReport]);
  const start=new Date(Date.now()-7*24*60*60*1000),end=new Date();
  const attendancePresent=report.attendance.filter(x=>x.status==='present'||x.status==='late').length;
- const scores=[...report.attempts,...report.submissions].filter(x=>x.score!==null&&Number(x.max_score??100)>0).map(x=>Number(x.score)/Number(x.max_score??100)*100);
+ const scores=[...report.attempts,...report.submissions].filter(x=>x.score!==null&&Number(x.max_score??x.assignments?.max_score??100)>0).map(x=>Number(x.score)/Number(x.max_score??x.assignments?.max_score??100)*100);
  const average=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
  const message=useMemo(()=>{if(!selected)return '';const lines=['ملخص المتابعة الأسبوعي','أكاديمية ADEL ABBADY ENGLISH ACADEMY','الطالب: '+selected.full_name,'الفترة: '+dateLabel(start)+' – '+dateLabel(end),'الحضور: '+attendancePresent+' من '+report.attendance.length+' حصة (حاضر أو متأخر)','الاختبارات المكتملة: '+report.attempts.length,'الواجبات التي تم تصحيحها: '+report.submissions.length,'متوسط الدرجات المسجلة: '+(average===null?'لا توجد درجات جديدة':average+'%'),'يمكنكم متابعة التفاصيل من حساب الأكاديمية.'];return lines.join('\n')},[selected,report,start.toDateString(),end.toDateString(),attendancePresent,average]);
  const openWhatsApp=(raw:string|null)=>{const number=whatsappNumber(raw);if(!number){onError('رقم واتساب غير مكتمل. راجع الرقم المسجل في ملف الطالب.');return}window.open('https://wa.me/'+number+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')};
