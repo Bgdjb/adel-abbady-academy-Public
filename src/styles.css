@@ -1422,3 +1422,27 @@ body{background:var(--adel-paper);color:var(--adel-ink)}
 .upgrade-group ol li>span{flex:0 0 auto}
 @media(max-width:760px){.learning-grid{grid-template-columns:1fr}.learning-hero{align-items:flex-start}.learning-hero-mark{min-width:80px;padding:12px}.learning-form{grid-template-columns:1fr}.learning-form label.wide{grid-column:auto}.learning-footer{align-items:flex-start}.learning-footer .primary{width:100%;justify-content:center}}
 @media(max-width:420px){.learning-review-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-hero-mark{display:none}.learning-section-title h3{font-size:13px}}
+
+
+/* Teacher benchmark lab */
+.benchmark-filters{display:grid;grid-template-columns:minmax(180px,1fr) minmax(130px,.35fr) minmax(150px,.5fr);gap:10px;margin:16px 0}
+.benchmark-filters input,.benchmark-filters select{min-width:0;width:100%;padding:12px 14px;border:1px solid var(--border,#dce5e8);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit}
+.benchmark-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.benchmark-card{border:1px solid var(--border,#dce5e8);border-radius:16px;padding:15px;background:var(--card,#fff);min-width:0}
+.benchmark-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted,#64748b);font-size:12px}
+.benchmark-card-top span{padding:4px 8px;border-radius:20px;background:var(--accent-soft,#e5f5f1);color:var(--accent,#0f8b83);font-weight:700}
+.benchmark-card h4{font-size:17px;margin:14px 0 5px}
+.benchmark-card p{margin:0 0 13px;color:var(--muted,#64748b);font-size:13px}
+.benchmark-card a{display:inline-flex;align-items:center;gap:6px;color:var(--accent,#0f8b83);font-size:13px;text-decoration:none;font-weight:700}
+.benchmark-patterns{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:14px}
+.benchmark-pattern-list{display:grid;gap:8px;align-content:start}
+.benchmark-pattern-list button{display:flex;align-items:center;gap:10px;text-align:right;padding:13px;border:1px solid var(--border,#dce5e8);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.benchmark-pattern-list button.active{border-color:var(--accent,#0f8b83);background:var(--accent-soft,#e5f5f1)}
+.benchmark-pattern-detail{border:1px solid var(--border,#dce5e8);border-radius:16px;padding:18px;background:var(--card,#fff)}
+.benchmark-pattern-detail h3{margin:0 0 8px}
+.benchmark-pattern-detail>p{color:var(--muted,#64748b);line-height:1.8}
+.benchmark-pattern-detail label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border,#edf1f3);line-height:1.6}
+.benchmark-pattern-detail label input{margin-top:5px;accent-color:var(--accent,#0f8b83)}
+.benchmark-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.benchmark-actions span{display:inline-flex;align-items:center;gap:6px;color:var(--muted,#64748b);font-size:12px}
+@media(max-width:700px){.benchmark-filters{grid-template-columns:1fr 1fr}.benchmark-filters input{grid-column:1/-1}.benchmark-patterns{grid-template-columns:1fr}.benchmark-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.benchmark-card{padding:12px}}
