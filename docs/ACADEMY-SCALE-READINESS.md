@@ -3,11 +3,11 @@
 Last reviewed: 2026-12-13
 
 ## Requested targets
-- 1,000 registered students.
+- 10,000 registered students.
 - 100 GB of course files and learning assets.
 - Responsive use from mobile and desktop.
 
-These are targets, not a measured capacity guarantee. A real load test is required before promising 1,000 simultaneous sessions.
+These are targets, not a measured capacity guarantee. A real load test is required before promising 10,000 simultaneous sessions.
 
 ## Current connected Supabase project snapshot
 - Organization plan: Free.
@@ -58,7 +58,7 @@ create index if not exists academy_profiles_pending_created_idx
   on public.academy_profiles (created_at asc) where account_status = 'pending';
 \`\`\`
 
-## Release gate for 1,000 students / 100 GB
+## Release gate for 10,000 students / 100 GB
 - Confirm plan quotas and expected monthly cost with the account owner before upgrading.
 - Configure Storage buckets, file-size policy, private access, and lifecycle/retention rules.
 - Implement and test resumable upload in the real teacher content workflow.
@@ -69,4 +69,4 @@ create index if not exists academy_profiles_pending_created_idx
 - Do not call the target production-ready until test results are reviewed.
 
 ## Important distinction
-A 1,000-student account roster is not the same as 1,000 concurrent users. Supabase Free currently allows up to 200 Realtime concurrent connections, so realtime-heavy usage at the requested scale needs a plan review and measured testing.
+A 10,000-student account roster is not the same as 1,000 concurrent users. Supabase Free currently allows up to 200 Realtime concurrent connections, so realtime-heavy usage at the requested scale needs a plan review and measured testing.
