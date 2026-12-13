@@ -1,0 +1,1 @@
+alter table public.academy_profiles add column if not exists gender text check (gender in ('male','female')); create index if not exists academy_profiles_gender_idx on public.academy_profiles (gender) where academy_role = 'student';

@@ -21,4 +21,8 @@ from (values
 ('A2','vocabulary','I made a party yesterday.','I had a party yesterday.','Have a party is a common natural collocation.','التعبير الشائع هو have a party.'),
 ('B1','grammar','She is married with a doctor.','She is married to a doctor.','The usual adjective pattern is married to someone.','نستخدم married to وليس married with.')
 ) as v(level,skill,incorrect_text,corrected_text,explanation,contrast_note)
-where not exists (select 1 from public.academy_error_library e where e.incorrect_text=v.incorrect_text and e.corrected_text=v.corrected_text);
+where not exists (
+  select 1 from public.academy_error_library e
+  where e.incorrect_text=v.incorrect_text and e.corrected_text=v.corrected_text
+);
+

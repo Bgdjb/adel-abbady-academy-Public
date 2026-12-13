@@ -1,0 +1,1 @@
+alter table public.academy_profiles add column if not exists parent_phone text; comment on column public.academy_profiles.parent_phone is 'Optional parent or guardian WhatsApp number entered by the student; visible only to self and authorized academy staff under existing profile RLS.';

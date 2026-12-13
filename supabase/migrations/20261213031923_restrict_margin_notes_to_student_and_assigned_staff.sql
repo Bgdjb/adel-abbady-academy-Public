@@ -12,3 +12,4 @@ using (
     and (visible_to_student = true or created_by = (select auth.uid()))
   )
 );
+

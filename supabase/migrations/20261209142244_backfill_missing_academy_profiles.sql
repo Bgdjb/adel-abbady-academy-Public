@@ -1,5 +1,3 @@
--- Backfill auth users created before the academy profile trigger was installed.
--- Requested roles are allow-listed; admin is never assignable from user metadata.
 insert into public.academy_profiles (id, full_name, academy_role, requested_role, account_status)
 select
   u.id,

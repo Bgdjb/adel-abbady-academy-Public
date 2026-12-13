@@ -1,10 +1,4 @@
-drop policy if exists enrollments_read_related on public.enrollments;
-create policy enrollments_read_related on public.enrollments for select to authenticated using (
- student_id=(select auth.uid())
- or private.current_academy_role()='admin'
- or private.can_manage_academy_course(course_id)
- or exists(select 1 from public.parent_student_links p where p.parent_id=(select auth.uid()) and p.student_id=enrollments.student_id and p.approved=true)
-);
+
 create or replace function private.submit_academy_quiz(p_course_id uuid,p_title text,p_answers jsonb)
 returns table(attempt_id uuid,score numeric,max_score numeric,submitted_at timestamptz)
 language plpgsql security definer set search_path=public,private,pg_temp
@@ -25,3 +19,12 @@ begin
  return query select v_id,v_score::numeric,v_total::numeric,v_submitted;
 end;
 $function$;
+drop policy if exists enrollments_read_related on public.enrollments;
+create policy enrollments_read_related on public.enrollments
+for select to authenticated using (
+ student_id=(select auth.uid())
+ or private.current_academy_role()='admin'
+ or private.can_manage_academy_course(course_id)
+ or exists(select 1 from public.parent_student_links p where p.parent_id=(select auth.uid()) and p.student_id=enrollments.student_id and p.approved=true)
+);
+
