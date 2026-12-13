@@ -1696,3 +1696,33 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 .fantasy-admin-card .fantasy-form input,.fantasy-admin-card .fantasy-form select{font-size:12px;min-height:39px}
 .fantasy-admin-card .fantasy-form button{font-size:11px;letter-spacing:.1px}
 @media(max-width:600px){.nav-item{font-size:11px;min-height:37px}.fantasy-score-fields{grid-template-columns:1fr 1fr}}
+
+/* Fix Arabic navigation title wrapping: reserve real width for labels */
+.app .sidebar .nav-group-toggle{
+ display:flex;align-items:center;justify-content:flex-start;gap:9px;
+ width:100%;min-width:0;direction:rtl;white-space:normal;
+}
+.app .sidebar .nav-group-heading{
+ display:flex;align-items:center;flex:1 1 auto;min-width:0;width:0;
+ gap:8px;direction:rtl;white-space:normal;
+}
+.app .sidebar .nav-group-heading>svg{flex:0 0 25px}
+.app .sidebar .nav-group-heading>span{
+ display:block;flex:1 1 auto;min-width:0;width:auto;
+ font-family:'Cairo',sans-serif;font-size:11px;line-height:1.65;
+ text-align:right;white-space:normal;overflow-wrap:normal;word-break:normal;
+}
+.app .sidebar .nav-group-meta{flex:0 0 auto;margin-inline-start:auto;white-space:nowrap}
+.app .sidebar .nav-group-toggle>span:not(.nav-group-heading){flex:0 0 auto}
+.app .sidebar .nav-item{display:flex;align-items:center;gap:10px;direction:rtl;min-width:0}
+.app .sidebar .nav-item>svg{flex:0 0 30px}
+.app .sidebar .nav-item>span{
+ display:block;flex:1 1 auto;min-width:0;width:auto;
+ font-family:'Cairo',sans-serif;font-size:11.5px;line-height:1.65;
+ text-align:right;white-space:normal;overflow-wrap:normal;word-break:normal;
+}
+.app .sidebar .nav-item i{flex:0 0 auto;margin-inline-start:0;margin-inline-end:0}
+@media(max-width:700px){
+ .app .sidebar .nav-group-heading>span{font-size:11px}
+ .app .sidebar .nav-item>span{font-size:11.5px}
+}
