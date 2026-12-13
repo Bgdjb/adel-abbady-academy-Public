@@ -20,7 +20,7 @@ export default function AcademyMasterInnovation({profile,supabase,onMessage,onEr
   if(studentMode){
    tasks.push(supabase.from('academy_mistake_vault').select('*').eq('student_id',profile.id).order('next_review_at').limit(80));
    tasks.push(supabase.from('academy_spaced_reviews').select('*').eq('student_id',profile.id).order('due_at').limit(30));
-   tasks.push(supabase.from('academy_skill_progress').select('skill,mastery').eq('student_id',profile.id));
+   tasks.push(supabase.from('skill_progress').select('skill,mastery_percent').eq('student_id',profile.id));
    tasks.push(supabase.from('academy_error_library').select('id,level,skill,incorrect_text,corrected_text,explanation,contrast_note').eq('active',true).limit(40));
   } else if(staffMode){
    tasks.push(supabase.from('academy_weekly_reports').select('id,student_id,week_start,parent_summary,status,created_at').order('week_start',{ascending:false}).limit(40));
@@ -28,13 +28,17 @@ export default function AcademyMasterInnovation({profile,supabase,onMessage,onEr
    tasks.push(supabase.from('academy_calendar_events').select('*').order('starts_at').limit(30));
    tasks.push(supabase.from('academy_question_import_jobs').select('*').order('created_at',{ascending:false}).limit(20));
    tasks.push(supabase.from('academy_group_members').select('student_id,group_id').limit(300));
-  } else {
-   tasks.push(supabase.from('academy_weekly_reports').select('id,student_id,week_start,parent_summary,strengths,focus_areas,teacher_message,status,created_at').eq('student_id',profile.id).order('week_start',{ascending:false}).limit(30));
+  } else if(parentMode) {
+   const links=await supabase.from('parent_student_links').select('student_id').eq('parent_id',profile.id).eq('approved',true);
+   if(links.error){setError(links.error.message);setLoading(false);return;}
+   const ids=(links.data||[]).map((x:any)=>x.student_id);
+   if(ids.length){const r=await supabase.from('academy_weekly_reports').select('id,student_id,week_start,parent_summary,strengths,focus_areas,teacher_message,status,created_at').in('student_id',ids).order('week_start',{ascending:false}).limit(30);if(r.error)setError(r.error.message);setReports(r.data||[]);}
+   else setReports([]);
   }
   const results=await Promise.all(tasks);
   const failed=results.find(r=>r.error);
   if(failed){setError(failed.error.message||'تعذر تحميل بعض البيانات. تأكد من تطبيق تحديث قاعدة البيانات.');}
-  if(studentMode){setMistakes(results[0]?.data||[]);setReviews(results[1]?.data||[]);setSkills(results[2]?.data||[]);setLibrary(results[3]?.data||[]);}
+  if(studentMode){setMistakes(results[0]?.data||[]);setReviews(results[1]?.data||[]);setSkills((results[2]?.data||[]).map((x:any)=>({skill:x.skill,mastery:Number(x.mastery_percent||0)})));setLibrary(results[3]?.data||[]);}
   else if(staffMode){setReports(results[0]?.data||[]);setTemplates(results[1]?.data||[]);setEvents(results[2]?.data||[]);setStudents(results[4]?.data||[]);}
   else setReports(results[0]?.data||[]);
   setLoading(false);
