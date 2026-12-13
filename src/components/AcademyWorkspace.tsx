@@ -103,7 +103,7 @@ if(n===max&&Number(s.score)!==max){
  const existing=await supabase.from('academy_certificates').select('id').eq('student_id',s.student_id).eq('title',certificateTitle).maybeSingle();
  if(!existing.error&&!existing.data){
   const code='ADEL-EXCEL-'+crypto.randomUUID().slice(0,8).toUpperCase();
-  const issued=await supabase.from('academy_certificates').insert({student_id:s.student_id,course_id:assignments.find(a=>a.id===s.assignment_id)?.course_id||null,title:certificateTitle,certificate_code:code,issued_by:profile.id,score:n,max_score:max,design_theme:'noir-gold'});
+  const issued=await supabase.from('academy_certificates').insert({student_id:s.student_id,course_id:assignments.find(a=>a.id===s.assignment_id)?.course_id||null,title:certificateTitle,certificate_code:code,issued_by:profile?.id||null,score:n,max_score:max,design_theme:'noir-gold'});
   certificateStatus=issued.error?' تعذر إصدار الشهادة تلقائيًا: '+issued.error.message:' وتم إصدار شهادة تقدير مبتكرة للدرجة النهائية.';
  }else if(existing.data)certificateStatus=' والشهادة موجودة بالفعل في ملف الطالب.';
 }
