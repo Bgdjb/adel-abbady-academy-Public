@@ -1485,3 +1485,26 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 .share-action:hover{background:#edf4ff;border-color:#a9c5f5}
 [data-theme="dark"] .share-action{background:#18243a;color:#b9d1ff;border-color:#34445f}
 @media(max-width:760px){.share-action{padding:9px;min-width:38px}.share-action span{display:none}}
+
+
+/* Lesson media player */
+.academy-media-player{display:grid;gap:10px;margin:12px 0;padding:13px;background:#101c35;border:1px solid #263a5c;border-radius:14px;color:#f3f6fc;min-width:0}
+.academy-media-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px}
+.academy-media-heading b{flex:1;min-width:120px}
+.academy-quality-note{font-size:10px;color:#b8c8e2}
+.academy-media-player video{display:block;width:100%;max-height: min(62vh,560px);background:#050a14;border-radius:9px;object-fit:contain}
+.academy-media-player audio{display:block;width:100%;min-height:42px}
+.academy-media-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.academy-media-controls button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:35px;min-height:34px;border:1px solid #526581;border-radius:8px;background:#1d3151;color:#fff;padding:6px}
+.academy-media-controls button small{font-size:9px}
+.academy-media-controls input[type=range]{flex:1;min-width:90px;accent-color:#60a5fa}
+.academy-media-controls label{display:flex;align-items:center;gap:5px;font-size:10px;color:#dce7f7}
+.academy-media-controls select{max-width:100px;border:1px solid #526581;border-radius:7px;background:#1d3151;color:white;padding:6px;font:inherit}
+.academy-media-time{font:600 10px Manrope;color:#dce7f7;white-space:nowrap}
+.academy-media-hint{display:flex;align-items:center;gap:6px;margin:0;color:#b8c8e2;font-size:10px;line-height:1.7}
+.academy-media-image{margin:12px 0;padding:10px;background:#f7f9fc;border:1px solid #e5eaf2;border-radius:12px}
+.academy-media-image img{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:8px;background:#fff}
+.academy-media-image figcaption{display:flex;align-items:center;gap:7px;margin-top:8px;color:#52627e;font-size:11px}
+.academy-media-state{margin:10px 0;padding:14px;border-radius:10px;background:#eef4ff;color:#315c9c;font-size:12px}
+.academy-media-error{background:#fff0f1;color:#a52a3a}
+@media(max-width:600px){.academy-media-player{padding:9px}.academy-media-controls{gap:6px}.academy-media-controls input[type=range]{order:5;flex-basis:100%}.academy-media-time{font-size:9px}}
