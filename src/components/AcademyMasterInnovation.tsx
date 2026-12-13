@@ -43,7 +43,7 @@ export default function AcademyMasterInnovation({profile,supabase,onMessage,onEr
   if(failed){setError(failed.error.message||'تعذر تحميل بعض البيانات. تأكد من تطبيق تحديث قاعدة البيانات.');}
   if(studentMode){setMistakes(results[0]?.data||[]);setReviews(results[1]?.data||[]);setSkills((results[2]?.data||[]).map((x:any)=>({skill:x.skill,mastery:Number(x.mastery_percent||0)})));setLibrary(results[3]?.data||[]);}
   else if(staffMode){setReports(results[0]?.data||[]);setTemplates(results[1]?.data||[]);setEvents(results[2]?.data||[]);setImportJobs(results[3]?.data||[]);setGroups(results[5]?.data||[]);const memberIds=[...new Set((results[4]?.data||[]).map((x:any)=>x.student_id).filter(Boolean))];if(memberIds.length){const people=await supabase.from('academy_profiles').select('id,full_name,grade_level').in('id',memberIds).order('full_name');if(people.error)setError(people.error.message);setStudents(people.data||[]);}else setStudents([]);}
-  else setReports(results[0]?.data||[]);
+  else if(!parentMode)setReports(results[0]?.data||[]);
   setLoading(false);
  },[profile.id,role,supabase,studentMode,staffMode,parentMode]);
  useEffect(()=>{void load()},[load]);
