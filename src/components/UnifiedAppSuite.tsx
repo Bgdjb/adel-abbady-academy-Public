@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Brain, BriefcaseBusiness, ExternalLink, GraduationCap, RefreshCw, Cloud, CloudOff } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Brain, BriefcaseBusiness, ExternalLink, GraduationCap, RefreshCw, Cloud, CloudOff, Share2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type AppId = 'memo' | 'book-genius' | 'mind-os' | 'elabbady-teacher';
@@ -55,6 +55,15 @@ export default function UnifiedAppSuite({ role = 'student' }: { role?: Role }) {
     window.addEventListener('message',onMessage);
     return () => window.removeEventListener('message',onMessage);
   }, [role, visible]);
+  async function shareCurrent(){
+    const url=current.url;
+    const data={title:current.name,text:current.description,url};
+    try{
+      if(navigator.share){await navigator.share(data);setSyncStatus("تم فتح قائمة مشاركة التطبيق.");}
+      else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);setSyncStatus("تم نسخ رابط التطبيق للمشاركة.");}
+      else{window.prompt("انسخ رابط التطبيق للمشاركة:",url);}
+    }catch(error){if(!(error instanceof Error&&error.name==="AbortError"))setSyncStatus("تعذرت المشاركة؛ يمكنك فتح التطبيق ونسخ رابطه.");}
+  }
   if (!current) return null;
   const Icon = current.icon;
   return <section className="unified-suite" dir="rtl">
@@ -65,7 +74,7 @@ export default function UnifiedAppSuite({ role = 'student' }: { role?: Role }) {
     <nav className="unified-suite-tabs" aria-label="التطبيقات">
       {visible.map(app => { const TabIcon = app.icon; return <button key={app.id} type="button" className={active === app.id ? 'active' : ''} onClick={() => { setActive(app.id); setReloadKey(v=>v+1); setSyncStatus('جارٍ فتح التطبيق...'); }}><TabIcon size={17}/><span>{app.name}</span></button>; })}
     </nav>
-    <div className="unified-suite-info"><div className="unified-suite-app-icon"><Icon size={22}/></div><div className="unified-suite-app-copy"><b>{current.name}</b><span>{current.description}</span></div><button type="button" className="unified-suite-action" onClick={() => {setReloadKey(v => v + 1);setSyncStatus('جارٍ إعادة تحميل التطبيق...')}} title="إعادة تحميل التطبيق"><RefreshCw size={16}/></button><a className="unified-suite-action" href={current.url} target="_blank" rel="noreferrer" title="فتح في نافذة مستقلة"><ExternalLink size={16}/></a></div>
+    <div className="unified-suite-info"><div className="unified-suite-app-icon"><Icon size={22}/></div><div className="unified-suite-app-copy"><b>{current.name}</b><span>{current.description}</span></div><button type="button" className="unified-suite-action" onClick={() => {setReloadKey(v => v + 1);setSyncStatus('جارٍ إعادة تحميل التطبيق...')}} title="مشاركة التطبيق" onClick={shareCurrent}><Share2 size={16}/></button><button type="button" className="unified-suite-action" onClick={() => {setReloadKey(v => v + 1);setSyncStatus("جارٍ إعادة تحميل التطبيق...")}} title="إعادة تحميل التطبيق"><RefreshCw size={16}/></button><a className="unified-suite-action" href={current.url} target="_blank" rel="noreferrer" title="فتح في نافذة مستقلة"><ExternalLink size={16}/></a></div>
     <div className="unified-suite-frame-wrap"><iframe ref={frameRef} key={current.id + '-' + reloadKey} className="unified-suite-frame" src={current.url} title={current.name} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write; fullscreen" /></div>
     <p className="unified-suite-footnote"><Cloud size={14}/>{syncStatus} <span>قناة الحفظ السحابي أصبحت جاهزة للتطبيقات التي تستخدم واجهة المزامنة؛ يلزم ربط مخزن كل تطبيق بها قبل نقل بياناته تلقائيًا.</span></p>
   </section>;
