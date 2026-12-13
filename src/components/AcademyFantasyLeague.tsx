@@ -41,7 +41,8 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
   setLoading(true);
   const {error}=await supabase.from('academy_fantasy_seasons').update({active:false}).eq('grade_level',grade);
   if(error){onError(error.message);setLoading(false);return;}
-  const {error:insertError}=await supabase.from('academy_fantasy_seasons').insert({grade_level:grade,season_name:seasonName.trim(),active:true,created_by:profile.id});
+  const finalSeasonName=seasons.some(s=>s.season_name===seasonName.trim())?`${seasonName.trim()} · ${Date.now()}`:seasonName.trim();
+  const {error:insertError}=await supabase.from('academy_fantasy_seasons').insert({grade_level:grade,season_name:finalSeasonName,active:true,created_by:profile.id});
   setLoading(false);
   if(insertError){onError(insertError.message);return;}
   onMessage('تم إنشاء موسم جديد لهذا الصف.');setSeasonName('موسم جديد');load();
@@ -69,7 +70,7 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
  }
  return <section className="fantasy-page" dir="rtl">
   <div className="fantasy-hero">
-   <div className="fantasy-hero-top"><span className="fantasy-kicker">ADEL ACADEMY · FANTASY LEAGUE</span><span className="fantasy-season-chip">🏆 موسم المنافسة</span></div>
+   <div className="fantasy-hero-top"><span className="fantasy-kicker">ADEL ACADEMY · CHAMPIONS LEAGUE</span><span className="fantasy-season-chip">🏆 موسم المنافسة</span></div>
    <h1>دوري أبطال الأكاديمية</h1><p>كل امتحان فرصة للصعود. اجمع نقاطك ونافس على قمة صفك.</p>
    <div className="fantasy-stats"><div><Trophy/><b>{sorted.length}</b><small>متسابق في الصف</small></div><div><Crown/><b>{sorted[0]?.total_points??0}</b><small>نقاط المتصدر</small></div><div><Star/><b>{sorted.filter(p=>p.featured).length}</b><small>طلاب مميزون</small></div></div>
   </div>
@@ -90,6 +91,6 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
   <div className="fantasy-section-title"><div><span className="fantasy-kicker">LEAGUE TABLE</span><h2>جدول ترتيب السنة</h2></div><span>الترتيب حسب مجموع النقاط</span></div>
   <div className="fantasy-table-wrap"><table className="fantasy-table"><thead><tr><th>المركز</th><th>الطالب</th><th>الامتحانات</th><th>التحديات</th><th>نقاط إضافية</th><th>الإجمالي</th></tr></thead><tbody>{sorted.map((p,i)=><tr key={p.student_id} className={p.featured?'is-featured':''}><td><span className={'fantasy-rank rank-'+(i+1)}>{i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span></td><td><b>{p.full_name}</b>{p.featured&&<small className="fantasy-feature-tag">★ {p.badge_title||'طالب مميز'}</small>}</td><td>{p.quiz_points}</td><td>{p.challenge_points}</td><td>{p.bonus_points}</td><td><strong>{p.total_points}</strong></td></tr>)}</tbody></table>{!sorted.length&&<div className="fantasy-empty">لا يوجد طلاب نشطون مسجلون في هذا الصف بعد.</div>}</div>
   {sorted.some(p=>p.featured)&&<><div className="fantasy-section-title"><div><span className="fantasy-kicker">SPECIAL PLAYERS</span><h2>نجوم الأكاديمية</h2></div><span>اختيارات المدرّس</span></div><div className="fantasy-stars-grid">{sorted.filter(p=>p.featured).map(p=><article key={p.student_id}><div>✦</div><b>{p.full_name}</b><strong>{p.badge_title||'طالب مميز'}</strong><small>{p.featured_note||'من نجوم هذا الصف'}</small>{isAdmin&&<button onClick={()=>removeFeatured(p.student_id)}>إزالة من المميزين</button>}</article>)}</div></>}
-  <div className="fantasy-rules"><h3>كيف تُحسب النقاط؟</h3><p>نقاط الامتحانات والتحديات تأتي من النتائج المسجلة في الأكاديمية، وتُضاف أو تُخصم النقاط الإدارية بواسطة المدرّس. لقب «طالب مميز» تكريم منفصل ولا يغيّر ترتيب النقاط.</p></div>
+  <div className="fantasy-rules"><h3>كيف تُحسب النقاط؟</h3><p>نقاط الامتحانات والتحديات تأتي من النتائج المسجلة في الأكاديمية، وتُضاف أو تُخصم النقاط الإدارية بواسطة المدرّس. لقب «طالب مميز» تكريم منفصل ولا يغيّر ترتيب النقاط. النقاط تعليمية فقط ولا يوجد دفع أو مراهنات.</p></div>
  </section>
 }
