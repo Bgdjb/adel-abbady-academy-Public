@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { BookOpenCheck, CalendarClock, CheckCircle2, ClipboardList, Plus, RefreshCw, Sparkles, Target, Users, XCircle } from 'lucide-react';
 
@@ -42,7 +43,7 @@ export default function AcademyMasterInnovation({profile,supabase,onMessage,onEr
   else if(staffMode){setReports(results[0]?.data||[]);setTemplates(results[1]?.data||[]);setEvents(results[2]?.data||[]);setStudents(results[4]?.data||[]);}
   else setReports(results[0]?.data||[]);
   setLoading(false);
- },[profile.id,role,supabase,studentMode,staffMode]);
+ },[profile.id,role,supabase,studentMode,staffMode,parentMode]);
  useEffect(()=>{void load()},[load]);
  async function addMistake(e:React.FormEvent){e.preventDefault();if(!incorrect.trim()||!corrected.trim())return;setBusy(true);const {error}=await supabase.from('academy_mistake_vault').insert({student_id:profile.id,created_by:profile.id,skill,error_type:skill==='grammar'?'grammar':'practice',incorrect_text:incorrect.trim(),corrected_text:corrected.trim(),explanation:explanation.trim(),source:'student'});setBusy(false);if(error)onError(error.message);else{setIncorrect('');setCorrected('');setExplanation('');onMessage('تم حفظ الخطأ في دفتر المراجعة.');void load()}}
  async function reviewMistake(item:Mistake,mastered:boolean){setBusy(true);const days=mastered?14:1;const {error}=await supabase.from('academy_mistake_vault').update({mastery_status:mastered?'mastered':'learning',last_seen_at:new Date().toISOString(),next_review_at:new Date(Date.now()+days*86400000).toISOString(),occurrence_count:item.occurrence_count+1,updated_at:new Date().toISOString()}).eq('id',item.id).eq('student_id',profile.id);setBusy(false);if(error)onError(error.message);else{onMessage(mastered?'تم تسجيل إتقان الخطأ.':'تم تحديد مراجعة قريبة.');void load()}}
