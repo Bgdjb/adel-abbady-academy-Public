@@ -1636,3 +1636,27 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 .academy-comic-note svg{flex:0 0 auto;color:#f3cf83}
 @media(max-width:900px){.academy-comic-panels{grid-template-columns:repeat(3,minmax(0,1fr))}.academy-comic-stamp{display:none}}
 @media(max-width:560px){.academy-comic-gallery{padding:13px;border-radius:17px}.academy-comic-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.academy-comic-panels article{padding:11px 9px}.academy-comic-frame{border-width:2px}.academy-comic-heading h2{font-size:19px}}
+
+/* ENGLISH MAN — premium superhero identity */
+.english-man-hero{position:relative;isolation:isolate;min-height:430px;margin:0 0 28px;overflow:hidden;border:1px solid #a9823e;border-radius:25px;background:#071426;box-shadow:0 22px 55px #08172b35;color:#fff}
+.english-man-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+.english-man-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,12,25,.96) 0%,rgba(4,12,25,.86) 30%,rgba(4,12,25,.42) 60%,rgba(4,12,25,.08) 100%),linear-gradient(0deg,rgba(4,12,25,.42),transparent 55%)}
+.english-man-copy{position:relative;max-width:610px;padding:44px 42px 35px}
+.english-man-kicker{display:inline-flex;align-items:center;gap:8px;color:#f1cd7d;font:800 10px Manrope,sans-serif;letter-spacing:1.5px}
+.english-man-overline{margin:25px 0 5px;color:#e4c37f;font:800 10px Manrope,sans-serif;letter-spacing:2.1px}
+.english-man-copy h1{margin:0;color:#fff;font:900 clamp(44px,6.2vw,78px)/.98 Manrope,sans-serif;letter-spacing:-3px;text-shadow:0 5px 22px #0008}
+.english-man-copy h1 em{font-style:normal;color:#e8c26e}
+.english-man-copy h2{margin:15px 0 8px;color:#f5d997;font-size:clamp(19px,2.3vw,27px);font-weight:900}
+.english-man-welcome{max-width:410px;margin:0;color:#e2e8f0;font-size:13px;line-height:1.9}
+.english-man-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.english-man-actions button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:0 17px;border-radius:11px;font-weight:900;font-size:12px;transition:transform .2s,box-shadow .2s}
+.english-man-actions button:hover{transform:translateY(-2px)}
+.english-man-primary{border:1px solid #f1d58f;background:linear-gradient(135deg,#f7dc9c,#c18c38);color:#111827;box-shadow:0 8px 24px #c18c3840}
+.english-man-secondary{border:1px solid #e7c77999;background:#071426aa;color:#f6e6bd}
+.english-man-powers{display:flex;gap:20px;flex-wrap:wrap;margin-top:25px;color:#d7e0ee;font:800 9px Manrope,sans-serif;letter-spacing:1.4px}
+.english-man-powers span{display:flex;align-items:center;gap:6px}.english-man-powers svg{color:#e8c26e}
+.english-man-seal{position:absolute;left:25px;bottom:22px;display:flex;align-items:center;gap:8px;color:#f0d18b}
+.english-man-seal b{width:43px;height:43px;display:grid;place-items:center;border:1px solid #f0d18b;border-radius:50%;font:900 17px Manrope}
+.english-man-seal span{font:800 8px/1.5 Manrope;letter-spacing:1px}
+@media(max-width:700px){.english-man-hero{min-height:400px;border-radius:18px}.english-man-art{object-position:43% center}.english-man-shade{background:linear-gradient(90deg,rgba(4,12,25,.94),rgba(4,12,25,.7) 65%,rgba(4,12,25,.35)),linear-gradient(0deg,rgba(4,12,25,.48),transparent)}.english-man-copy{padding:30px 20px 85px;max-width:100%}.english-man-copy h1{font-size:50px}.english-man-copy h2{font-size:19px}.english-man-welcome{max-width:280px;font-size:12px}.english-man-seal{left:16px;bottom:15px}.english-man-powers{gap:13px}}
+@media(prefers-reduced-motion:reduce){.english-man-actions button{transition:none}}
