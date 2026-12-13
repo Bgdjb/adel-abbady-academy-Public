@@ -12,11 +12,20 @@ const definitions:{id:WidgetKey;title:string;description:string}[]=[
 ];
 const defaults:Record<WidgetKey,boolean>={courses:true,assignments:true,'quick-actions':true,focus:true,'app-center':true};
 async function readWidgets(userId:string){
- if(!supabase||!userId||userId==='guest')return defaults;
- const {data}=await supabase.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
- return {...defaults,...(data?.payload?.widgets||{})} as Record<WidgetKey,boolean>;
+ let local:Partial<Record<WidgetKey,boolean>>={};
+ try{const raw=localStorage.getItem('adel-widgets-'+userId);if(raw)local=JSON.parse(raw)}catch{}
+ let merged={...defaults,...local};
+ if(!supabase||!userId||userId==='guest')return merged;
+ try{
+  const {data,error}=await supabase.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
+  if(error)throw error;
+  merged={...merged,...(data?.payload?.widgets||{})};
+  try{localStorage.setItem('adel-widgets-'+userId,JSON.stringify(merged))}catch{}
+ }catch{}
+ return merged;
 }
 async function writeWidgets(userId:string,value:Record<WidgetKey,boolean>){
+ try{localStorage.setItem('adel-widgets-'+userId,JSON.stringify(value))}catch{}
  if(!supabase||!userId||userId==='guest')return;
  const q=await supabase.from('academy_personal_workspaces').select('payload').eq('user_id',userId).maybeSingle();
  if(q.error)throw q.error;
