@@ -28,11 +28,11 @@ export default function AcademyHelpBot({role,onNavigate,supabase,userId}:Props){
  if(role!=='student')return null;
  return <div className="academy-helpbot">
   {open&&<section className="helpbot-panel" aria-label="مساعد الطالب">
-   <header><div className="helpbot-avatar"><Bot size={20}/></div><div><b>مساعد الأكاديمية</b><small>إرشاد وتشخيص مبدئي وبلاغات الدعم</small></div><button onClick={()=>setOpen(false)} aria-label="إغلاق"><X size={18}/></button></header>
-   <div className="helpbot-welcome"><b>أهلاً بيك! 👋</b><p>اكتب اللي واقف معاك، أو اختار سؤالًا. هعرض خطوات مساعدة أولية، وتقدر تبعت بلاغًا للإدارة.</p></div>
+   <header><div className="helpbot-avatar"><Bot size={20}/></div><div><b>بوت العبادي</b><small>المساعد التعليمي للأكاديمية</small></div><button onClick={()=>setOpen(false)} aria-label="إغلاق"><X size={18}/></button></header>
+   <div className="helpbot-welcome"><b>أهلاً بيك! 👋</b><p>أنا بوت العبادي. أساعدك في التعلّم والإنجليزية واستخدام الأكاديمية فقط. لو سؤالك خارج المجال ده هوجّهك للموضوعات التعليمية.</p></div>
    <label className="helpbot-search"><Search size={16}/><input value={query} onChange={e=>{setQuery(e.target.value);setSelected(null)}} placeholder="اكتب سؤالك أو وصف المشكلة..."/></label>
    {diagnosis&&<div className="helpbot-diagnosis"><span><AlertTriangle size={15}/> تشخيص مبدئي: {diagnosis.title}</span><ol>{diagnosis.steps.map(step=><li key={step}>{step}</li>)}</ol><small>دي خطوات إرشادية وليست فحصًا مباشرًا لجهازك أو حسابك.</small></div>}
-   <div className="helpbot-questions">{results.map(item=><button key={item.q} onClick={()=>setSelected(item)}>{item.q}<ArrowLeft size={14}/></button>)}{!results.length&&<p>مش لاقي إجابة جاهزة. اكتب تفاصيل المشكلة في نموذج البلاغ.</p>}</div>
+   <div className="helpbot-questions">{results.map(item=><button key={item.q} onClick={()=>setSelected(item)}>{item.q}<ArrowLeft size={14}/></button>)}{!results.length&&<p>بوت العبادي مخصص للتعليم واللغة الإنجليزية وشؤون الأكاديمية فقط. اكتب سؤالًا تعليميًا أو أرسل بلاغًا للدعم.</p>}</div>
    {selected&&<div className="helpbot-answer"><span><HelpCircle size={14}/> الإجابة</span><p>{selected.a}</p><button onClick={()=>{onNavigate(selected.tab);setOpen(false);setSelected(null)}}>{selected.label}<ArrowLeft size={14}/></button></div>}
    <details className="helpbot-report" open={!!query&&!!diagnosis}>
     <summary><LifeBuoy size={16}/> الإبلاغ عن مشكلة ومتابعتها</summary>
@@ -45,7 +45,7 @@ export default function AcademyHelpBot({role,onNavigate,supabase,userId}:Props){
     </form>
    </details>
    {tickets.length>0&&<div className="helpbot-tickets"><b>بلاغاتك الأخيرة</b>{tickets.map(t=><div key={t.id}><span>{t.title}</span><small>{t.status==='open'?'مفتوح':t.status==='in_progress'?'قيد المتابعة':t.status==='resolved'?'تم الحل':'مغلق'} · {new Date(t.created_at).toLocaleDateString('ar-EG')}</small>{t.resolution&&<p>{t.resolution}</p>}</div>)}</div>}
-   <footer>المساعد يعرض إرشادات مبدئية ويحفظ البلاغات. التشخيص الذكي التلقائي يحتاج ربط محرك AI آمن من جهة الخادم، ولم يتم تفعيله بعد.</footer>
+   <footer>بوت العبادي يعمل حاليًا بإجابات إرشادية محددة ونظام بلاغات. ربط ChatGPT المباشر يحتاج مفتاح API محفوظًا في الخادم وموافقة مالك الأكاديمية؛ لم يتم تفعيله حتى الآن.</footer>
   </section>}
   <button className="helpbot-launcher" onClick={()=>setOpen(v=>!v)} aria-label={open?'إغلاق مساعد الأكاديمية':'افتح مساعد الأكاديمية'}>{open?<X size={23}/>:<><Bot size={23}/><span>اسأل المساعد</span></>}</button>
  </div>
