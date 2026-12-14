@@ -52,9 +52,9 @@ export default function ElAbbadyFunny({profile,supabase}:Props){
  return <section className="funny-embed">
   <div className="section-head"><div><span className="eyebrow">PLAYFUL ENGLISH PRACTICE</span><h3><Sparkles size={20}/> El ABBADY FUNNY</h3><p>مساحة ممتعة لحفظ الكلمات والتدريب على النطق والاختبارات. تقدمك مرتبط بحسابك.</p></div><div className="funny-sync-state">{syncing?<><RefreshCw size={15}/> جارٍ الحفظ</>:syncError?<><CloudOff size={15}/> مشكلة مزامنة</>:<><Cloud size={15}/> مزامنة الحساب</>}</div></div>
   {syncError&&<p className="muted" role="status">{syncError}</p>}
-  {!loaded?<div className="ws-card"><p>جارٍ تحميل تقدم حسابك بأمان...</p><button className="ws-action" onClick={()=>void load()}><RefreshCw size={15}/> إعادة المحاولة</button></div>:<div style={{position:'relative'}}>
-   <iframe key={profile.id} ref={frame} title="El ABBADY FUNNY" src="./funny/index.html" loading="lazy" onLoad={()=>setFrameReady(true)} style={{width:'100%',height:frameHeight,minHeight:900,border:'1px solid var(--line,#dce7ec)',borderRadius:18,background:'#f3f7f8',display:'block'}} />
-   {!restored&&<div role="status" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'var(--surface,#f4f7fb)',border:'1px solid var(--line,#dce7ec)',borderRadius:18,zIndex:2}}><span>جارٍ تجهيز بيانات حسابك...</span></div>}
-  </div>}
+  <div style={{position:'relative'}}>
+   <iframe key={profile.id} ref={frame} title="El ABBADY FUNNY" src="/adel-abbady-academy-Public/funny/index.html" loading="eager" onLoad={()=>setFrameReady(true)} style={{width:'100%',height:frameHeight,minHeight:900,border:'1px solid var(--line,#dce7ec)',borderRadius:18,background:'#f3f7f8',display:'block'}} />
+   {(!loaded||!restored)&&<div role="status" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'var(--surface,#f4f7fb)',border:'1px solid var(--line,#dce7ec)',borderRadius:18,zIndex:2}}><div style={{textAlign:'center',padding:20}}><span>{loaded?'جارٍ تجهيز بيانات حسابك...':'جارٍ تحميل تقدم حسابك بأمان...'}</span>{syncError&&<button className="ws-action" onClick={()=>void load()}><RefreshCw size={15}/> إعادة المحاولة</button>}</div></div>}
+  </div>
  </section>;
 }
