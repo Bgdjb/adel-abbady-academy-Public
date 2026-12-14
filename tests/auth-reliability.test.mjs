@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const signupFunction = await readFile(new URL('../supabase/functions/academy-student-signup/index.ts', import.meta.url), 'utf8');
 
 test('the academy restores Supabase sessions and resolves the signed-in profile role', () => {
   assert.match(app, /guestMode,setGuestMode\]=useState\(false\)/);
@@ -39,14 +40,14 @@ test('signup blocks duplicate form submissions while a request is in flight', ()
 
 test('student signup uses a server-side password-only flow without phone-provider setup', () => {
   assert.match(app, /functions\.invoke\('academy-student-signup'/);
-  assert.match(app, /setSession\(\{access_token:data\.session\.access_token,refresh_token:data\.session\.refresh_token\}\)/);
+  assert.match(app, /auth\.setSession\(\{access_token:data\.session\.access_token,refresh_token:data\.session\.refresh_token\}\)/);
   assert.doesNotMatch(app, /إعداد Supabase يمنع التسجيل بالهاتف حاليًا/);
   assert.doesNotMatch(app, /إيقاف Phone Confirmation/);
   assert.doesNotMatch(app, /signUp\(\{phone:normalizedPhone/);
 });
 
 test('student signup always creates a student account and stores the selected profile details', () => {
-  assert.match(app, /requested_role:\s*"student"|requested_role:'student'/);
+  assert.match(signupFunction, /requested_role:\s*"student"/);
   assert.match(app, /academic_track/);
   assert.match(app, /genderChoice/);
   assert.match(app, /studentGrade/);
