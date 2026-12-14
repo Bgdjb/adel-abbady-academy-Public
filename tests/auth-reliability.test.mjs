@@ -64,5 +64,5 @@ test('email provider rate limits do not encourage duplicate signup attempts', ()
 
 test('resend requests are blocked during the client-side safety cooldown', () => {
   assert.match(app, /if\(resendCooldown>0\)\{setError/);
-  assert.match(app, /setResendCooldown\(900\)/);
+  assert.match(app, /setResendCooldown\(1800\)/);
 });
