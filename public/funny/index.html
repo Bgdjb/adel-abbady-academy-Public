@@ -686,12 +686,16 @@ if(currentPlayGroup==='FULL_DICT'){
 let list=currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup);
 info.innerText=currentPlayGroup==='ALL'?'هتمتحن على كل قوائمك: '+list.length+' كلمة':'هتمتحن على قايمة: '+currentPlayGroup+' - '+list.length+' كلمة';
 }
-function getFullDictionaryGamePool(){
+function getFullDictionaryGamePool(limit=600){
  if(!fullDictionaryMap)return [];
- const pool=[];
+ const pool=[];let eligible=0;
  fullDictionaryMap.forEach(hit=>{
   const ar=plainArabicFromHtml(hit.html);
-  if(hit.word&&ar&&/[\\u0600-\\u06FF]/.test(ar))pool.push({en:hit.word,ar,group:'القاموس الكامل',grade:'',term:'',source:'freedict-eng-ara-0.6.3',status:'new',reviews:0});
+  if(!hit.word||!ar||!/[\u0600-\u06FF]/.test(ar))return;
+  const item={en:hit.word,ar,group:'القاموس الكامل',grade:'',term:'',source:'freedict-eng-ara-0.6.3',status:'new',reviews:0};
+  eligible++;
+  if(pool.length<limit)pool.push(item);
+  else{const j=Math.floor(Math.random()*eligible);if(j<limit)pool[j]=item;}
  });
  return pool;
 }
