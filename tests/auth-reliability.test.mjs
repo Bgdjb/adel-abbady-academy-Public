@@ -56,6 +56,6 @@ test('successful phone login clears the pending confirmation state', () => {
 test('phone login uses the normalized Egyptian phone number and password', () => {
   assert.match(app, /signInWithPassword\(normalizedPhone\?\{phone:normalizedPhone,password\}/);
   assert.match(app, /normalizeEgyptianMobile\(mode==='signup'\?phone:email\)/);
-  assert.match(app, /تسجيل الهاتف غير مفعّل في إعدادات Supabase/);
+  assert.match(app, /إعداد Supabase يمنع التسجيل بالهاتف حاليًا/);
 });
 
