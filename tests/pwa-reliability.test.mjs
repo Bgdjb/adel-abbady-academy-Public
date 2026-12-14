@@ -38,3 +38,22 @@ test('existing installed clients reload once after a new worker takes control', 
   assert.match(main, /hadController/);
   assert.match(main, /window\.location\.reload\(\)/);
 });
+
+import { Script } from 'node:vm';
+
+const funnyPage = await readFile(new URL('../public/funny/index.html', import.meta.url), 'utf8');
+const funnyComponent = await readFile(new URL('../src/components/ElAbbadyFunny.tsx', import.meta.url), 'utf8');
+
+test('El ABBADY FUNNY embedded JavaScript parses and uses the cloud restore handshake', () => {
+  const scripts = [...funnyPage.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new Script(scripts[0][1]));
+  assert.match(funnyPage, /EL_ABBADY_FUNNY_RESTORED/);
+  assert.match(funnyComponent, /EL_ABBADY_FUNNY_RESTORED/);
+  assert.match(funnyComponent, /if\\(!loaded\\|\\|!frameReady/);
+});
+
+test('El ABBADY FUNNY never ships OCR API credentials in its public HTML', () => {
+  assert.doesNotMatch(funnyPage, /OCR_API_KEY|api\\.ocr\\.space/i);
+  assert.match(funnyPage, /ميزة قراءة الكلمات من الصور غير مفعّلة/);
+});
