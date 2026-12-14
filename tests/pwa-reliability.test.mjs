@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 const main = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
 const worker = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8');
+const installUi = await readFile(new URL('../src/components/PwaInstall.tsx', import.meta.url), 'utf8');
+const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('production app registers the service worker under the configured Vite base path', () => {
   assert.match(main, /'serviceWorker'\s+in\s+navigator/);
@@ -22,8 +24,23 @@ test('PWA manifest keeps its entry point and scope inside the GitHub Pages proje
 });
 
 
+test('the academy exposes browser-native installation instructions without a store dependency', () => {
+  assert.match(installUi, /beforeinstallprompt/);
+  assert.match(installUi, /appinstalled/);
+  assert.match(installUi, /iPhone|iPad/);
+  assert.match(installUi, /إضافة إلى الشاشة الرئيسية/);
+  assert.match(installUi, /مش محتاج Google Play ولا APK/);
+});
+
+test('mobile academy navigation and account access remain reachable on small screens', () => {
+  assert.match(app, /className="mobile-app-nav"/);
+  assert.match(app, /className="sidebar-account"/);
+  assert.match(app, /className="sidebar-logout" onClick=\{signout\}/);
+  assert.match(app, /className="sidebar-scrim"/);
+});
+
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v12/);
+  assert.match(worker, /adel-academy-shell-v13/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
 });
