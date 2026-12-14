@@ -36,7 +36,7 @@ async function auth(e:React.FormEvent){
   if(result.error){
    const m=result.error.message.toLowerCase();
    if(m.includes('phone signups are disabled')||m.includes('phone provider is disabled')||m.includes('sms provider')){
-    setError('إعداد Supabase يمنع التسجيل بالهاتف حاليًا. افتح Authentication ← Sign In / Providers ← Phone وفعّل Enable Phone provider ثم Save. بعد ذلك افتح Authentication ← Settings وأوقف Phone Confirmations فقط (لا توقف Email Confirmations ولا تغيّر إعدادات أخرى). هذا يسمح بالتسجيل برقم +20 وكلمة مرور دون SMS أو بريد. لا تختبر بحساب حقيقي قبل حفظ الإعدادين.');
+    setError('إعداد Supabase يمنع التسجيل بالهاتف حاليًا. افتح Authentication ← Sign In / Providers ← Phone، وفعّل Enable Phone provider، وأوقف Confirm phone، ثم اضغط Save. لا تحتاج SMS provider لهذا الوضع. بعدها التسجيل برقم مصري بصيغة +20 وكلمة مرور يتم دون بريد أو رسالة تأكيد. تنبيه: من دون تأكيد SMS لا يتم التحقق أن الرقم يخص صاحبه.');
    }else if(m.includes('security purposes')||m.includes('too many requests')||m.includes('rate limit')){
     setError('تم تقييد المحاولات مؤقتًا للحماية. انتظر قليلًا ثم جرّب مرة واحدة.');
    }else if(m.includes('invalid login credentials')){
