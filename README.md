@@ -33,3 +33,7 @@ All new operational tables have RLS enabled. Existing records and original table
 - Quiz delivery is via `academy_exam_questions` (security-invoker view) and server-side grading RPC. Authenticated clients cannot select `question_bank.answer_key`; anonymous users cannot invoke grading.
 - Teacher access to course content, assignments, enrollments, submissions, and quiz attempts is restricted to courses they created or groups assigned to them.
 - Enrollments are unique per student/course; duplicate enroll attempts return an explanatory message.
+## Release and installed-app updates
+- `main` is the single production source for the public website and installed PWA; old feature branches are historical work branches, not separate live releases.
+- The production service worker checks for updates on app startup and when an installed app returns to the foreground. A new release activates the updated worker and refreshes existing tabs.
+- The service-worker cache version is advanced with releases so stale application-shell caches are removed. Users need an internet connection once to receive a release; offline mode then uses the most recently cached shell.
