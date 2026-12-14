@@ -1,0 +1,6 @@
+drop policy if exists moderation_restrictions_admin_only on public.academy_moderation_restrictions;
+drop policy if exists moderation_restrictions_read_own_or_admin on public.academy_moderation_restrictions;
+create policy moderation_restrictions_read_own_or_admin on public.academy_moderation_restrictions for select to authenticated using (user_id=(select auth.uid()) or private.current_academy_role()='admin');
+create policy moderation_restrictions_admin_insert on public.academy_moderation_restrictions for insert to authenticated with check (private.current_academy_role()='admin' and created_by=(select auth.uid()));
+create policy moderation_restrictions_admin_update on public.academy_moderation_restrictions for update to authenticated using (private.current_academy_role()='admin') with check (private.current_academy_role()='admin' and created_by=(select auth.uid()));
+create policy moderation_restrictions_admin_delete on public.academy_moderation_restrictions for delete to authenticated using (private.current_academy_role()='admin');
