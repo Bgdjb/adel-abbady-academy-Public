@@ -51,7 +51,7 @@ test('El ABBADY FUNNY embedded JavaScript parses and uses the cloud restore hand
   assert.doesNotThrow(() => new Script(funnyPage.slice(start + 8, end)));
   assert.match(funnyPage, /EL_ABBADY_FUNNY_RESTORED/);
   assert.match(funnyComponent, /EL_ABBADY_FUNNY_RESTORED/);
-  assert.match(funnyComponent, /if\\(!loaded\\|\\|!frameReady/);
+  assert.ok(funnyComponent.includes('if(!loaded||!frameReady'));
 });
 
 test('El ABBADY FUNNY never ships OCR API credentials in its public HTML', () => {
