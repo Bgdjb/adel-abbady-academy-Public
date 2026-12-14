@@ -1490,8 +1490,12 @@ async function loadFullDictionary(force){
     if(cached&&cached.length>=80000){makeFullDictMap(cached);fullDictStatus('✅ القاموس الكامل جاهز دون اتصال: '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا.');return fullDictionaryCount;}
    }
    fullDictStatus('⏳ جاري تحميل القاموس المجهز من المنصة...');
-   const response=await fetch('./dictionary-data.json',{cache:'force-cache'});
-   if(!response.ok)throw new Error('ملف القاموس المجهز غير متاح على المنصة ('+response.status+').');
+   let response=null,lastError=null;
+   for(const url of ['./dictionary-data.json','../dictionary/dictionary-data.json']){
+    try{const candidate=await fetch(url,{cache:'no-store'});if(candidate.ok){response=candidate;break;}lastError=new Error('HTTP '+candidate.status+' عند '+url);}
+    catch(error){lastError=error;}
+   }
+   if(!response)throw new Error('ملف القاموس غير متاح من مسارات المنصة. '+(lastError?.message||''));
    const entries=await response.json();
    if(!Array.isArray(entries)||entries.length<87000)throw new Error('ملف القاموس غير مكتمل؛ لم يتم حفظه.');
    await saveFullDictCache(entries);
