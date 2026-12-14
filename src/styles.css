@@ -2095,3 +2095,29 @@ button,input,select,textarea{font:inherit}
 .teacher-launchpad-grid article>button{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--border,#e2e8f0);border-radius:11px;background:var(--card,#fff);color:var(--text,#17233d);display:grid;place-items:center}
 .teacher-launchpad footer{border-top:1px solid var(--border,#e2e8f0);padding-top:11px}
 @media(max-width:680px){.teacher-launchpad{padding:14px;border-radius:17px}.teacher-launchpad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-launchpad-grid{grid-template-columns:1fr}.teacher-launchpad-grid article{padding:11px}.teacher-launchpad-task-copy>div{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* Public student navigation refresh */
+.sidebar{background:linear-gradient(165deg,#0b1930 0%,#102541 54%,#142f52 100%);border-left:1px solid #2a4265;box-shadow:0 18px 48px #07162b24}
+.sidebar .brand{padding-bottom:22px;margin-bottom:10px;border-bottom:1px solid #ffffff20}
+.nav-master-toggle{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(120deg,#1b3d68,#1a3154);color:#f4f7ff;font-size:12px;font-weight:800;text-align:right;box-shadow:inset 0 1px #ffffff12;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.nav-master-toggle:hover{transform:translateY(-1px);border-color:#77a6ff;background:linear-gradient(120deg,#234c7d,#1b3a62)}
+.nav-master-toggle b{margin-right:auto;display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:#ffffff18;color:#dbe8ff}
+.nav-group{margin:10px 0 13px;padding:7px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff06}
+.nav-group .nav-group-toggle{min-height:39px;padding:8px 9px;border-radius:10px;background:#ffffff08;transition:background .18s ease}
+.nav-group .nav-group-toggle:hover{background:#ffffff14}
+.nav-group .nav-group-heading{display:flex;align-items:center;gap:9px;color:#c5d5ef;font-size:11px;font-weight:850;letter-spacing:.1px}
+.nav-group .nav-group-heading svg{color:#80aaff}
+.nav-group .nav-group-meta{display:flex;align-items:center;gap:8px;color:#9bb2d5}
+.nav-group .nav-group-meta small{min-width:20px;height:20px;display:grid;place-items:center;border-radius:7px;background:#ffffff12;color:#b8c9e4;font-size:10px}
+.nav-group .nav-group-meta b{font-size:13px;color:#8fb3f2}
+.nav-group nav{display:grid;gap:5px;padding:7px 2px 2px}
+.nav-group .nav-item{min-height:41px;padding:9px 11px;border:1px solid transparent;border-radius:10px;color:#b5c4dc;font-size:12px;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.nav-group .nav-item svg{color:#8eacd8;flex:none}
+.nav-group .nav-item:hover{transform:translateX(-2px);background:#ffffff10;border-color:#ffffff14;color:#fff}
+.nav-group .nav-item.active{background:linear-gradient(105deg,#2869d8,#347ff4);border-color:#76a8ff55;color:#fff;box-shadow:0 7px 18px #0b4ca844}
+.nav-group .nav-item.active svg{color:#fff}
+.side-bottom .help-card{background:linear-gradient(135deg,#19375b,#1a2b49);border-color:#3b5a82;box-shadow:inset 0 1px #ffffff12}
+.topbar .user-chip{padding:6px 10px;border:1px solid #e5ebf4;border-radius:13px;background:#f8faff}
+.topbar .user-chip .avatar{background:#e7f0ff;color:#245fc1}
+@media(max-width:700px){.nav-master-toggle{min-height:42px}.nav-group{margin:8px 0 11px;padding:6px}.nav-group .nav-item{min-height:43px}.topbar .user-chip{display:none}}
