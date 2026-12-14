@@ -6,7 +6,7 @@ type Payload={words:Word[];stats:{xp:number;correct:number;wrong:number};groups:
 type Props={profile:{id:string};supabase:SupabaseClient};
 const emptyPayload:Payload={words:[],stats:{xp:0,correct:0,wrong:0},groups:[]};
 function normalizePayload(value:any):Payload{
- const words:Word[]=Array.isArray(value?.words)?value.words.filter((w:any)=>w&&typeof w.en==='string'&&typeof w.ar==='string'&&typeof w.group==='string').slice(0,10000).map((w:any)=>({en:w.en.trim().slice(0,120),ar:w.ar.trim().slice(0,180),group:w.group.trim().slice(0,120)})).filter(w=>w.en&&w.ar&&w.group):[];
+ const words:Word[]=Array.isArray(value?.words)?value.words.filter((w:any)=>w&&typeof w.en==='string'&&typeof w.ar==='string'&&typeof w.group==='string').slice(0,10000).map((w:any)=>({en:w.en.trim().slice(0,120),ar:w.ar.trim().slice(0,180),group:w.group.trim().slice(0,120)})).filter((w:Word)=>w.en&&w.ar&&w.group):[];
  const n=(v:any)=>Number.isFinite(Number(v))?Math.max(0,Math.min(100000000,Math.floor(Number(v)))):0;
  const groups=Array.isArray(value?.groups)?value.groups.filter((g:any)=>typeof g==='string').map((g:string)=>g.trim().slice(0,120)).filter(Boolean).slice(0,500):[...new Set(words.map(w=>w.group))];
  return {words,stats:{xp:n(value?.stats?.xp),correct:n(value?.stats?.correct),wrong:n(value?.stats?.wrong)},groups:[...new Set([...groups,...words.map(w=>w.group)])]};
