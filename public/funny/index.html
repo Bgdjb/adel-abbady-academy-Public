@@ -1489,10 +1489,15 @@ async function loadFullDictionary(force){
     const cached=await readFullDictCache();
     if(cached&&cached.length>=80000){makeFullDictMap(cached);fullDictStatus('✅ القاموس الكامل جاهز دون اتصال: '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا.');return fullDictionaryCount;}
    }
-   fullDictStatus('⏳ جاري تنزيل ملف القاموس الأصلي (حوالي 1.2 ميجابايت)...');
-   const response=await fetch(FULL_DICT_URL);
-   if(!response.ok)throw new Error('تعذر تنزيل ملف القاموس ('+response.status+').');
-   return await processFullDictArchive(await response.arrayBuffer());
+   fullDictStatus('⏳ جاري تحميل القاموس المجهز من المنصة...');
+   const response=await fetch('./dictionary-data.json',{cache:'force-cache'});
+   if(!response.ok)throw new Error('ملف القاموس المجهز غير متاح على المنصة ('+response.status+').');
+   const entries=await response.json();
+   if(!Array.isArray(entries)||entries.length<87000)throw new Error('ملف القاموس غير مكتمل؛ لم يتم حفظه.');
+   await saveFullDictCache(entries);
+   makeFullDictMap(entries);
+   fullDictStatus('✅ تم تجهيز '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا. القاموس محفوظ على هذا الجهاز ويعمل دون اتصال.');
+   return fullDictionaryCount;
   }catch(err){
    fullDictStatus('تعذر تجهيز القاموس تلقائيًا: '+(err.message||'خطأ اتصال')+'. اضغط «اختيار ملف القاموس» وحدد ملف FreeDict الذي نزلته.');
    return 0;
