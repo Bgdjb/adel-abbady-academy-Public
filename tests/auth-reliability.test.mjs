@@ -37,25 +37,35 @@ test('signup blocks duplicate form submissions while a request is in flight', ()
   assert.match(app, /async function auth\(e:React\.FormEvent\)\{\s*e\.preventDefault\(\);\s*if\(busy\)return;/);
 });
 
-test('duplicate phone responses are identified instead of shown as successful new accounts', () => {
-  assert.match(app, /result\.data\.user\.identities/);
-  assert.match(app, /رقم الهاتف مرتبط بحساب موجود بالفعل/);
+test('student signup uses a server-side password-only flow without phone-provider setup', () => {
+  assert.match(app, /functions\.invoke\('academy-student-signup'/);
+  assert.match(app, /setSession\(\{access_token:data\.session\.access_token,refresh_token:data\.session\.refresh_token\}\)/);
+  assert.doesNotMatch(app, /إعداد Supabase يمنع التسجيل بالهاتف حاليًا/);
+  assert.doesNotMatch(app, /إيقاف Phone Confirmation/);
+  assert.doesNotMatch(app, /signUp\(\{phone:normalizedPhone/);
 });
 
-test('phone signup explains when Supabase requires SMS confirmation', () => {
-  assert.match(app, /signUp\(\{phone:normalizedPhone!,password/);
-  assert.match(app, /تأكيد رقم الهاتف برسالة SMS/);
-  assert.match(app, /إيقاف Phone Confirmation/);
-  assert.doesNotMatch(app, /<label>البريد الإلكتروني/);
+test('student signup always creates a student account and stores the selected profile details', () => {
+  assert.match(app, /requested_role:\s*"student"|requested_role:'student'/);
+  assert.match(app, /academic_track/);
+  assert.match(app, /genderChoice/);
+  assert.match(app, /studentGrade/);
+  assert.match(app, /كل حساب جديد يبدأ بصلاحيات طالب فقط/);
+  assert.doesNotMatch(app, /حساب متعلّم مجاني — لأي شخص/);
+  assert.doesNotMatch(app, /<option value="teacher">/);
+  assert.doesNotMatch(app, /<option value="parent">/);
 });
 
-test('successful phone login clears the pending confirmation state', () => {
-  assert.match(app, /setSession\(result\.data\.session\);setConfirmationPending\(false\)/);
+test('student signup offers conditional Egyptian secondary school tracks', () => {
+  assert.match(app, /science_biology/);
+  assert.match(app, /science_math/);
+  assert.match(app, /علمي علوم/);
+  assert.match(app, /علمي رياضة/);
+  assert.match(app, /أدبي/);
 });
 
-test('phone login uses the normalized Egyptian phone number and password', () => {
-  assert.match(app, /signInWithPassword\(normalizedPhone\?\{phone:normalizedPhone,password\}/);
+test('phone login supports the internal student account alias and legacy phone accounts', () => {
+  assert.match(app, /students\.adelabbady\.invalid/);
+  assert.match(app, /signInWithPassword\(\{phone:normalizedPhone,password\}\)/);
   assert.match(app, /normalizeEgyptianMobile\(mode==='signup'\?phone:email\)/);
-  assert.match(app, /إعداد Supabase يمنع التسجيل بالهاتف حاليًا/);
 });
-
