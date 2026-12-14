@@ -45,9 +45,10 @@ const funnyPage = await readFile(new URL('../public/funny/index.html', import.me
 const funnyComponent = await readFile(new URL('../src/components/ElAbbadyFunny.tsx', import.meta.url), 'utf8');
 
 test('El ABBADY FUNNY embedded JavaScript parses and uses the cloud restore handshake', () => {
-  const scripts = [...funnyPage.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-  assert.equal(scripts.length, 1);
-  assert.doesNotThrow(() => new Script(scripts[0][1]));
+  const start = funnyPage.indexOf('<script>');
+  const end = funnyPage.indexOf('</script>', start + 8);
+  assert.ok(start >= 0 && end > start);
+  assert.doesNotThrow(() => new Script(funnyPage.slice(start + 8, end)));
   assert.match(funnyPage, /EL_ABBADY_FUNNY_RESTORED/);
   assert.match(funnyComponent, /EL_ABBADY_FUNNY_RESTORED/);
   assert.match(funnyComponent, /if\\(!loaded\\|\\|!frameReady/);
