@@ -2220,3 +2220,19 @@ button,input,select,textarea{font:inherit}
 [data-accent="coral"]{--accent:#e76f51;--accent-strong:#cc563b;--accent-soft:#fff0e9;--accent-border:#ffc6b5}
 [data-accent="lavender"]{--accent:#8b5cf6;--accent-strong:#7042d5;--accent-soft:#f2edff;--accent-border:#d8c8ff}
 [data-accent="mint"]{--accent:#0d9b83;--accent-strong:#087e6c;--accent-soft:#e5fbf3;--accent-border:#a9ead7}
+
+/* Standalone launch screen is rendered before the app root, so theme it independently. */
+.academy-splash{background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#edf4ff 48%,#e4f4f0 100%);color:#25436a}
+.academy-splash .splash-brand-mark{background:linear-gradient(135deg,#3478ed,#755dd5);border-color:#fff;color:#fff;box-shadow:0 8px 22px #5278c52b}
+.academy-splash .splash-brand b{color:#25436a}
+.academy-splash .splash-brand small{color:#6486b7}
+.academy-splash .splash-eyebrow,.academy-splash .splash-footer{color:#6680a6}
+.academy-splash .splash-center h1{color:#29466d}
+.academy-splash .splash-center p{color:#6c83a4}
+.academy-splash .splash-loading-message{color:#7d8fab}
+.academy-splash .splash-progress{background:#dce7f6}
+.academy-splash .splash-progress i{background:linear-gradient(90deg,#3478ed,#8c6cda,#e2a15b)}
+.academy-splash .splash-stars{color:#d59c45}
+.academy-splash .splash-glow-one{background:radial-gradient(circle,#9ddcf0 0%,transparent 68%);opacity:.45}
+.academy-splash .splash-glow-two{background:radial-gradient(circle,#f4d49b 0%,transparent 68%);opacity:.42}
+[data-accent] input:focus,[data-accent] textarea:focus,[data-accent] select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)!important}
