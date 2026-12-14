@@ -21,6 +21,13 @@ test('PWA manifest keeps its entry point and scope inside the GitHub Pages proje
   assert.ok(manifest.shortcuts.every((shortcut) => shortcut.url.startsWith(basePath)));
 });
 
+
+test('each release rotates the PWA shell cache and removes older academy caches', () => {
+  assert.match(worker, /adel-academy-shell-v8/);
+  assert.match(worker, /key !== CACHE_NAME/);
+  assert.match(worker, /caches\.delete\(key\)/);
+});
+
 test('service worker never handles cross-origin requests or non-GET requests', () => {
   assert.match(worker, /request\.method\s*!==\s*'GET'/);
   assert.match(worker, /url\.origin\s*!==\s*self\.location\.origin/);
