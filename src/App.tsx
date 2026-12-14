@@ -36,7 +36,7 @@ async function auth(e:React.FormEvent){
   if(result.error){
    const m=result.error.message.toLowerCase();
    if(m.includes('phone signups are disabled')||m.includes('phone provider is disabled')||m.includes('sms provider')){
-    setError('تسجيل الهاتف غير مفعّل في إعدادات Supabase بعد. فعّل Phone Provider، وأوقف تأكيد الهاتف إذا لم تضف مزود SMS؛ بعدها التسجيل برقم الهاتف وكلمة المرور يعمل دون بريد.');
+    setError('إعداد Supabase يمنع التسجيل بالهاتف حاليًا. افتح Authentication ← Sign In / Providers ← Phone وفعّل Enable Phone provider ثم Save. بعد ذلك افتح Authentication ← Settings وأوقف Phone Confirmations فقط (لا توقف Email Confirmations ولا تغيّر إعدادات أخرى). هذا يسمح بالتسجيل برقم +20 وكلمة مرور دون SMS أو بريد. لا تختبر بحساب حقيقي قبل حفظ الإعدادين.');
    }else if(m.includes('security purposes')||m.includes('too many requests')||m.includes('rate limit')){
     setError('تم تقييد المحاولات مؤقتًا للحماية. انتظر قليلًا ثم جرّب مرة واحدة.');
    }else if(m.includes('invalid login credentials')){
