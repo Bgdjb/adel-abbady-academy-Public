@@ -1356,6 +1356,61 @@ const grammarLessons=[
 function renderGrammar(){const host=document.getElementById('grammarLessons');if(!host)return;const g=document.getElementById('grammarGrade').value,q=document.getElementById('grammarSearch').value.toLowerCase();const list=grammarLessons.filter(x=>(g==='all'||x.grades.includes(g))&&(!q||(x.title+x.rule).toLowerCase().includes(q)));host.innerHTML=list.map((x,i)=>'<article class="grammar-lesson"><h3>'+x.title+'</h3><p>'+x.rule+'</p><div class="grammar-visual">'+x.parts.map((p,j)=>'<div class="grammar-node"><b>'+p+'</b><small>'+x.ar[j]+'</small></div>').join('　←　')+'</div><div class="grammar-example">'+x.examples.map(e=>'<p>✦ '+e+'</p>').join('')+'</div><p><b>💡 خليك فاكر:</b> '+x.tip+'</p><details><summary>اختبر فهمك</summary><b>'+x.q+'</b><div class="grammar-quiz">'+x.a.map((a,j)=>'<button onclick="grammarAnswer('+grammarLessons.indexOf(x)+','+j+',this)">'+a+'</button>').join('')+'</div><div class="grammar-feedback" id="gfb'+i+'"></div></details></article>').join('');}
 function grammarAnswer(i,j,b){const x=grammarLessons[i],box=b.parentElement;if(box.dataset.done)return;box.dataset.done='1';box.querySelectorAll('button').forEach((z,k)=>{z.disabled=true;if(k===x.c)z.style.background='#c9f4e7';});document.getElementById('gfb'+i).textContent=(j===x.c?'إجابة صحيحة! 🌟 ':'راجع القاعدة. ')+x.why;if(j===x.c){stats.correct++;stats.xp+=5;}else stats.wrong++;save();}
 
+
+/* Selected vocabulary checked against the 2026-2027 ministry English textbook scope: Secondary 3, Term 1. */
+const sec3ScopeWords=[
+['decision','قرار','Unit 4'],['fair','عادل','Unit 4'],['proud','فخور','Unit 4'],['improve','يحسّن','Unit 4'],['promise','وعد','Unit 4'],['choice','اختيار','Unit 4'],['positive','إيجابي','Unit 4'],['negative','سلبي','Unit 4'],['responsible','مسؤول','Unit 4'],['careless','مهمل','Unit 4'],['wise','حكيم','Unit 4'],['influence','يؤثر / تأثير','Unit 4'],['impact','تأثير','Unit 4'],['outcome','نتيجة','Unit 4'],['ambition','طموح','Unit 5'],['develop','يطوّر','Unit 5'],['opportunity','فرصة','Unit 5'],['plan','خطة','Unit 5'],['passion','شغف','Unit 5'],['profession','مهنة','Unit 5'],['explore','يستكشف','Unit 5'],['dream','حلم','Unit 5'],['goal','هدف','Unit 5'],['talent','موهبة','Unit 5'],['education','تعليم','Unit 5'],['training','تدريب','Unit 5'],['success','نجاح','Unit 5'],['achieve','يحقق','Unit 5'],['volunteer','يتطوع / متطوع','Unit 6'],['respect','احترام / يحترم','Unit 6'],['community','مجتمع','Unit 6'],['environment','بيئة','Unit 6'],['culture','ثقافة','Unit 6'],['diversity','تنوع','Unit 6'],['rights','حقوق','Unit 6'],['duties','واجبات','Unit 6'],['participate','يشارك','Unit 6'],['responsibility','مسؤولية','Unit 6'],['encourage','يشجع','Unit 6'],['global citizen','مواطن عالمي','Unit 6']
+];
+function seedCurriculumWords(){
+ let added=0;
+ sec3ScopeWords.forEach(([en,ar,unit])=>{
+  if(words.some(w=>w.en.toLowerCase()===en.toLowerCase()&&w.grade==='sec3'&&w.term==='1'))return;
+  words.push({en,ar,group:'ثالثة ثانوي • '+unit,grade:'sec3',term:'1',unit,source:'curriculum-scope-2026-2027',status:'new',reviews:0});
+  added++;
+ });
+ if(added)save();
+}
+async function lookupDictionary(){
+ const term=(document.getElementById('dictSearchInput')?.value||'').trim();
+ const host=document.getElementById('dictResult');if(!term)return;
+ host.innerHTML='⏳ جاري البحث...';
+ const key=term.toLowerCase();
+ let entry=dictCache[key]&&typeof dictCache[key]==='object'?dictCache[key]:null;
+ if(!entry){
+  const ar=await translateWord(term);
+  entry={word:term,ar:ar||'لم تتوفر ترجمة تلقائية',definitions:[],phonetic:'',audio:''};
+  try{
+   const response=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));
+   if(response.ok){
+    const data=await response.json(),first=data[0]||{};
+    entry.phonetic=first.phonetic||(first.phonetics||[]).find(p=>p.text)?.text||'';
+    entry.audio=(first.phonetics||[]).find(p=>p.audio)?.audio||'';
+    entry.definitions=(first.meanings||[]).flatMap(m=>(m.definitions||[]).slice(0,2).map(d=>({part:m.partOfSpeech,definition:d.definition,example:d.example||''}))).slice(0,5);
+   }
+  }catch(e){}
+  dictCache[key]=entry;localStorage.setItem('abdoDictCache',JSON.stringify(dictCache));
+ }
+ renderDictionaryEntry(entry);
+}
+function renderDictionaryEntry(x){
+ const host=document.getElementById('dictResult');if(!host)return;
+ host.innerHTML='<div class="meaning">'+gEsc(x.word)+'</div><p>🇪🇬 '+gEsc(x.ar||'لا توجد ترجمة محفوظة')+'</p><p>🔊 '+gEsc(x.phonetic||'لا يتوفر تهجٍّ صوتي')+'</p><div class="flex"><button class="btn" onclick="speak('+JSON.stringify(x.word)+')">🔊 اسمع النطق</button>'+(x.audio?'<button class="btn btn3" onclick="playDictionaryAudio('+JSON.stringify(x.audio)+')">▶️ الصوت</button>':'')+'<button class="btn btn2" onclick="addDictionaryWord('+JSON.stringify(x.word)+','+JSON.stringify(x.ar||'')+')">＋ أضفها للعبة</button></div>'+(x.definitions||[]).map(d=>'<div class="definition"><b>'+gEsc(d.part||'Meaning')+'</b><p>'+gEsc(d.definition)+'</p>'+(d.example?'<small>Example: '+gEsc(d.example)+'</small>':'')+'</div>').join('');
+}
+function playDictionaryAudio(url){if(!url)return;new Audio(url).play().catch(()=>alert('تعذر تشغيل الصوت'));}
+function addDictionaryWord(en,ar){
+ const meaning=ar||prompt('اكتب المعنى العربي للكلمة: '+en,'');if(!meaning)return;
+ if(words.some(w=>w.en.toLowerCase()===en.toLowerCase()&&w.ar===meaning))return alert('الكلمة موجودة بالفعل.');
+ words.unshift({en,ar:meaning,group:'كلمات من القاموس',grade:'',term:'',source:'dictionary-added',status:'new',reviews:0});
+ if(!groupOrder.includes('كلمات من القاموس'))groupOrder.unshift('كلمات من القاموس');
+ save();alert('اتضافت الكلمة للعبة والمكتبة ✅');
+}
+function renderDictionarySaved(){
+ const host=document.getElementById('dictSaved');if(!host)return;
+ const items=Object.values(dictCache).filter(x=>x&&typeof x==='object'&&x.word);
+ host.innerHTML=items.length?items.slice(-40).reverse().map(x=>'<div class="dictionary-saved"><b>'+gEsc(x.word)+'</b> — '+gEsc(x.ar||'')+'</div>').join(''):'لسه مفيش كلمات محفوظة. ابحث عن كلمة عشان تظهر هنا.';
+}
+seedCurriculumWords();
+
 </script>
 </body>
 </html>
