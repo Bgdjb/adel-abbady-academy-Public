@@ -33,6 +33,27 @@ test('mobile account panel keeps sign-out available when the topbar profile is h
   assert.match(app, /className="sidebar-logout" onClick=\{signout\}/);
 });
 
+test('signup blocks duplicate form submissions while a request is in flight', () => {
+  assert.match(app, /async function auth\(e:React\.FormEvent\)\{\s*e\.preventDefault\(\);\s*if\(busy\)return;/);
+});
+
+test('duplicate email responses are identified instead of shown as successful new accounts', () => {
+  assert.match(app, /result\.data\.user\.identities\)\&\&result\.data\.user\.identities\.length===0/);
+  assert.match(app, /لم ننشئ حسابًا مكررًا/);
+});
+
+test('unconfirmed signup explains the saved account and delays resend attempts', () => {
+  assert.match(app, /setResendCooldown\(1800\)/);
+  assert.match(app, /Date\.now\(\)\+1800000/);
+  assert.match(app, /حسابك محفوظ بالفعل/);
+  assert.match(app, /هترجع للأكاديمية وتقدر تسجّل الدخول/);
+});
+
+test('successful login clears the confirmation resend cooldown', () => {
+  assert.match(app, /setConfirmationPending\(false\);setResendCooldown\(0\)/);
+  assert.match(app, /sessionStorage\.removeItem\('adel-auth-resend-after'\)/);
+});
+
 test('email provider rate limits do not encourage duplicate signup attempts', () => {
   assert.match(app, /over_email_send_rate_limit/);
   assert.match(app, /لا تعِد إنشاءه ولا تطلب رسائل متكررة/);
