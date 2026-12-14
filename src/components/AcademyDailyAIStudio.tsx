@@ -52,7 +52,7 @@ export default function AcademyDailyAIStudio({supabase}:Props){
  const dailyDone=botCards.reduce((n,b)=>n+b.tasks.filter(t=>checks[b.id+':'+t]).length,0);
  return <section className="daily-ai-studio">
  <div className="welcome"><div><span className="eyebrow">ACADEMY AI CONTROL ROOM</span><h1>مركز المساعدين والتطوير اليومي</h1><p>مساعدون متخصصون، تبسيط الدروس بصريًا، وقائمة مراجعة يومية للأكاديمية.</p><span className="pill">{today}</span></div><div className="welcome-art"><WandSparkles size={76}/></div></div>
- <div className="daily-ai-note"><ShieldCheck size={18}/> المساعدات الحالية تعمل بأدوات محلية وقوالب ذكية؛ لا يوجد تشغيل تلقائي في الخلفية أو اتصال بنموذج AI خارجي حتى يتم إعداد خدمة آمنة ومجدولة.</div>
+ <div className="daily-ai-note"><ShieldCheck size={18}/> المساعدون متصلون بخادم الأكاديمية الآمن. التشغيل الفعلي للنموذج يحتاج إضافة مفتاح GEMINI_API_KEY في أسرار Supabase؛ لا تضع المفتاح في الموقع أو المحادثة.</div>
  <div className="daily-ai-bot-grid">{botCards.map(b=>{const I=b.icon;return <button key={b.id} className={'daily-ai-bot '+(active===b.id?'selected':'')} onClick={()=>setActive(b.id)}><I size={23}/><b>{b.name}</b><small>{b.desc}</small></button>})}</div>
  <div className="ws-card"><div className="section-head"><div><span className="eyebrow">SPECIALIST WORKSPACE</span><h3>{current.name}</h3><p>{current.desc}</p></div><Bot size={28}/></div>
  <div className="daily-ai-panel"><button className="primary" disabled={aiBusy} onClick={runAI}><Sparkles size={16}/>{aiBusy?'جارٍ تشغيل المساعد...':'تشغيل المساعد الذكي على هذه المهمة'}</button>{aiAnswer&&<pre className="daily-ai-result" role="status">{aiAnswer}</pre>}</div>
