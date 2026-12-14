@@ -6,8 +6,8 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('the academy restores Supabase sessions and resolves the signed-in profile role', () => {
   assert.match(app, /guestMode,setGuestMode\]=useState\(false\)/);
-  assert.match(app, /client\\.auth\\.getSession\\(\\)/);
-  assert.match(app, /client\\.auth\\.onAuthStateChange/);
+  assert.match(app, /client\.auth\.getSession\(\)/);
+  assert.match(app, /client\.auth\.onAuthStateChange/);
   assert.match(app, /function getPublicRole\(profile:Profile\|null\):Profile\['academy_role'\]\|'guest'\{return profile\?\.academy_role\|\|'guest'\}/);
   assert.match(app, /setAuthOpen\(true\)/);
   assert.match(app, /'إنشاء حساب'/);
