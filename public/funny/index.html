@@ -74,7 +74,7 @@ button.btn{background:var(--navy2)}button.btn2{background:var(--gold);color:#1a2
 .unit-vocab{border:1px solid #dce8e9;border-radius:16px;background:#fff;padding:15px;margin:12px 0}.unit-vocab h3{margin:0 0 8px;color:var(--navy2)}.unit-vocab .unit-sub{color:var(--muted);font-size:13px;margin-bottom:10px}
 .vocab-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf1f2}.vocab-row .en{direction:ltr;text-align:left;font-weight:800;color:#087f83}.vocab-row .ar{font-size:14px}
 @media(max-width:700px){.vocab-row{grid-template-columns:1fr 1fr}.vocab-row button{grid-column:1/-1}}
-@media(max-width:700px){.mobile-nav{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:7px 2px}.mobile-nav button{font-size:17px;padding:7px 0;min-width:0}.main{padding:12px 10px 88px}.card{padding:15px}.grid{gap:8px}.stat{padding:11px 7px}.stat b{font-size:23px}.top-mobile{position:sticky;top:6px;z-index:8}}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #18b6ad66;outline-offset:2px}.main{min-width:0}.card{overflow-wrap:anywhere}.quiz-opt{line-height:1.5}</style>
+@media(max-width:700px){.mobile-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:7px 2px}.mobile-nav button{font-size:17px;padding:7px 0;min-width:0}.main{padding:12px 10px 88px}.card{padding:15px}.grid{gap:8px}.stat{padding:11px 7px}.stat b{font-size:23px}.top-mobile{position:sticky;top:6px;z-index:8}}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #18b6ad66;outline-offset:2px}.main{min-width:0}.card{overflow-wrap:anywhere}.quiz-opt{line-height:1.5}</style>
 </head>
 <body>
 <div class="app">
@@ -422,7 +422,7 @@ let url=URL.createObjectURL(f);
 let img=document.getElementById('imgPreview'); img.src=url; img.style.display='block';
 document.getElementById('ocrStatus').innerText='الصورة جاهزة، دوس تحليل 👆';
 }
-async function runOCR(){if(!OCR_API_KEY){document.getElementById('ocrStatus').innerText='تحليل الصور يحتاج إعداد خدمة آمنة على الخادم. استخدم الإدخال اليدوي حاليًا.';return;}
+async function runOCR(){if(!OCR_API_KEY){document.getElementById('ocrStatus').innerText='تحليل الصور يحتاج إعداد خدمة آمنة على الخادم. استخدم الإدخال اليدوي حاليًا؛ لن نضع مفتاح الخدمة داخل التطبيق.';return;}
 let g=document.getElementById('groupName').value.trim();
 if(!g){ alert('⚠️ اكتب اسم القايمة الاول - مثال: Unit Three Part Two'); document.getElementById('groupName').focus(); return; }
 if(!selectedImage) return alert('اختار صورة الاول 📷');
@@ -998,4 +998,368 @@ gEl('gameBox').innerHTML=`<h2>⏱️ تحدي الوقت</h2>
 <div class="hint" id="ttHint"></div>
 <p id="ttBest" style="font-weight:bold;color:var(--navy2)"></p>
 <div class="flex"><button class="btn btn3" onclick="ttStart()">▶️ ابدأ التحدي</button><button class="btn" style="background:#888" onclick="stopGames()">خروج ✖</button></div>`;
-ttSync();
+ttSync();}
+function ttSync(){
+const nEl=gEl('ttN'), tEl=gEl('ttT');
+if(!nEl||!tEl) return;
+const n=+nEl.value, r=ttRange(n);
+tEl.min=r.lo; tEl.max=r.hi;
+let t=+tEl.value;
+t=Math.min(r.hi,Math.max(r.lo,t));
+tEl.value=t;
+gEl('ttNVal').textContent=n+' كلمة';
+gEl('ttTVal').textContent=ttFmt(t);
+let hint='لـ '+n+' كلمة الوقت المسموح من <b>'+ttFmt(r.lo)+'</b> لحد <b>'+ttFmt(r.hi)+'</b>. اختيارك يعني حوالي '+(t/n).toFixed(1)+' ثانية للكلمة.';
+const pl=gPool().length;
+if(pl<n) hint+='<br>ملاحظة: الكلمات المختارة '+pl+' كلمة بس، فهتتكرر عليك.';
+gEl('ttHint').innerHTML=hint;
+const b=ttBestGet()[n];
+gEl('ttBest').textContent=b?('⚡ أسرع وقت ليك لـ '+n+' كلمة: '+b+' ثانية'):'';
+}
+function ttStart(){
+const n=+gEl('ttN').value, t=+gEl('ttT').value;
+const r=ttRange(n);
+if(t<r.lo||t>r.hi) return alert('الوقت ده مش مناسب لعدد الكلمات ده');
+try{ localStorage.setItem('abdoTTPref',JSON.stringify({n:n,t:t})); }catch(e){}
+ttRun(n,t);
+}
+function ttRun(n,t){
+if(GM.timer) clearInterval(GM.timer);
+if(GM.tmo) clearTimeout(GM.tmo);
+const now=Date.now();
+GM={type:'time',phase:'run',n:n,T:t,got:0,wrong:0,lock:false,over:false,last:null,queue:[],start:now,end:now+t*1000};
+gEl('gameBox').innerHTML=`<h2>⏱️ تحدي الوقت: ${n} كلمة في ${ttFmt(t)}</h2>
+<p style="color:#888;margin:0 0 8px">الكلمات: ${gEsc(gLabel())}</p>
+<div style="display:flex;justify-content:space-between;font-weight:bold;font-size:20px"><span>⏳ <b id="gmTime">${ttClock(t)}</b></span><span>🎯 <b id="gmGot">0</b> / ${n}</span><span>❌ <b id="gmWrong">0</b></span></div>
+<div class="progress-bar"><div id="gmBar" style="width:100%"></div></div>
+${gQBox()}
+<button class="btn" style="background:#888;margin-top:10px" onclick="stopGames()">خروج ✖</button>`;
+GM.timer=setInterval(ttTick,100);
+ttNext();
+}
+function ttTick(){
+if(GM.type!=='time'||GM.phase!=='run'||GM.over) return;
+const left=(GM.end-Date.now())/1000;
+gEl('gmTime').textContent=ttClock(left);
+gEl('gmBar').style.width=Math.max(0,left/GM.T*100)+'%';
+if(left<=0) ttEnd(false);
+}
+function ttNext(){
+if(GM.type!=='time'||GM.over) return;
+if(!GM.queue.length){
+GM.queue=gShuffle(gPool());
+if(GM.queue.length>1&&GM.queue[GM.queue.length-1]===GM.last){ GM.queue.push(GM.queue.shift()); }
+}
+const w=GM.queue.pop();
+GM.last=w; GM.lock=false;
+gEl('gmFeed').textContent='';
+gRenderMC(gMC(w),ttPick);
+}
+function ttPick(btn,o,q){
+if(GM.type!=='time'||GM.lock||GM.over) return;
+if(Date.now()>GM.end){ ttEnd(false); return; }
+GM.lock=true;
+if(o.ok){
+btn.classList.add('correct'); stats.correct++; stats.xp+=10; GM.got++;
+gEl('gmGot').textContent=GM.got;
+gEl('gmFeed').textContent='صح ✅';
+}else{
+btn.classList.add('wrong'); q.opts.find(x=>x.ok).el.classList.add('correct');
+stats.wrong++; GM.wrong++;
+gEl('gmWrong').textContent=GM.wrong;
+gEl('gmFeed').textContent='غلط ❌ - مش هتتحسب في الهدف';
+}
+save();
+if(GM.got>=GM.n){ ttEnd(true); return; }
+GM.tmo=setTimeout(ttNext,o.ok?150:700);
+}
+function ttEnd(win){
+if(GM.over) return;
+GM.over=true;
+clearInterval(GM.timer);
+if(GM.tmo) clearTimeout(GM.tmo);
+const n=GM.n, T=GM.T, got=GM.got, wrong=GM.wrong;
+const elapsed=Math.min(T,(Date.now()-GM.start)/1000);
+let html;
+if(win){
+stats.xp+=30; save();
+const bests=ttBestGet();
+const t1=Math.round(elapsed*10)/10;
+let newBest=false;
+if(!bests[n]||t1<bests[n]){ bests[n]=t1; newBest=true; try{ localStorage.setItem('abdoBestTarget',JSON.stringify(bests)); }catch(e){} }
+html=`<h2>🏆 حققت الهدف!</h2>
+<div style="text-align:center;font-size:20px;margin:15px 0">جاوبت <b style="font-size:34px;color:var(--navy2)">${n}</b> كلمة في <b>${t1}</b> ثانية (المتاح كان ${ttFmt(T)})<br>${wrong?'غلطاتك: '+wrong:'من غير ولا غلطة! 🔥'}<br>+30 XP مكافأة 🎉<br>${newBest?'⚡ رقم قياسي جديد لـ '+n+' كلمة!':'⚡ أسرع وقت ليك لـ '+n+' كلمة: '+bests[n]+' ثانية'}</div>`;
+}else{
+html=`<h2>⏰ الوقت خلص!</h2>
+<div style="text-align:center;font-size:20px;margin:15px 0">جاوبت <b style="font-size:34px;color:var(--navy2)">${got}</b> من <b>${n}</b> كلمة<br>${wrong?'غلطاتك: '+wrong+'<br>':''}باقي ${n-got} كلمة وكنت هتحقق الهدف، جرب تاني! 💪</div>`;
+}
+html+=`<div class="flex"><button class="btn btn3" onclick="ttRun(${n},${T})">🔁 جرب تاني بنفس الاختيار</button><button class="btn btn2" onclick="startTimeAttack()">⚙️ غيّر الاختيار</button><button class="btn" style="background:#888" onclick="stopGames()">خروج</button></div>`;
+gEl('gameBox').innerHTML=html;
+}
+
+/* ---------- 2) Boss Battle ---------- */
+function startBoss(){
+if(!gNeedWords()) return;
+gBegin();
+GM={type:'boss',boss:100,me:100,queue:[],lock:false,over:false};
+gEl('gameBox').innerHTML=`<h2>👹 Boss Battle</h2>
+<p style="color:#888;margin:0 0 8px">الكلمات: ${gEsc(gLabel())}</p>
+<p style="color:#666">كل اجابة صح بتضرب الوحش (-20)، وكل غلط الوحش بيضربك (-25). اهزمه قبل ما صحتك تخلص!</p>
+<div style="font-weight:bold">👹 الوحش: <span id="gmBossT">100</span></div>
+<div class="progress-bar"><div id="gmBossBar" style="background:#ff4757;width:100%"></div></div>
+<div style="font-weight:bold">🧑‍🎓 انت: <span id="gmMeT">100</span></div>
+<div class="progress-bar"><div id="gmMeBar" style="background:var(--teal);width:100%"></div></div>
+${gQBox()}
+<button class="btn" style="background:#888;margin-top:10px" onclick="stopGames()">خروج ✖</button>`;
+bossNext();
+}
+function bossBars(){
+gEl('gmBossT').textContent=GM.boss; gEl('gmBossBar').style.width=GM.boss+'%';
+gEl('gmMeT').textContent=GM.me; gEl('gmMeBar').style.width=GM.me+'%';
+}
+function bossNext(){
+if(GM.type!=='boss'||GM.over) return;
+if(!GM.queue.length) GM.queue=gShuffle(gPool());
+const w=GM.queue.pop();
+GM.lock=false; gEl('gmFeed').textContent='';
+gRenderMC(gMC(w),bossPick);
+}
+function bossPick(btn,o,q){
+if(GM.type!=='boss'||GM.lock||GM.over) return;
+GM.lock=true;
+if(o.ok){
+btn.classList.add('correct'); stats.correct++; stats.xp+=10; GM.boss=Math.max(0,GM.boss-20);
+gEl('gmFeed').textContent='ضربته! 💥 -20';
+}else{
+btn.classList.add('wrong'); q.opts.find(x=>x.ok).el.classList.add('correct');
+stats.wrong++; GM.me=Math.max(0,GM.me-25);
+gEl('gmFeed').textContent='الوحش ضربك! 😵 -25';
+}
+bossBars(); save();
+if(GM.boss<=0){ GM.over=true; GM.tmo=setTimeout(()=>bossEnd(true),700); return; }
+if(GM.me<=0){ GM.over=true; GM.tmo=setTimeout(()=>bossEnd(false),900); return; }
+GM.tmo=setTimeout(bossNext,o.ok?600:1100);
+}
+function bossEnd(win){
+if(win){ stats.xp+=50; save(); }
+gEl('gameBox').innerHTML=win
+?`<h2>🏆 هزمت الوحش!</h2><p style="text-align:center;font-size:20px">برافو! +50 XP مكافأة 🎉</p>`
+:`<h2>💀 الوحش غلبك</h2><p style="text-align:center;font-size:20px">راجع الكلمات وجرب تاني، المرة الجاية هتكسبه.</p>`;
+gEl('gameBox').innerHTML+=`<div class="flex"><button class="btn btn3" onclick="startBoss()">🔁 العب تاني</button><button class="btn" style="background:#888" onclick="stopGames()">خروج</button></div>`;
+}
+
+/* ---------- 3) توصيل الكلمات ---------- */
+function startMatch(){
+const uniq=[]; const seen=new Set();
+gShuffle(gPool()).forEach(w=>{ const k=normalizeAr(w.ar); if(!seen.has(k)){seen.add(k);uniq.push(w);} });
+if(uniq.length<3) return alert('القايمة دي فيها اقل من 3 كلمات بمعاني مختلفة');
+gBegin();
+GM={type:'match',stars:0};
+matchRound();
+}
+function matchRound(){
+const seen=new Set(); const picked=[];
+gShuffle(gPool()).forEach(w=>{ const k=normalizeAr(w.ar); if(picked.length<5 && !seen.has(k)){seen.add(k);picked.push(w);} });
+const items=picked.map((w,i)=>({w:w,id:i,done:false}));
+GM.items=items; GM.left=gShuffle(items); GM.right=gShuffle(items);
+GM.selL=null; GM.selR=null; GM.badL=null; GM.badR=null; GM.lock=false; GM.mistakes=0;
+matchRender();
+}
+function matchRender(msg){
+const mk=(side,arr)=>arr.map(it=>{
+const sel=GM['sel'+side]===it.id && !it.done;
+const bad=GM['bad'+side]===it.id;
+let st='margin:4px 0;';
+if(side==='R') st+='direction:rtl;';
+if(sel) st+='border-color:var(--navy2);background:#e8e4ff;';
+if(bad) st+='background:#ff4757;color:#fff;';
+return `<button class="quiz-opt ${it.done?'correct':''}" style="${st}" ${it.done?'disabled':''} onclick="matchPick('${side}',${it.id})">${gEsc(side==='L'?it.w.en:it.w.ar)}</button>`;
+}).join('');
+const doneCount=GM.items.filter(i=>i.done).length;
+gEl('gameBox').innerHTML=`<h2>🔗 توصيل الكلمات</h2>
+<p style="color:#888;margin:0 0 8px">الكلمات: ${gEsc(gLabel())}</p>
+<p style="color:#666">دوس على كلمة انجليزي وبعدين على معناها العربي. (${doneCount} / ${GM.items.length})</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr"><div>${mk('L',GM.left)}</div><div>${mk('R',GM.right)}</div></div>
+<p id="gmFeed" style="text-align:center;font-weight:bold;min-height:24px">${msg||''}</p>
+<div class="flex"><button class="btn" style="background:#888" onclick="stopGames()">خروج ✖</button></div>`;
+}
+function matchPick(side,id){
+if(GM.type!=='match'||GM.lock) return;
+const it=GM.items.find(x=>x.id===id); if(!it||it.done) return;
+GM['sel'+side]=id;
+if(GM.selL===null||GM.selR===null){ matchRender(); return; }
+if(GM.selL===GM.selR){
+GM.items.find(x=>x.id===GM.selL).done=true;
+stats.correct++; stats.xp+=10;
+GM.selL=null; GM.selR=null; save();
+if(GM.items.every(x=>x.done)){
+stats.xp+=20; save();
+gEl('gameBox').innerHTML=`<h2>🔗 كملت الجولة!</h2>
+<p style="text-align:center;font-size:20px">${GM.mistakes?'غلطاتك: '+GM.mistakes:'من غير ولا غلطة! 🔥'}<br>+20 XP مكافأة 🎉</p>
+<div class="flex"><button class="btn btn3" onclick="matchRound()">🔁 جولة جديدة</button><button class="btn" style="background:#888" onclick="stopGames()">خروج</button></div>`;
+return;
+}
+matchRender('صح ✅');
+}else{
+stats.wrong++; GM.mistakes++; save();
+GM.badL=GM.selL; GM.badR=GM.selR; GM.lock=true;
+matchRender('غلط ❌');
+GM.tmo=setTimeout(()=>{ GM.selL=null;GM.selR=null;GM.badL=null;GM.badR=null;GM.lock=false; if(GM.type==='match') matchRender(); },600);
+}
+}
+
+/* ---------- 4) ترتيب الحروف ---------- */
+function startScramble(){
+const pool=gPool().filter(w=>{const n=w.en.replace(/[^a-zA-Z]/g,'').length;return n>=3&&n<=14;});
+if(!pool.length) return alert('مفيش كلمات مناسبة في القايمة دي (من 3 لـ 14 حرف)');
+gBegin();
+GM={type:'scr',pool:pool,queue:[],score:0,done:false};
+gEl('gameBox').innerHTML=`<h2>🔤 ترتيب الحروف</h2>
+<p style="color:#888;margin:0 0 8px">الكلمات: ${gEsc(gLabel())}</p>
+<p style="color:#666">رتب الحروف عشان تكتب الكلمة الانجليزي. تقدر تدوس على الحروف او تكتبها من الكيبورد (Backspace للمسح، Enter للسؤال التالي).</p>
+<p>⭐ صح: <b id="gmScore">0</b></p>
+<div id="gmQ" style="font-size:30px;font-weight:bold;text-align:center;margin:10px 0;color:var(--navy2)"></div>
+<div style="text-align:center"><button class="small-btn primary" onclick="if(GM.w)speak(GM.w.en)">🔊 اسمع الكلمة</button></div>
+<div id="gmAns" style="text-align:center;direction:ltr;min-height:60px;margin:14px 0"></div>
+<div id="gmTiles" style="text-align:center;direction:ltr"></div>
+<p id="gmFeed" style="text-align:center;font-weight:bold;min-height:24px"></p>
+<div class="flex">
+<button class="btn btn2" id="scrClear" onclick="scrClear()">🧹 مسح</button>
+<button class="btn" style="background:#f39c12" id="scrReveal" onclick="scrReveal()">💡 اظهر الاجابة</button>
+<button class="btn" style="background:var(--teal)" id="scrSkip" onclick="scrNext()">⏭️ تخطي</button>
+<button class="btn btn3" id="scrNextBtn" style="display:none" onclick="scrNext()">السؤال التالي ←</button>
+<button class="btn" style="background:#888" onclick="stopGames()">خروج ✖</button>
+</div>`;
+scrNext();
+}
+function scrNext(){
+if(GM.type!=='scr') return;
+if(!GM.queue.length) GM.queue=gShuffle(GM.pool);
+const w=GM.queue.pop();
+const target=w.en.replace(/[^a-zA-Z]/g,'').toLowerCase();
+let tiles=target.split('').map((ch,i)=>({ch:ch,id:i,used:false}));
+let sh=gShuffle(tiles);
+for(let t=0;t<10&&sh.map(x=>x.ch).join('')===target&&target.length>1;t++) sh=gShuffle(tiles);
+GM.w=w; GM.target=target; GM.tiles=sh; GM.ans=[]; GM.done=false; GM.revealed=false; GM.correct=false;
+gEl('gmQ').textContent=w.ar;
+gEl('gmFeed').textContent='';
+gEl('scrNextBtn').style.display='none';
+gEl('scrSkip').style.display='';
+gEl('scrClear').style.display='';
+gEl('scrReveal').style.display='';
+scrRender();
+}
+function scrRender(){
+const color=GM.done?(GM.revealed?'background:#f39c12;color:#fff;':(GM.correct?'background:var(--teal);color:#fff;':'background:#ff4757;color:#fff;')):'';
+let ansHtml=GM.ans.map((id,pos)=>{
+const t=GM.tiles.find(x=>x.id===id);
+return `<button class="quiz-opt" style="display:inline-block;width:auto;min-width:46px;margin:4px;padding:10px 12px;font-size:22px;${color}" onclick="scrRemove(${pos})">${gEsc(t.ch)}</button>`;
+}).join('');
+for(let i=GM.ans.length;i<GM.tiles.length;i++) ansHtml+='<span style="display:inline-block;width:40px;height:44px;border-bottom:3px solid #ccc;margin:4px"></span>';
+gEl('gmAns').innerHTML=ansHtml;
+gEl('gmTiles').innerHTML=GM.tiles.map(t=>t.used
+?`<span style="display:inline-block;width:46px;margin:4px"></span>`
+:`<button class="quiz-opt" style="display:inline-block;width:auto;min-width:46px;margin:4px;padding:12px 14px;font-size:22px;font-weight:bold;color:var(--navy2)" onclick="scrPick(${t.id})">${gEsc(t.ch)}</button>`).join('');
+}
+function scrPick(id){
+if(GM.type!=='scr'||GM.done) return;
+const t=GM.tiles.find(x=>x.id===id); if(!t||t.used) return;
+t.used=true; GM.ans.push(id); scrRender();
+if(GM.ans.length===GM.tiles.length) scrCheck();
+}
+function scrRemove(pos){
+if(GM.type!=='scr'||GM.done) return;
+const id=GM.ans.splice(pos,1)[0];
+const t=GM.tiles.find(x=>x.id===id); if(t) t.used=false;
+scrRender();
+}
+function scrClear(){
+if(GM.type!=='scr'||GM.done) return;
+GM.ans=[]; GM.tiles.forEach(t=>t.used=false); scrRender();
+}
+function scrReveal(){
+if(GM.type!=='scr'||GM.done) return;
+GM.tiles.forEach(t=>t.used=false);
+GM.ans=[];
+for(const ch of GM.target){
+const t=GM.tiles.find(x=>!x.used&&x.ch===ch);
+if(t){ t.used=true; GM.ans.push(t.id); }
+}
+GM.done=true; GM.correct=false; GM.revealed=true;
+gEl('gmFeed').textContent='💡 الاجابة: '+GM.w.en+' - الكلمة دي مش هتتحسب ليك نقط، ركز فيها كويس عشان تتحفر في دماغك 🧠';
+speak(GM.w.en);
+gEl('scrNextBtn').style.display='';
+gEl('scrSkip').style.display='none';
+gEl('scrClear').style.display='none';
+gEl('scrReveal').style.display='none';
+scrRender();
+}
+function scrCheck(){
+const guess=GM.ans.map(id=>GM.tiles.find(x=>x.id===id).ch).join('');
+GM.done=true; GM.correct=(guess===GM.target);
+if(GM.correct){
+stats.correct++; stats.xp+=15; GM.score++;
+gEl('gmFeed').textContent='صح ✅ +15 XP - '+GM.w.en;
+speak(GM.w.en);
+}else{
+stats.wrong++;
+gEl('gmFeed').textContent='غلط ❌ الكلمة الصح: '+GM.w.en;
+}
+gEl('gmScore').textContent=GM.score;
+gEl('scrNextBtn').style.display='';
+gEl('scrSkip').style.display='none';
+gEl('scrClear').style.display='none';
+gEl('scrReveal').style.display='none';
+save(); scrRender();
+}
+document.addEventListener('keydown',function(e){
+if(GM.type!=='scr') return;
+const t=e.target;
+if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+if(!gEl('play').classList.contains('active')) return;
+if(e.key==='Enter'){ if(GM.done){ e.preventDefault(); scrNext(); } return; }
+if(GM.done) return;
+if(e.key==='Backspace'){ e.preventDefault(); if(GM.ans.length) scrRemove(GM.ans.length-1); return; }
+if(/^[a-zA-Z]$/.test(e.key)){
+const tile=GM.tiles.find(x=>!x.used&&x.ch===e.key.toLowerCase());
+if(tile) scrPick(tile.id);
+}
+});
+
+/* اقفل اللعبة لو بدأت امتحان عادي او خرجت من صفحة العب */
+['startGame','startSingleWord','startSelectedGame'].forEach(n=>{
+const f=window[n];
+window[n]=function(){ stopGames(); return f.apply(this,arguments); };
+});
+const _showOrig=window.show;
+window.show=function(id,btn){ if(id!=='play') stopGames(); return _showOrig.call(this,id,btn); };
+
+function funnySendCloudSync(){
+ if(window.parent===window||!window.funnyCloudRestored)return;
+ try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_SYNC",payload:{words:words,stats:stats,groups:getGroups(),groupOrder:groupOrder,history:history,dictCache:dictCache}},window.location.origin);}catch(e){}
+}
+function funnySendHeight(){
+ if(window.parent===window)return;
+ var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,900);
+ try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_HEIGHT",height:h},window.location.origin);}catch(e){}
+}
+window.addEventListener("message",function(event){
+ if(window.parent===window||event.source!==window.parent||event.origin!==window.location.origin)return;
+ var msg=event.data;if(!msg||msg.type!=="EL_ABBADY_FUNNY_RESTORE")return;
+ var p=msg.payload||{};
+ words=Array.isArray(p.words)?p.words.filter(function(w){return w&&typeof w.en==="string"&&typeof w.ar==="string"&&typeof w.group==="string";}).map(function(w){return Object.assign({},w);}):[];
+ stats=p.stats&&typeof p.stats==="object"?{xp:Number(p.stats.xp)||0,correct:Number(p.stats.correct)||0,wrong:Number(p.stats.wrong)||0}:{xp:0,correct:0,wrong:0};
+ groupOrder=Array.isArray(p.groupOrder)?p.groupOrder.filter(function(x){return typeof x==="string";}):(Array.isArray(p.groups)?p.groups.filter(function(x){return typeof x==="string";}):[]);
+ history=Array.isArray(p.history)?p.history:[];
+ Object.keys(dictCache).forEach(function(k){delete dictCache[k];});
+ if(p.dictCache&&typeof p.dictCache==="object")Object.assign(dictCache,p.dictCache);
+ selectedIdx.clear();openGroups={};editingIdx=-1;review=[];
+ window.funnyCloudRestored=false;save();window.funnyCloudRestored=true;
+ try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_RESTORED"},window.location.origin);}catch(e){}
+ setTimeout(funnySendHeight,100);
+});
+if(typeof ResizeObserver!=="undefined"){var funnyResizeObserver=new ResizeObserver(function(){funnySendHeight();});funnyResizeObserver.observe(document.body);}
+window.addEventListener("resize",funnySendHeight);setTimeout(funnySendHeight,250);
+</script>
+</body>
+</html>
