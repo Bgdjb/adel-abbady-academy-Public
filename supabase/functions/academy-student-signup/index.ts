@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
       console.error("Signup function is missing its server-side Supabase key.");
       return json({ error: "خدمة إنشاء الحساب غير متاحة حاليًا." }, 503);
     }
-    const secretKey = secretKeysRaw ? JSON.parse(secretKeysRaw).default : legacySecret;
+    const secretKey = legacySecret || (secretKeysRaw ? JSON.parse(secretKeysRaw).default : undefined);
     const publishableKey = publishableRaw ? JSON.parse(publishableRaw).default : anonKey;
     if (!publishableKey) return json({ error: "خدمة تسجيل الدخول غير متاحة حاليًا." }, 503);
     const admin = createClient(url, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
