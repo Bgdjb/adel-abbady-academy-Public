@@ -6,7 +6,7 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('the academy opens directly in public student mode without authentication', () => {
   assert.match(app, /guestMode,setGuestMode\]=useState\(true\)/);
-  assert.match(app, /const role:'admin'\|'teacher'\|'student'\|'parent'\|'guest'='guest'/);
+  assert.match(app, /function getPublicRole\(\):Profile\['academy_role'\]\|'guest'\{return 'guest'\}/);
   assert.doesNotMatch(app, /supabase\.auth\.getSession\(\)/);
   assert.doesNotMatch(app, /setAuthOpen\(true\)/);
 });
