@@ -130,7 +130,7 @@ button.btn,input,textarea,select{font-size:14px}
  table{display:block;max-width:100%;overflow-x:auto}
 }
 
-.grammar-hero{background:linear-gradient(130deg,#172b46,#5541a8);color:white}.grammar-hero p{color:#edf0ff}.grammar-lesson{background:white;border:1px solid #dce7ec;border-radius:16px;padding:16px;margin:12px 0}.grammar-visual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#f1f5ff;border-radius:12px;padding:12px}.grammar-node{background:white;border:1px solid #dce7ec;border-radius:10px;padding:10px;text-align:center}.grammar-node b{display:block;color:#087f83}.grammar-example{direction:ltr;text-align:left;background:#eaf8f6;padding:10px;border-radius:10px}.grammar-quiz button{margin:5px;padding:9px;border:1px solid #ccd;border-radius:9px;background:white}.grammar-feedback{font-weight:bold;min-height:24px}.mobile-nav{grid-template-columns:repeat(9,minmax(0,1fr))}@media(max-width:700px){.mobile-nav button{font-size:14px}}.grammar-lesson details{margin-top:10px}.grammar-lesson summary{cursor:pointer;font-weight:700;color:#5541a8}.grammar-quiz button:disabled{opacity:.7}.dictionary-hero{background:linear-gradient(135deg,#142a46,#0d777b);color:white}.dictionary-hero p{color:#e6f5f5}.dictionary-hero #dictResult{background:#ffffff18;border-radius:12px;padding:14px;margin-top:12px}.dictionary-hero .meaning{font-size:24px;font-weight:800;color:#ffe08a}.dictionary-hero .definition{background:white;color:#25364b;border-radius:10px;padding:10px;margin:8px 0}.dictionary-saved{padding:8px;border-bottom:1px solid #ddd}</style>
+.grammar-hero{background:linear-gradient(130deg,#172b46,#5541a8);color:white}.grammar-hero p{color:#edf0ff}.grammar-lesson{background:white;border:1px solid #dce7ec;border-radius:16px;padding:16px;margin:12px 0}.grammar-visual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#f1f5ff;border-radius:12px;padding:12px}.grammar-node{background:white;border:1px solid #dce7ec;border-radius:10px;padding:10px;text-align:center}.grammar-node b{display:block;color:#087f83}.grammar-example{direction:ltr;text-align:left;background:#eaf8f6;padding:10px;border-radius:10px}.grammar-quiz button{margin:5px;padding:9px;border:1px solid #ccd;border-radius:9px;background:white}.grammar-feedback{font-weight:bold;min-height:24px}.mobile-nav{grid-template-columns:repeat(9,minmax(0,1fr))}@media(max-width:700px){.mobile-nav button{font-size:14px}}.grammar-lesson details{margin-top:10px}.grammar-lesson summary{cursor:pointer;font-weight:700;color:#5541a8}.grammar-quiz button:disabled{opacity:.7}.dictionary-hero{background:linear-gradient(135deg,#142a46,#0d777b);color:white}.dictionary-hero p{color:#e6f5f5}.dictionary-hero #dictResult{background:#ffffff18;border-radius:12px;padding:14px;margin-top:12px}.dictionary-hero .meaning{font-size:24px;font-weight:800;color:#ffe08a}.dictionary-hero .definition{background:white;color:#25364b;border-radius:10px;padding:10px;margin:8px 0}.dictionary-saved{padding:8px;border-bottom:1px solid #ddd}.dictionary-import{margin:12px 0;padding:12px;border:1px solid #d8d2f3;border-radius:14px;background:#f8f7ff}.dictionary-import .hint{margin-top:8px;font-size:13px;line-height:1.7}</style>
 </head>
 <body>
 <div class="app">
@@ -301,7 +301,7 @@ button.btn,input,textarea,select{font-size:14px}
 </div>
 </div>
 <div id="grammar" class="page"><div class="card grammar-hero"><h2>🧠 أكاديمية الجرامر</h2><p>شرح عربي واضح وأمثلة إنجليزية وخرائط بصرية وتدريبات سريعة. المحتوى تأسيسي وإثرائي، ولا يُنسب لوحدة رسمية إلا بعد مطابقته بكتاب الوزارة.</p><select id="grammarGrade" onchange="renderGrammar()"><option value="all">كل المستويات</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select><input id="grammarSearch" placeholder="ابحث عن قاعدة..." oninput="renderGrammar()"></div><div id="grammarLessons"></div></div>
-<div id="dictionary" class="page"><div class="card dictionary-hero"><h2>📕 القاموس الذكي</h2><p>ابحث عن معنى الكلمة، اسمع نطقها، وشاهد تعريفًا إنجليزيًا وأمثلة عند توفرها. الكلمات التي تبحث عنها تُحفظ على جهازك.</p><input id="dictSearchInput" placeholder="اكتب كلمة إنجليزية..." onkeydown="if(event.key==='Enter')lookupDictionary()"><button class="btn btn2" onclick="lookupDictionary()">🔎 ابحث</button><div id="dictResult">ابدأ بكلمة مثل environment أو achievement.</div></div><div class="card"><h3>قاموسك المحفوظ</h3><div id="dictSaved"></div></div><div class="card"><p>التعريفات والنطق من Free Dictionary API، والترجمة العربية من خدمة ترجمة عبر الإنترنت عند توفر الاتصال.</p><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">مصدر التعريفات والنطق</a><p>لتحميل قاموس إنجليزي–عربي مستقل للاستخدام دون اتصال: <a href="https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz" target="_blank" rel="noopener">FreeDict English–Arabic (87,424 مدخلًا)</a>. ملف StarDict خارجي؛ البحث داخل اللعبة يستخدم القاموس المتصل ويحفظ الكلمات التي تبحث عنها.</p></div></div><div id="settings" class="page">
+<div id="dictionary" class="page"><div class="card dictionary-hero"><h2>📕 القاموس الذكي</h2><p>ابحث عن معنى الكلمة، اسمع نطقها، وشاهد تعريفًا إنجليزيًا وأمثلة عند توفرها. الكلمات التي تبحث عنها تُحفظ على جهازك.</p><input id="dictSearchInput" placeholder="اكتب كلمة إنجليزية..." onkeydown="if(event.key==='Enter')lookupDictionary()"><button class="btn btn2" onclick="lookupDictionary()">🔎 ابحث</button><div class="dictionary-import"><button class="btn btn3" id="dictLoadFullBtn" onclick="loadFullDictionary(true)">📚 تحميل القاموس الكامل (87,424 كلمة)</button><div id="dictFullStatus" class="hint">سيتم حفظ القاموس على جهازك ليعمل دون اتصال بعد التحميل الأول.</div><input id="dictArchiveFile" type="file" accept=".tar.xz,.txz" hidden onchange="importFullDictionaryFile(event)"></div><div id="dictResult">ابدأ بكلمة مثل environment أو achievement.</div></div><div class="card"><h3>قاموسك المحفوظ</h3><div id="dictSaved"></div></div><div class="card"><p>التعريفات والنطق من Free Dictionary API، والترجمة العربية من خدمة ترجمة عبر الإنترنت عند توفر الاتصال.</p><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">مصدر التعريفات والنطق</a><p>لتحميل قاموس إنجليزي–عربي مستقل للاستخدام دون اتصال: <a href="https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz" target="_blank" rel="noopener">FreeDict English–Arabic (87,424 مدخلًا)</a>. النسخة الكاملة تُحمّل مرة واحدة وتُحفظ على جهازك للبحث دون اتصال. المصدر: FreeDict English–Arabic 0.6.3، عدد 87,424 مدخلًا، بترخيص GPL-2.0-or-later. <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">نص الترخيص</a>.</p></div></div><div id="settings" class="page">
 <div class="card"><h2>نسخ احتياطي</h2>
 <button class="btn" onclick="exportJSON()" style="width:100%">تصدير نسخة JSON ⬇</button>
 <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" style="margin-top:10px">
@@ -342,7 +342,7 @@ let ordered=[...groupOrder.filter(g=>all.includes(g)), ...all.filter(g=>!groupOr
 return ordered;
 }
 function save(){localStorage.setItem('abdoWords',JSON.stringify(words));localStorage.setItem('abdoGroupOrder',JSON.stringify(groupOrder));localStorage.setItem('abdoStats',JSON.stringify(stats));localStorage.setItem('abdoHistory',JSON.stringify(history));localStorage.setItem('abdoDictCache',JSON.stringify(dictCache));updateHome();refreshPlayGroups();if(window.funnyCloudRestored)funnySendCloudSync();}
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library')renderLibrary(); if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='dictionary')renderDictionarySaved(); if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library')renderLibrary(); if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='dictionary'){renderDictionarySaved();if(!fullDictionaryMap&&!fullDictionaryPromise)loadFullDictionary(false);} if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
 
 /* ===== قاموس شامل: بيجرب كذا مصدر ورا بعض لحد ما يترجم ===== */
 async function translateWord(w){
@@ -1370,12 +1370,134 @@ function seedCurriculumWords(){
  });
  if(added)save();
 }
+
+/* Full FreeDict English-Arabic StarDict import: 87,424 entries.
+   Dataset: FreeDict en-ar 0.6.3, GPL-2.0-or-later. Stored locally in IndexedDB. */
+let fullDictionaryMap=null,fullDictionaryPromise=null,fullDictionaryCount=0;
+const FULL_DICT_URL='https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz';
+function fullDictStatus(msg){const el=document.getElementById('dictFullStatus');if(el)el.textContent=msg;}
+function openFullDictDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('elAbbadayFullDictionary',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('dictionary'))req.result.createObjectStore('dictionary');};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function readFullDictCache(){
+ const db=await openFullDictDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('dictionary','readonly'),req=tx.objectStore('dictionary').get('entries');
+  req.onsuccess=()=>{db.close();resolve(req.result||null);};req.onerror=()=>{db.close();reject(req.error);};
+ });
+}
+async function saveFullDictCache(entries){
+ const db=await openFullDictDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('dictionary','readwrite');tx.objectStore('dictionary').put(entries,'entries');
+  tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{db.close();reject(tx.error);};
+ });
+}
+function makeFullDictMap(entries){
+ const map=new Map();entries.forEach(x=>{if(x&&x[0])map.set(String(x[0]).toLocaleLowerCase('en'),{word:x[0],html:x[1]||''});});
+ fullDictionaryMap=map;fullDictionaryCount=map.size;return map;
+}
+async function gzipBytes(bytes){
+ if(!('DecompressionStream'in window))throw new Error('المتصفح لا يدعم فك ضغط ملفات القاموس.');
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function extractTarFiles(tarBytes){
+ const found={};let pos=0;
+ while(pos+512<=tarBytes.length){
+  const header=tarBytes.subarray(pos,pos+512);
+  if(header.every(b=>b===0))break;
+  const name=new TextDecoder().decode(header.subarray(0,100)).replace(/\0.*$/,'');
+  const sizeText=new TextDecoder().decode(header.subarray(124,136)).replace(/\0.*$/,'').trim();
+  const size=parseInt(sizeText.replace(/[^0-7]/g,''),8)||0;
+  const start=pos+512,end=start+size;
+  if(name.endsWith('.idx.gz')||name.endsWith('.dict.dz'))found[name.split('/').pop()]=tarBytes.slice(start,end);
+  pos=start+Math.ceil(size/512)*512;
+ }
+ return found;
+}
+function parseStarDictIndex(idxBytes,dictBytes){
+ const decoder=new TextDecoder('utf-8'),view=new DataView(idxBytes.buffer,idxBytes.byteOffset,idxBytes.byteLength),out=[];
+ let i=0;
+ while(i<idxBytes.length){
+  let z=idxBytes.indexOf(0,i);if(z<0||z+9>idxBytes.length)break;
+  const word=decoder.decode(idxBytes.subarray(i,z));
+  const offset=view.getUint32(z+1,false),size=view.getUint32(z+5,false);
+  if(word&&offset+size<=dictBytes.length){
+   const html=decoder.decode(dictBytes.subarray(offset,offset+size));
+   out.push([word,html]);
+  }
+  i=z+9;
+ }
+ return out;
+}
+function plainArabicFromHtml(markup){
+ const box=document.createElement('div');box.innerHTML=markup;
+ return (box.textContent||box.innerText||'').replace(/\s+/g,' ').trim();
+}
+async function processFullDictArchive(buffer){
+ fullDictStatus('⏳ فك ضغط القاموس وتجهيز 87,424 مدخلًا...');
+ const mod=await import('https://cdn.jsdelivr.net/npm/xz-decompress@0.2.3/+esm');
+ const XzReadableStream=mod.XzReadableStream;
+ if(!XzReadableStream)throw new Error('تعذر تحميل أداة فك ضغط القاموس.');
+ const tarResponse=new Response(new XzReadableStream(new Blob([buffer]).stream()));
+ const tarBytes=new Uint8Array(await tarResponse.arrayBuffer());
+ const files=extractTarFiles(tarBytes);
+ if(!files['eng-ara.idx.gz']||!files['eng-ara.dict.dz'])throw new Error('ملفات القاموس داخل الأرشيف غير مكتملة.');
+ fullDictStatus('⏳ قراءة الكلمات والمعاني العربية...');
+ const [idxBytes,dictBytes]=await Promise.all([gzipBytes(files['eng-ara.idx.gz']),gzipBytes(files['eng-ara.dict.dz'])]);
+ const entries=parseStarDictIndex(idxBytes,dictBytes);
+ if(entries.length<80000)throw new Error('عدد المدخلات المستخرج أقل من المتوقع؛ لم يتم حفظ القاموس.');
+ await saveFullDictCache(entries);makeFullDictMap(entries);
+ fullDictStatus('✅ تم تجهيز '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا. القاموس محفوظ على هذا الجهاز ويعمل دون اتصال.');
+ return fullDictionaryCount;
+}
+async function loadFullDictionary(force){
+ if(fullDictionaryMap&&!force){fullDictStatus('✅ القاموس الكامل جاهز: '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا.');return fullDictionaryCount;}
+ if(fullDictionaryPromise)return fullDictionaryPromise;
+ fullDictionaryPromise=(async()=>{
+  try{
+   if(!force){
+    const cached=await readFullDictCache();
+    if(cached&&cached.length>=80000){makeFullDictMap(cached);fullDictStatus('✅ القاموس الكامل جاهز دون اتصال: '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا.');return fullDictionaryCount;}
+   }
+   fullDictStatus('⏳ جاري تنزيل ملف القاموس الأصلي (حوالي 1.2 ميجابايت)...');
+   const response=await fetch(FULL_DICT_URL);
+   if(!response.ok)throw new Error('تعذر تنزيل ملف القاموس ('+response.status+').');
+   return await processFullDictArchive(await response.arrayBuffer());
+  }catch(err){
+   fullDictStatus('لم يكتمل التنزيل التلقائي: '+(err.message||'خطأ اتصال')+' يمكنك اختيار ملف StarDict من جهازك.');
+   const input=document.getElementById('dictArchiveFile');if(input)input.click();
+   return 0;
+  }finally{fullDictionaryPromise=null;}
+ })();
+ return fullDictionaryPromise;
+}
+async function importFullDictionaryFile(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{await processFullDictArchive(await file.arrayBuffer());alert('تم استيراد القاموس بالكامل بنجاح.');}
+ catch(err){fullDictStatus('فشل استيراد الملف: '+(err.message||'خطأ غير معروف'));}
+ event.target.value='';
+}
+async function findInFullDictionary(term){
+ if(!fullDictionaryMap){const cached=await readFullDictCache().catch(()=>null);if(cached)makeFullDictMap(cached);}
+ if(!fullDictionaryMap)return null;
+ const hit=fullDictionaryMap.get(term.toLocaleLowerCase('en'));if(!hit)return null;
+ const ar=plainArabicFromHtml(hit.html);
+ return {word:hit.word,ar:ar||'لا توجد ترجمة نصية لهذا المدخل',phonetic:'',audio:'',definitions:[],source:'FreeDict English–Arabic 0.6.3'};
+}
+
 async function lookupDictionary(){
  const term=(document.getElementById('dictSearchInput')?.value||'').trim();
  const host=document.getElementById('dictResult');if(!term)return;
  host.innerHTML='⏳ جاري البحث...';
  const key=term.toLowerCase();
- let entry=dictCache[key]&&typeof dictCache[key]==='object'?dictCache[key]:null;
+ let entry=await findInFullDictionary(term);
+ if(!entry)entry=dictCache[key]&&typeof dictCache[key]==='object'?dictCache[key]:null;
  if(!entry){
   const ar=await translateWord(term);
   entry={word:term,ar:ar||'لم تتوفر ترجمة تلقائية',definitions:[],phonetic:'',audio:''};
