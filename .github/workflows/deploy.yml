@@ -22,6 +22,33 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Prepare offline-ready English-Arabic dictionary
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output /tmp/freedict-eng-ara.tar.xz https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz
+          python - <<'PY'
+          import gzip, json, struct, tarfile
+          archive_path = "/tmp/freedict-eng-ara.tar.xz"
+          with tarfile.open(archive_path, "r:xz") as archive:
+              idx = gzip.decompress(archive.extractfile("eng-ara/eng-ara.idx.gz").read())
+              dictionary = gzip.decompress(archive.extractfile("eng-ara/eng-ara.dict.dz").read())
+          entries = []
+          pos = 0
+          while pos < len(idx):
+              end = idx.find(b"\\0", pos)
+              if end < 0 or end + 9 > len(idx):
+                  break
+              word = idx[pos:end].decode("utf-8")
+              offset, size = struct.unpack(">II", idx[end + 1:end + 9])
+              if word and offset + size <= len(dictionary):
+                  entries.append([word, dictionary[offset:offset + size].decode("utf-8", "replace")])
+              pos = end + 9
+          if len(entries) < 87000:
+              raise SystemExit(f"Dictionary validation failed: only {len(entries)} entries")
+          with open("public/funny/dictionary-data.json", "w", encoding="utf-8") as output:
+              json.dump(entries, output, ensure_ascii=False, separators=(",", ":"))
+          print(f"Prepared {len(entries)} dictionary entries")
+          PY
       - name: Build
         run: npm run build
         env:
