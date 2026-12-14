@@ -2236,3 +2236,14 @@ button,input,select,textarea{font:inherit}
 .academy-splash .splash-glow-one{background:radial-gradient(circle,#9ddcf0 0%,transparent 68%);opacity:.45}
 .academy-splash .splash-glow-two{background:radial-gradient(circle,#f4d49b 0%,transparent 68%);opacity:.42}
 [data-accent] input:focus,[data-accent] textarea:focus,[data-accent] select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)!important}
+
+/* Account controls: responsive, visible session identity and safe sign-out. */
+.user-chip{min-width:0;gap:10px}
+.user-chip-copy{min-width:0;max-width:145px}
+.user-chip-copy b,.user-chip-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-logout,.account-login{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;background:#fff;color:#52627e;font:700 11px inherit;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.account-logout:hover,.account-login:hover{background:var(--accent-soft,#e5f5f1);border-color:var(--accent-border,#a9ddd6);color:var(--accent-strong,#087e75)}
+.account-logout:disabled{opacity:.55;cursor:wait}
+[data-theme="dark"] .account-logout,[data-theme="dark"] .account-login{background:#1b2940;border-color:#344768;color:#d8e4f6}
+@media(max-width:1100px){.top-actions{gap:10px}.user-chip-copy{max-width:100px}}
+@media(max-width:700px){.top-actions{gap:7px}.user-chip{gap:6px}.user-chip-copy{display:none}.account-logout,.account-login{padding:8px;font-size:10px}.account-logout span{display:none}}
