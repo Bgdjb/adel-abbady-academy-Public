@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173e59"/><stop offset="1" stop-color="#071426"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5d58a"/><stop offset="1" stop-color="#c69b4c"/></linearGradient></defs>
-<rect width="512" height="512" rx="112" fill="url(#b)"/><circle cx="256" cy="242" r="188" fill="none" stroke="#d8b66d" stroke-opacity=".45" stroke-width="8"/>
-<path d="M120 160q70-24 136 18v188q-66-42-136-18zM392 160q-70-24-136 18v188q66-42 136-18z" fill="#f7f2e8" stroke="url(#g)" stroke-width="12" stroke-linejoin="round"/>
-<path d="M256 178v188" stroke="#b38a43" stroke-width="8"/><path d="M153 211q42-10 77 7M153 252q42-10 77 7M359 211q-42-10-77 7M359 252q-42-10-77 7" fill="none" stroke="#7b9aa4" stroke-width="9" stroke-linecap="round"/>
-<path d="M256 65l17 36 40 6-29 28 7 40-35-19-35 19 7-40-29-28 40-6z" fill="url(#g)"/>
-<text x="256" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="#f5d58a">ADEL</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#101c35"/><path d="M84 190 256 98l172 92-172 92z" fill="#246bfa"/><path d="M150 236v94c58 43 154 43 212 0v-94l-106 57z" fill="#fff"/><path d="M428 190v116" stroke="#f5b942" stroke-width="18" stroke-linecap="round"/><circle cx="428" cy="328" r="17" fill="#f5b942"/><path d="M198 378h116" stroke="#fff" stroke-width="18" stroke-linecap="round"/></svg>
