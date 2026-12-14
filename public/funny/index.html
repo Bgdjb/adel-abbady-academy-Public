@@ -130,7 +130,7 @@ button.btn,input,textarea,select{font-size:14px}
  table{display:block;max-width:100%;overflow-x:auto}
 }
 
-</style>
+.grammar-hero{background:linear-gradient(130deg,#172b46,#5541a8);color:white}.grammar-hero p{color:#edf0ff}.grammar-lesson{background:white;border:1px solid #dce7ec;border-radius:16px;padding:16px;margin:12px 0}.grammar-visual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#f1f5ff;border-radius:12px;padding:12px}.grammar-node{background:white;border:1px solid #dce7ec;border-radius:10px;padding:10px;text-align:center}.grammar-node b{display:block;color:#087f83}.grammar-example{direction:ltr;text-align:left;background:#eaf8f6;padding:10px;border-radius:10px}.grammar-quiz button{margin:5px;padding:9px;border:1px solid #ccd;border-radius:9px;background:white}.grammar-feedback{font-weight:bold;min-height:24px}</style>
 </head>
 <body>
 <div class="app">
@@ -138,7 +138,7 @@ button.btn,input,textarea,select{font-size:14px}
 <div class="brand"><div class="brand-mark">EF</div><div><b>EL ABBADY FUNNY</b><br><span>ENGLISH LEARNING HUB</span></div></div>
 <div class="nav">
 <button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
-<button onclick="show('vocab2027',this)">📖 مفردات المنهج 2027</button>
+<button onclick="show('vocab2027',this)">📖 مفردات المنهج 2027</button><button onclick="show('grammar',this)">🧠 أكاديمية الجرامر</button>
 <button onclick="show('add',this)">➕ إضافة كلمات + صور</button>
 <button onclick="show('library',this)">📚 مكتبة القوايم</button>
 <button onclick="show('play',this)">🎮 العب وراجع</button>
@@ -300,6 +300,7 @@ button.btn,input,textarea,select{font-size:14px}
 <button class="btn btn2" onclick="resetStats()" style="width:100%;margin-top:15px">🔄 تصفير الإجابات الصح والغلط والـ XP بس - من غير حذف الكلمات</button>
 </div>
 </div>
+<div id="grammar" class="page"><div class="card grammar-hero"><h2>🧠 أكاديمية الجرامر</h2><p>شرح عربي واضح وأمثلة إنجليزية وخرائط بصرية وتدريبات سريعة. المحتوى تأسيسي وإثرائي، ولا يُنسب لوحدة رسمية إلا بعد مطابقته بكتاب الوزارة.</p><select id="grammarGrade" onchange="renderGrammar()"><option value="all">كل المستويات</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select><input id="grammarSearch" placeholder="ابحث عن قاعدة..." oninput="renderGrammar()"></div><div id="grammarLessons"></div></div>
 <div id="settings" class="page">
 <div class="card"><h2>نسخ احتياطي</h2>
 <button class="btn" onclick="exportJSON()" style="width:100%">تصدير نسخة JSON ⬇</button>
@@ -311,7 +312,7 @@ button.btn,input,textarea,select{font-size:14px}
 </main>
 </div>
 <div class="mobile-nav">
-<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button><button onclick="show('settings')" aria-label="الإعدادات">⚙️</button>
+<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('grammar')">🧠</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button><button onclick="show('settings')" aria-label="الإعدادات">⚙️</button>
 </div>
 <script>
 window.funnyCloudRestored=false;
@@ -1341,6 +1342,20 @@ function funnySendCloudSync(){if(window.parent===window||!window.funnyCloudResto
 function funnySendHeight(){if(window.parent===window)return;var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,900);try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_HEIGHT",height:h},window.location.origin);}catch(e){}}
 window.addEventListener("message",function(event){if(window.parent===window||event.source!==window.parent||event.origin!==window.location.origin)return;var msg=event.data;if(!msg||msg.type!=="EL_ABBADY_FUNNY_RESTORE")return;var p=msg.payload||{};words=Array.isArray(p.words)?p.words.filter(function(w){return w&&typeof w.en==="string"&&typeof w.ar==="string"&&typeof w.group==="string";}).map(function(w){return Object.assign({},w);}):[];stats=p.stats&&typeof p.stats==="object"?{xp:Number(p.stats.xp)||0,correct:Number(p.stats.correct)||0,wrong:Number(p.stats.wrong)||0}:{xp:0,correct:0,wrong:0};groupOrder=Array.isArray(p.groupOrder)?p.groupOrder.filter(function(x){return typeof x==="string";}):(Array.isArray(p.groups)?p.groups.filter(function(x){return typeof x==="string";}):[]);history=Array.isArray(p.history)?p.history:[];Object.keys(dictCache).forEach(function(k){delete dictCache[k];});if(p.dictCache&&typeof p.dictCache==="object")Object.assign(dictCache,p.dictCache);selectedIdx.clear();openGroups={};editingIdx=-1;review=[];window.funnyCloudRestored=false;save();window.funnyCloudRestored=true;try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_RESTORED"},window.location.origin);}catch(e){}setTimeout(funnySendHeight,100);});
 if(typeof ResizeObserver!=="undefined"){var funnyResizeObserver=new ResizeObserver(function(){funnySendHeight();});funnyResizeObserver.observe(document.body);}window.addEventListener("resize",funnySendHeight);setTimeout(funnySendHeight,250);
+
+const grammarLessons=[
+{title:'Present Simple | المضارع البسيط',grades:['prep1','prep2','prep3','sec1','bac1'],rule:'للعادات والحقائق. مع he / she / it نضيف غالبًا s أو es.',parts:['Subject','Verb + s/es','Object'],ar:['الفاعل','الفعل','تكملة'],examples:['I study English every day.','She watches TV.'],tip:'النفي: do/does not + المصدر. السؤال: Do/Does + الفاعل + المصدر؟',q:'She ___ to school every day.',a:['go','goes','going'],c:1,why:'مع She نضيف s: goes.'},
+{title:'Present Continuous | المضارع المستمر',grades:['prep1','prep2','prep3','sec1','bac1'],rule:'لحدث يحدث الآن أو في فترة مؤقتة حول وقت الكلام.',parts:['Subject','am/is/are','Verb + ing'],ar:['الفاعل','فعل be','الفعل + ing'],examples:['I am reading now.','They are playing.'],tip:'النفي بإضافة not بعد am/is/are.',q:'Look! The baby ___.',a:['sleeps','is sleeping','sleep'],c:1,why:'Look! تدل على حدث يحدث الآن.'},
+{title:'Past Simple | الماضي البسيط',grades:['prep2','prep3','sec1','sec2','bac1'],rule:'لحدث بدأ وانتهى في الماضي. الفعل المنتظم يأخذ ed وغير المنتظم له تصريف ثانٍ.',parts:['Subject','Past verb','Past time'],ar:['الفاعل','التصريف الثاني','وقت ماضٍ'],examples:['We visited Luxor.','She went home yesterday.'],tip:'بعد did/didn’t نستخدم المصدر: Did you go?',q:'Mona ___ yesterday.',a:['visits','visited','visiting'],c:1,why:'yesterday علامة للماضي.'},
+{title:'Articles | a / an / the',grades:['prep1','prep2','prep3','sec1','bac1'],rule:'a قبل صوت ساكن، an قبل صوت متحرك، وthe لشيء محدد.',parts:['a + consonant','an + vowel','the + specific'],ar:['صوت ساكن','صوت متحرك','شيء محدد'],examples:['a book','an apple','the sun'],tip:'العبرة بالصوت لا الحرف: an hour وa university.',q:'I ate ___ orange.',a:['a','an','the'],c:1,why:'orange تبدأ بصوت متحرك.'},
+{title:'Modal Verbs | الأفعال الناقصة',grades:['prep3','sec1','sec2','sec3','bac1','bac2'],rule:'تعبر عن القدرة أو النصيحة أو الإلزام، ويتبعها المصدر دون to.',parts:['Subject','can/should/must','base verb'],ar:['الفاعل','الفعل المساعد','المصدر'],examples:['You should revise.','She can swim.'],tip:'should للنصيحة، must للإلزام، can للقدرة.',q:'You look tired. You ___ rest.',a:['should','should to','are'],c:0,why:'should يتبعه المصدر مباشرة.'},
+{title:'Conditionals | الجمل الشرطية',grades:['sec1','sec2','sec3','bac1','bac2'],rule:'الصفرية للحقائق، والأولى لاحتمال حقيقي، والثانية لافتراض غير واقعي غالبًا.',parts:['If + present','will + infinitive','If + past / would'],ar:['الشرط','نتيجة محتملة','افتراض'],examples:['If you heat ice, it melts.','If I study, I will pass.'],tip:'في الشرط الأول لا نضع will عادة داخل جملة If.',q:'If she studies, she ___ the exam.',a:['passes','will pass','would passed'],c:1,why:'الشرط الأول: مضارع ثم will + مصدر.'},
+{title:'Passive Voice | المبني للمجهول',grades:['sec2','sec3','bac1','bac2'],rule:'نهتم بالفعل أو بالمفعول أكثر من الشخص الذي قام بالفعل.',parts:['Object','be','Past participle'],ar:['المفعول','be حسب الزمن','التصريف الثالث'],examples:['Ali wrote the letter.','The letter was written.'],tip:'حافظ على زمن الجملة عند التحويل.',q:'The windows ___ every week.',a:['clean','are cleaned','cleaned'],c:1,why:'المبني للمجهول في المضارع: are + V3.'},
+{title:'Gerund & Infinitive | ing أم to؟',grades:['sec2','sec3','bac1','bac2'],rule:'أفعال يأتي بعدها ing مثل enjoy، وأفعال يأتي بعدها to + مصدر مثل decide.',parts:['enjoy + V-ing','decide + to V'],ar:['فعل + ing','to + مصدر'],examples:['I enjoy reading.','They decided to leave.'],tip:'احفظ الفعل مع التركيب الذي يتبعه.',q:'He decided ___ a new language.',a:['learning','to learn','learn'],c:1,why:'decide يأتي بعدها to + infinitive.'}
+];
+function renderGrammar(){const host=document.getElementById('grammarLessons');if(!host)return;const g=document.getElementById('grammarGrade').value,q=document.getElementById('grammarSearch').value.toLowerCase();const list=grammarLessons.filter(x=>(g==='all'||x.grades.includes(g))&&(!q||(x.title+x.rule).toLowerCase().includes(q)));host.innerHTML=list.map((x,i)=>'<article class="grammar-lesson"><h3>'+x.title+'</h3><p>'+x.rule+'</p><div class="grammar-visual">'+x.parts.map((p,j)=>'<div class="grammar-node"><b>'+p+'</b><small>'+x.ar[j]+'</small></div>').join('　←　')+'</div><div class="grammar-example">'+x.examples.map(e=>'<p>✦ '+e+'</p>').join('')+'</div><p><b>💡 خليك فاكر:</b> '+x.tip+'</p><details><summary>اختبر فهمك</summary><b>'+x.q+'</b><div class="grammar-quiz">'+x.a.map((a,j)=>'<button onclick="grammarAnswer('+i+','+j+',this)">'+a+'</button>').join('')+'</div><div class="grammar-feedback" id="gfb'+i+'"></div></details></article>').join('');}
+function grammarAnswer(i,j,b){const x=grammarLessons[i],box=b.parentElement;if(box.dataset.done)return;box.dataset.done='1';box.querySelectorAll('button').forEach((z,k)=>{z.disabled=true;if(k===x.c)z.style.background='#c9f4e7';});document.getElementById('gfb'+i).textContent=(j===x.c?'إجابة صحيحة! 🌟 ':'راجع القاعدة. ')+x.why;if(j===x.c){stats.correct++;stats.xp+=5;}else stats.wrong++;save();}
+
 </script>
 </body>
 </html>
