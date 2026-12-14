@@ -1409,6 +1409,47 @@ function renderDictionarySaved(){
  const items=Object.values(dictCache).filter(x=>x&&typeof x==='object'&&x.word);
  host.innerHTML=items.length?items.slice(-40).reverse().map(x=>'<div class="dictionary-saved"><b>'+gEsc(x.word)+'</b> — '+gEsc(x.ar||'')+'</div>').join(''):'لسه مفيش كلمات محفوظة. ابحث عن كلمة عشان تظهر هنا.';
 }
+
+/* Original enrichment vocabulary aligned to published 2026/27 unit themes.
+   These are not copied textbook word lists and are explicitly tagged as enrichment. */
+const extraGradeWords={
+prep1:[
+['device','جهاز','Digital life'],['screen','شاشة','Digital life'],['keyboard','لوحة مفاتيح','Digital life'],['search','يبحث','Digital life'],['website','موقع إلكتروني','Digital life'],['password','كلمة مرور','Digital life'],['online','متصل بالإنترنت','Digital life'],['offline','غير متصل','Digital life'],['learn','يتعلم','Learning'],['practice','يتدرب','Learning'],['remember','يتذكر','Learning'],['improve','يتحسن','Learning'],['talented','موهوب','Role models'],['brave','شجاع','Role models'],['helpful','متعاون','Role models'],['decision','قرار','Smart choices'],['future','مستقبل','Future dreams'],['citizen','مواطن','Global citizens']
+],
+prep2:[
+['generation','جيل','Gen Alpha'],['digital footprint','بصمة رقمية','Digital footprint'],['privacy','خصوصية','Digital footprint'],['share','يشارك','Digital footprint'],['challenge','تحدٍ','Facing challenges'],['solution','حل','Facing challenges'],['express','يعبر','Art and expression'],['creative','مبدع','Art and expression'],['painting','رسم','Art and expression'],['culture','ثقافة','Around the world'],['tradition','تقليد','Around the world'],['journey','رحلة','Around the world'],['invent','يخترع','Young innovators'],['invention','اختراع','Young innovators'],['experiment','تجربة','Young innovators'],['discover','يكتشف','Young innovators'],['teamwork','عمل جماعي','Young innovators'],['curious','فضولي','Young innovators']
+],
+prep3:[
+['identity','هوية','Personal identity'],['personality','شخصية','Personal identity'],['communicate','يتواصل','Communication'],['message','رسالة','Communication'],['relationship','علاقة','Communication'],['artificial intelligence','ذكاء اصطناعي','Artificial intelligence'],['robot','روبوت','Artificial intelligence'],['technology','تكنولوجيا','Artificial intelligence'],['screen time','وقت استخدام الشاشة','Screen time'],['balance','توازن','Screen time'],['design','يصمم','Design thinking'],['creative thinking','تفكير إبداعي','Design thinking'],['solution','حل','Design thinking'],['storyteller','راوي قصص','Stories'],['character','شخصية','Stories'],['plot','حبكة','Stories'],['imagination','خيال','Stories'],['communicate','يتواصل','Communication']
+],
+sec1:[
+['adapt','يتكيف','Learning and life'],['ambitious','طموح','Goals'],['achievement','إنجاز','Goals'],['collaborate','يتعاون','Teamwork'],['contribute','يساهم','Community'],['curiosity','فضول','Learning'],['determine','يحدد','Goals'],['effective','فعال','Skills'],['empathy','تعاطف','Relationships'],['experience','خبرة / تجربة','Life'],['flexible','مرن','Skills'],['independent','مستقل','Life skills'],['inspiration','إلهام','Role models'],['motivate','يحفز','Goals'],['overcome','يتغلب على','Challenges'],['reliable','يمكن الاعتماد عليه','Character'],['respectful','محترم','Relationships'],['voluntary','تطوعي','Community']
+],
+sec2:[
+['analyse','يحلل','Critical thinking'],['approach','أسلوب / يقترب','Problem solving'],['awareness','وعي','Society'],['beneficial','مفيد','Health and life'],['consequence','نتيجة','Decision making'],['consume','يستهلك','Environment'],['efficient','كفء','Technology'],['emission','انبعاث','Environment'],['evidence','دليل','Critical thinking'],['factor','عامل','Analysis'],['impact','تأثير','Society'],['innovative','مبتكر','Technology'],['maintain','يحافظ على','Life'],['perspective','وجهة نظر','Communication'],['priority','أولوية','Planning'],['resource','مورد','Environment'],['sustainable','مستدام','Environment'],['valid','صحيح / صالح','Critical thinking']
+],
+sec3:[
+['marine','بحري','Marine life'],['species','أنواع','Marine life'],['habitat','موطن طبيعي','Marine life'],['conservation','حماية / صون','Nature'],['ecosystem','نظام بيئي','Nature'],['pollution','تلوث','Nature'],['muscle','عضلة','Health and fitness'],['endurance','قدرة على التحمل','Health and fitness'],['mindset','عقلية','Personal development'],['discipline','انضباط','Personal development'],['motivation','دافع','Personal development'],['socialise','يتفاعل اجتماعيًا','Social life'],['gathering','تجمع','Social life'],['interaction','تفاعل','Social life'],['protect','يحمي','Nature'],['machine','آلة','Technology'],['care','رعاية','Care'],['future','مستقبل','Future']
+],
+bac1:[
+['academic','أكاديمي','Study skills'],['analyse','يحلل','Study skills'],['argument','حجة','Communication'],['assess','يقيّم','Study skills'],['cooperate','يتعاون','Teamwork'],['criterion','معيار','Assessment'],['debate','مناظرة','Communication'],['demonstrate','يوضح','Communication'],['evaluate','يقيّم','Study skills'],['factor','عامل','Analysis'],['hypothesis','فرضية','Research'],['interpret','يفسر','Research'],['method','طريقة','Research'],['objective','هدف','Planning'],['research','بحث','Research'],['significant','مهم / ملحوظ','Academic language'],['strategy','استراتيجية','Study skills'],['theory','نظرية','Academic language']
+],
+bac2:[
+['allocate','يخصص','Planning'],['alternative','بديل','Problem solving'],['assumption','افتراض','Critical thinking'],['capacity','قدرة / سعة','Development'],['controversial','مثير للجدل','Discussion'],['derive','يستنتج / يشتق','Analysis'],['emerge','يظهر','Change'],['facilitate','يسهّل','Teamwork'],['implement','ينفذ','Projects'],['incentive','حافز','Economics'],['inevitable','حتمي','Academic language'],['obstacle','عقبة','Challenges'],['potential','إمكانات','Development'],['proportion','نسبة','Data'],['relevant','ذو صلة','Academic language'],['resolve','يحل','Problem solving'],['restrict','يقيّد','Rules'],['transform','يحوّل','Change']
+]};
+function seedAllGradeEnrichment(){
+ let added=0;
+ Object.entries(extraGradeWords).forEach(([grade,list])=>{
+  list.forEach(([en,ar,topic])=>{
+   if(words.some(w=>w.en.toLowerCase()===en.toLowerCase()&&w.grade===grade&&w.source==='curriculum-enrichment-2026-2027'))return;
+   words.push({en,ar,group:curriculumGrades[grade]+' • إثرائي • '+topic,grade,term:'1',unit:topic,source:'curriculum-enrichment-2026-2027',status:'new',reviews:0});
+   added++;
+  });
+ });
+ if(added)save();
+}
+seedAllGradeEnrichment();
+
 seedCurriculumWords();
 
 </script>
