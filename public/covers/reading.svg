@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="عالم القراءة">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167e80"/><stop offset="1" stop-color="#142b4b"/></linearGradient><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ee3d0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
+<rect width="480" height="360" rx="28" fill="url(#bg)"/><circle cx="410" cy="45" r="115" fill="url(#orb)" opacity=".32"/><circle cx="45" cy="330" r="130" fill="#fff" opacity=".07"/><path d="M40 40h85" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/><path d="M385 290l12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="#8ee3d0" opacity=".8"/>
+<path d="M120 175q70-25 130 10v145q-60-35-130-10zM250 185q60-35 130-10v145q-70-25-130 10z" fill="#fff" opacity=".92"/><path d="M250 185v145M145 215h75M145 245h75M280 215h75M280 245h75" stroke="#258c86" stroke-width="9" stroke-linecap="round"/>
+<text x="42" y="62" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="3">READING WORLD</text><text x="438" y="330" fill="#fff" text-anchor="end" font-family="Arial,sans-serif" font-size="25" font-weight="800">عالم القراءة</text><rect x="42" y="286" width="105" height="5" rx="3" fill="#8ee3d0"/>
+</svg>
