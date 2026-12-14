@@ -35,7 +35,8 @@ export default function AcademyAITeam({supabase,userId,role='teacher',onError,on
  const loadQueue=useCallback(async()=>{setLoading(true);const r=await supabase.from('academy_ai_tasks').select('id,agent_id,agent_name,task_title,status,created_at').eq('created_by',userId).order('created_at',{ascending:false}).limit(25);setLoading(false);if(r.error)onError(r.error.message);else setQueue(r.data||[])},[supabase,userId,onError]);
  useEffect(()=>{loadQueue()},[loadQueue]);
  async function enqueueTask(){setBusy(true);const r=await supabase.from('academy_ai_tasks').insert({created_by:userId,agent_id:active.id,agent_name:active.name,task_title:task,task_type:active.id==='grader'?'grading':active.id==='exam'?'assessment':'content',payload:{source:'academy-ai-team'}}).select('id').single();setBusy(false);if(r.error)onError(r.error.message);else{onMessage('تم حفظ المهمة. تنتظر توصيل محرك الذكاء الاصطناعي لتنفيذها.');loadQueue()}}
- const availableAgents=role==='student'?agents.filter(a=>a.department==='learning'):agents;\n const active=useMemo(()=>availableAgents.find(a=>a.id===selected)||availableAgents[0],[availableAgents,selected]);
+ const availableAgents=role==='student'?agents.filter(a=>a.department==='learning'):agents;
+ const active=useMemo(()=>availableAgents.find(a=>a.id===selected)||availableAgents[0],[availableAgents,selected]);
  const Icon=active.icon;
  return <section className="ai-team">
   <div className="ai-hero">
