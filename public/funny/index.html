@@ -349,7 +349,7 @@ async function translateWord(w){
 let phrase=(w||'').trim();
 let low=phrase.toLowerCase();
 if(!phrase) return '';
-if(dictCache[low]) return dictCache[low];
+if(dictCache[low]) return typeof dictCache[low]==='string'?dictCache[low]:(dictCache[low].ar||'');
 let found=words.find(x=>x.en.toLowerCase()==low);
 if(found && found.ar) return found.ar;
 if(quickDict[low]) return quickDict[low];
