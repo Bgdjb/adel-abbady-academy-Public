@@ -74,7 +74,7 @@ button.btn{background:var(--navy2)}button.btn2{background:var(--gold);color:#1a2
 .unit-vocab{border:1px solid #dce8e9;border-radius:16px;background:#fff;padding:15px;margin:12px 0}.unit-vocab h3{margin:0 0 8px;color:var(--navy2)}.unit-vocab .unit-sub{color:var(--muted);font-size:13px;margin-bottom:10px}
 .vocab-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #edf1f2}.vocab-row .en{direction:ltr;text-align:left;font-weight:800;color:#087f83}.vocab-row .ar{font-size:14px}
 @media(max-width:700px){.vocab-row{grid-template-columns:1fr 1fr}.vocab-row button{grid-column:1/-1}}
-@media(max-width:700px){.mobile-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:7px 2px}.mobile-nav button{font-size:17px;padding:7px 0;min-width:0}.main{padding:12px 10px 88px}.card{padding:15px}.grid{gap:8px}.stat{padding:11px 7px}.stat b{font-size:23px}.top-mobile{position:sticky;top:6px;z-index:8}}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #18b6ad66;outline-offset:2px}.main{min-width:0}.card{overflow-wrap:anywhere}.quiz-opt{line-height:1.5}</style>
+@media(max-width:700px){.mobile-nav{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:7px 2px}.mobile-nav button{font-size:17px;padding:7px 0;min-width:0}.main{padding:12px 10px 88px}.card{padding:15px}.grid{gap:8px}.stat{padding:11px 7px}.stat b{font-size:23px}.top-mobile{position:sticky;top:6px;z-index:8}}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #18b6ad66;outline-offset:2px}.main{min-width:0}.card{overflow-wrap:anywhere}.quiz-opt{line-height:1.5}</style>
 </head>
 <body>
 <div class="app">
@@ -128,7 +128,7 @@ button.btn{background:var(--navy2)}button.btn2{background:var(--gold);color:#1a2
 <button class="btn btn2" onclick="document.getElementById('imgInput').click()">تغيير الصورة</button>
 </div>
 <button class="big-add" id="addOCRBtn" onclick="saveReview()">✅ اضف الكلمات دي للقايمة دي</button>
-<textarea id="ocrRaw" rows="4" placeholder="النص اللي هيطلع من الصورة هيظهر هنا..." style="direction:ltr"></textarea>
+<p class="hint">ميزة قراءة الكلمات من الصور غير مفعّلة في هذه النسخة. يمكنك كتابة الكلمات يدويًا أو لصق النص هنا.</p><textarea id="ocrRaw" rows="4" placeholder="النص اللي هيطلع من الصورة هيظهر هنا..." style="direction:ltr"></textarea>
 </div>
 <div class="card"><h2>أضف كلماتك يدوي - بتفهم الشكلين</h2>
 <div class="hint">✅ الشكل الاول: <b>Cancel | يُلْغِي</b><br>✅ الشكل التاني: <b>Cancel<br>يُلْغِي</b><br>لازم تكتب اسم القايمة فوق قبل ما تحفظ.</div>
@@ -238,11 +238,11 @@ button.btn{background:var(--navy2)}button.btn2{background:var(--gold);color:#1a2
 </main>
 </div>
 <div class="mobile-nav">
-<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button>
+<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button><button onclick="show('settings')" aria-label="الإعدادات">⚙️</button>
 </div>
 <script>
 window.funnyCloudRestored=false;
-const OCR_API_KEY = "";
+ = "K8774565685158188957";
 let words = JSON.parse(localStorage.getItem('abdoWords')||'[]');
 let groupOrder = JSON.parse(localStorage.getItem('abdoGroupOrder')||'[]');
 let stats = JSON.parse(localStorage.getItem('abdoStats')||'{"xp":0,"correct":0,"wrong":0}');
@@ -422,69 +422,7 @@ let url=URL.createObjectURL(f);
 let img=document.getElementById('imgPreview'); img.src=url; img.style.display='block';
 document.getElementById('ocrStatus').innerText='الصورة جاهزة، دوس تحليل 👆';
 }
-async function runOCR(){if(!OCR_API_KEY){document.getElementById('ocrStatus').innerText='تحليل الصور يحتاج إعداد خدمة آمنة على الخادم. استخدم الإدخال اليدوي حاليًا؛ لن نضع مفتاح الخدمة داخل التطبيق.';return;}
-let g=document.getElementById('groupName').value.trim();
-if(!g){ alert('⚠️ اكتب اسم القايمة الاول - مثال: Unit Three Part Two'); document.getElementById('groupName').focus(); return; }
-if(!selectedImage) return alert('اختار صورة الاول 📷');
-document.getElementById('ocrStatus').innerText='جارٍ قراءة الصورة... ⏳';
-document.getElementById('ocrBar').style.width='20%';
-document.getElementById('addOCRBtn').style.display='none';
-let fileToSend = selectedImage;
-try{
-if(selectedImage.size > 1500000){
-let img = new Image();
-let url = URL.createObjectURL(selectedImage);
-await new Promise(r=>{ img.onload=r; img.src=url; });
-let canvas = document.createElement('canvas');
-let maxW = 2000;
-let scale = Math.min(1, maxW / img.width);
-canvas.width = img.width * scale;
-canvas.height = img.height * scale;
-canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-let blob = await new Promise(r=>canvas.toBlob(r, 'image/jpeg', 0.95));
-fileToSend = new File([blob], 'image.jpg', {type:'image/jpeg'});
-}
-}catch(e){}
-try{
-let form=new FormData();
-form.append('file', fileToSend);
-form.append('apikey', OCR_API_KEY);
-form.append('language','eng');
-form.append('isOverlayRequired','true');
-form.append('OCREngine','2');
-let res=await fetch('https://api.ocr.space/parse/image',{method:'POST',body:form});
-let data=await res.json();
-if(data.IsErroredOnProcessing){
-let msg = data.ErrorMessage ? data.ErrorMessage.join('\n') : 'خطأ';
-alert('السيرفر قال:\n'+msg);
-document.getElementById('ocrStatus').innerText='السيرفر قال: '+msg;
-return;
-}
-let result=data?.ParsedResults?.[0];
-let overlay=result?.TextOverlay?.Lines||[];
-let text=result?.ParsedText||'';
-if(text && text.trim().length>5){
-document.getElementById('ocrRaw').value=text;
-document.getElementById('ocrBar').style.width='80%';
-let allWords=[];
-overlay.forEach(line=>{ (line.Words||[]).forEach(w=>{ allWords.push(w); }); });
-let pairs=pairByWords(allWords);
-if(pairs.length<3){ pairs=parseOCRTextFallback(text); }
-pairs=pairs.map(p=>({en:cleanEnStrong(p.en), ar:cleanAr(p.ar)})).filter(p=>p.en.length>=1 && p.ar.length>=1 && /[a-zA-Z]/.test(p.en) && /[\u0600-\u06FF]/.test(p.ar));
-if(pairs.length){
-review=pairs.map(p=>({en:p.en, ar:p.ar, group:g, status:'new', reviews:0}));
-renderReview();
-document.getElementById('ocrBar').style.width='100%';
-document.getElementById('bulk').value=review.map(p=>p.en+' | '+p.ar).join('\n');
-document.getElementById('addOCRBtn').style.display='block';
-document.getElementById('addOCRBtn').innerText='✅ اضف '+review.length+' كلمة دي لقايمة: '+g;
-document.getElementById('ocrStatus').innerText='تمام ✅ طلعت '+review.length+' كلمة كاملة بمعانيها في قايمة: '+g+' - راجعهم ودوس الزرار الاخضر';
-return;
-}
-}
-document.getElementById('ocrStatus').innerText='مقدرتش أطلع كلمات من الصورة، جرب صورة أوضح';
-}catch(err){ alert('مشكلة نت: '+err.message); }
-}
+async function runOCR(){document.getElementById('ocrStatus').innerText='ميزة قراءة الكلمات من الصور غير مفعّلة في هذه النسخة. اكتب الكلمات يدويًا أو الصق النص في مربع الإدخال.';document.getElementById('ocrBar').style.width='0%';}
 
 /* ===== تجميع السطر كله: إنجليزي كامل + عربي كامل بالفاصلات ===== */
 function pairByWords(allWords){
@@ -1334,32 +1272,10 @@ window[n]=function(){ stopGames(); return f.apply(this,arguments); };
 const _showOrig=window.show;
 window.show=function(id,btn){ if(id!=='play') stopGames(); return _showOrig.call(this,id,btn); };
 
-function funnySendCloudSync(){
- if(window.parent===window||!window.funnyCloudRestored)return;
- try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_SYNC",payload:{words:words,stats:stats,groups:getGroups(),groupOrder:groupOrder,history:history,dictCache:dictCache}},window.location.origin);}catch(e){}
-}
-function funnySendHeight(){
- if(window.parent===window)return;
- var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,900);
- try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_HEIGHT",height:h},window.location.origin);}catch(e){}
-}
-window.addEventListener("message",function(event){
- if(window.parent===window||event.source!==window.parent||event.origin!==window.location.origin)return;
- var msg=event.data;if(!msg||msg.type!=="EL_ABBADY_FUNNY_RESTORE")return;
- var p=msg.payload||{};
- words=Array.isArray(p.words)?p.words.filter(function(w){return w&&typeof w.en==="string"&&typeof w.ar==="string"&&typeof w.group==="string";}).map(function(w){return Object.assign({},w);}):[];
- stats=p.stats&&typeof p.stats==="object"?{xp:Number(p.stats.xp)||0,correct:Number(p.stats.correct)||0,wrong:Number(p.stats.wrong)||0}:{xp:0,correct:0,wrong:0};
- groupOrder=Array.isArray(p.groupOrder)?p.groupOrder.filter(function(x){return typeof x==="string";}):(Array.isArray(p.groups)?p.groups.filter(function(x){return typeof x==="string";}):[]);
- history=Array.isArray(p.history)?p.history:[];
- Object.keys(dictCache).forEach(function(k){delete dictCache[k];});
- if(p.dictCache&&typeof p.dictCache==="object")Object.assign(dictCache,p.dictCache);
- selectedIdx.clear();openGroups={};editingIdx=-1;review=[];
- window.funnyCloudRestored=false;save();window.funnyCloudRestored=true;
- try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_RESTORED"},window.location.origin);}catch(e){}
- setTimeout(funnySendHeight,100);
-});
-if(typeof ResizeObserver!=="undefined"){var funnyResizeObserver=new ResizeObserver(function(){funnySendHeight();});funnyResizeObserver.observe(document.body);}
-window.addEventListener("resize",funnySendHeight);setTimeout(funnySendHeight,250);
+function funnySendCloudSync(){if(window.parent===window||!window.funnyCloudRestored)return;try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_SYNC",payload:{words:words,stats:stats,groups:getGroups(),groupOrder:groupOrder,history:history,dictCache:dictCache}},window.location.origin);}catch(e){}}
+function funnySendHeight(){if(window.parent===window)return;var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,900);try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_HEIGHT",height:h},window.location.origin);}catch(e){}}
+window.addEventListener("message",function(event){if(window.parent===window||event.source!==window.parent||event.origin!==window.location.origin)return;var msg=event.data;if(!msg||msg.type!=="EL_ABBADY_FUNNY_RESTORE")return;var p=msg.payload||{};words=Array.isArray(p.words)?p.words.filter(function(w){return w&&typeof w.en==="string"&&typeof w.ar==="string"&&typeof w.group==="string";}).map(function(w){return Object.assign({},w);}):[];stats=p.stats&&typeof p.stats==="object"?{xp:Number(p.stats.xp)||0,correct:Number(p.stats.correct)||0,wrong:Number(p.stats.wrong)||0}:{xp:0,correct:0,wrong:0};groupOrder=Array.isArray(p.groupOrder)?p.groupOrder.filter(function(x){return typeof x==="string";}):(Array.isArray(p.groups)?p.groups.filter(function(x){return typeof x==="string";}):[]);history=Array.isArray(p.history)?p.history:[];Object.keys(dictCache).forEach(function(k){delete dictCache[k];});if(p.dictCache&&typeof p.dictCache==="object")Object.assign(dictCache,p.dictCache);selectedIdx.clear();openGroups={};editingIdx=-1;review=[];window.funnyCloudRestored=false;save();window.funnyCloudRestored=true;try{window.parent.postMessage({type:"EL_ABBADY_FUNNY_RESTORED"},window.location.origin);}catch(e){}setTimeout(funnySendHeight,100);});
+if(typeof ResizeObserver!=="undefined"){var funnyResizeObserver=new ResizeObserver(function(){funnySendHeight();});funnyResizeObserver.observe(document.body);}window.addEventListener("resize",funnySendHeight);setTimeout(funnySendHeight,250);
 </script>
 </body>
 </html>
