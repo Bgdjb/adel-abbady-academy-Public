@@ -3,7 +3,7 @@ import type {FormEvent} from 'react';
 import {supabase} from '../lib/supabase';
 import {BookOpen,Brain,CheckCircle2,ClipboardList,Download,FileText,GraduationCap,Layers,Plus,RefreshCw,Save,Sparkles,Target,Trash2,Volume2} from 'lucide-react';
 
-type Role='admin'|'teacher'|'student'|'parent';
+type Role='admin'|'teacher'|'student'|'parent'|'guest';
 type WordCard={id:string;word:string;meaning:string;example:string;dueAt:string;interval:number;ease:number;reps:number};
 type Mistake={id:string;topic:string;myAnswer:string;correctAnswer:string;reason:string;createdAt:string};
 type LessonPlan={id:string;title:string;grade:string;objective:string;duration:number;warmup:string;explain:string;practice:string;check:string;homework:string;createdAt:string};
