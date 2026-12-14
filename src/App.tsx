@@ -37,13 +37,13 @@ if(result.error){
 const m=result.error.message.toLowerCase();
 if(m.includes('over_email_send_rate_limit')||m.includes('email rate limit')){
 setConfirmationPending(mode==='signup');
-setResendCooldown(900);try{sessionStorage.setItem('adel-auth-resend-after',String(Date.now()+900000))}catch{}
+setResendCooldown(1800);try{sessionStorage.setItem('adel-auth-resend-after',String(Date.now()+1800000))}catch{}
 setError('Supabase رفض إرسال رسالة التفعيل بسبب تجاوز حد البريد (429). قد يكون الحساب اتسجل بالفعل؛ لا تعِد إنشاءه ولا تطلب رسائل متكررة. أوقفنا إعادة الإرسال مؤقتًا، ويلزم إعداد SMTP مخصص في لوحة Supabase لحل السبب من جذوره.');
 }else if(m.includes('security purposes')||m.includes('too many requests')||m.includes('rate limit')){
 setError('تم تقييد المحاولات مؤقتًا للحماية. لم نحاول إنشاء حساب آخر. انتظر انتهاء التقييد ثم جرّب مرة واحدة فقط.');
 }else if(m.includes('email not confirmed')){
-setConfirmationPending(true);
-setError('الحساب موجود لكن البريد لم يتم تأكيده بعد. لا تنشئ حسابًا جديدًا؛ أكّد البريد أو استخدم مسار استعادة كلمة المرور بعد ضبط البريد.');
+setConfirmationPending(true);setResendCooldown(1800);try{sessionStorage.setItem('adel-auth-resend-after',String(Date.now()+1800000))}catch{}
+setError('الحساب موجود لكن البريد لم يتم تأكيده بعد. لا تنشئ حسابًا جديدًا؛ افتح رسالة التأكيد السابقة، ثم ارجع وسجّل الدخول. أوقفنا إعادة الإرسال مؤقتًا لتجنب حد البريد.');
 }else if(m.includes('invalid login credentials')){
 setError('البريد الإلكتروني أو كلمة المرور غير صحيحين. تأكد من البريد المستخدم عند التسجيل، وإذا نسيت كلمة المرور استخدم «نسيت كلمة المرور؟».');
 }else if(m.includes('already registered')||m.includes('user already registered')){
