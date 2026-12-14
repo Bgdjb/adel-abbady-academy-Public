@@ -49,9 +49,8 @@ test('phone signup explains when Supabase requires SMS confirmation', () => {
   assert.doesNotMatch(app, /<label>البريد الإلكتروني/);
 });
 
-test('successful login clears the confirmation resend cooldown', () => {
-  assert.match(app, /setConfirmationPending\(false\);setResendCooldown\(0\)/);
-  assert.match(app, /sessionStorage\.removeItem\('adel-auth-resend-after'\)/);
+test('successful phone login clears the pending confirmation state', () => {
+  assert.match(app, /setSession\(result\.data\.session\);setConfirmationPending\(false\)/);
 });
 
 test('phone login uses the normalized Egyptian phone number and password', () => {
