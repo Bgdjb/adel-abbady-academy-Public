@@ -4,11 +4,15 @@ import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
-test('the academy opens directly in public student mode without authentication', () => {
-  assert.match(app, /guestMode,setGuestMode\]=useState\(true\)/);
-  assert.match(app, /function getPublicRole\(\):Profile\['academy_role'\]\|'guest'\{return 'guest'\}/);
-  assert.doesNotMatch(app, /supabase\.auth\.getSession\(\)/);
-  assert.doesNotMatch(app, /setAuthOpen\(true\)/);
+test('the academy restores Supabase sessions and resolves the signed-in profile role', () => {
+  assert.match(app, /guestMode,setGuestMode\]=useState\(false\)/);
+  assert.match(app, /supabase\.auth\.getSession\(\)/);
+  assert.match(app, /supabase\.auth\.onAuthStateChange/);
+  assert.match(app, /function getPublicRole\(profile:Profile\|null\):Profile\['academy_role'\]\|'guest'\{return profile\?\.academy_role\|\|'guest'\}/);
+  assert.match(app, /setAuthOpen\(true\)/);
+  assert.match(app, /'إنشاء حساب'/);
+  assert.match(app, /'تسجيل الدخول'/);
+  assert.match(app, /'دخول كزائر'/);
 });
 
 test('public navigation exposes learning pages but excludes private account and admin routes', () => {
