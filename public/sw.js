@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adel-academy-shell-v13';
+const CACHE_NAME = 'adel-academy-shell-v14';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
 
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Cache only the static application shell. Auth and database requests are never cached.
-  if (url.pathname.includes('/assets/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/share-system.js')) {
+  if (url.pathname.includes('/assets/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/share-system.js') || url.pathname.endsWith('/funny/dictionary-data.json')) {
     event.respondWith(
       caches.match(request).then(async (cached) => {
         if (cached) return cached;
