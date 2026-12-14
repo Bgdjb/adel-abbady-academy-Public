@@ -45,9 +45,10 @@ jobs:
               pos = end + 9
           if len(entries) < 87000:
               raise SystemExit(f"Dictionary validation failed: only {len(entries)} entries")
-          with open("public/funny/dictionary-data.json", "w", encoding="utf-8") as output:
-              json.dump(entries, output, ensure_ascii=False, separators=(",", ":"))
-          print(f"Prepared {len(entries)} dictionary entries")
+          for target in ("public/funny/dictionary-data.json", "public/dictionary/dictionary-data.json"):
+              with open(target, "w", encoding="utf-8") as output:
+                  json.dump(entries, output, ensure_ascii=False, separators=(",", ":"))
+          print(f"Prepared {len(entries)} dictionary entries in FUNNY and standalone dictionary")
           PY
       - name: Build
         run: npm run build
