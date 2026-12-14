@@ -40,7 +40,7 @@ async function auth(e:React.FormEvent){
    if(!data?.session?.access_token||!data?.session?.refresh_token){setError('الحساب اتعمل، لكن تعذر تسجيل الدخول التلقائي. جرّب تسجل دخول بنفس الرقم وكلمة المرور.');return;}
    const {error:sessionError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
    if(sessionError){setError('الحساب اتعمل، لكن تعذر فتح الجلسة تلقائيًا. سجّل دخول بنفس الرقم وكلمة المرور.');return;}
-   setSession(data.session);setMode('login');setEmail(normalizedPhone);setPhone('');setMessage('أهلاً بيك في الأكاديمية! حسابك وبياناتك اتحفظوا بنجاح.');
+   setSession(data.session);setMode('login');setEmail(normalizedPhone!);setPhone('');setMessage('أهلاً بيك في الأكاديمية! حسابك وبياناتك اتحفظوا بنجاح.');
    return;
   }
   let result:any;
