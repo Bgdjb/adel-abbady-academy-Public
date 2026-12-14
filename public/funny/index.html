@@ -148,7 +148,7 @@ button.btn,input,textarea,select{font-size:14px}
 <div class="card"><h3>القوايم بتاعتك</h3><div id="recent"></div></div>
 </div>
 <div id="vocab2027" class="page">
-<div class="card"><span class="eyebrow">EL ABBADY • WORD LAB 2027</span><h2>📖 مفردات المنهج — الوحدات الست</h2><p>الكلمات المضافة من ملف مراجعة ElABBADY English Revision 2027. أُضيفت للمكتبة تلقائيًا، وتقدر تراجعها أو تعدّلها أو تمتحن عليها.</p><div class="grid"><div class="stat">كلمات المنهج<b id="syllabusTotal">64</b></div><div class="stat">الوحدات<b>6</b></div><div class="stat">المضافة لمكتبتك<b id="syllabusAdded">0</b></div><div class="stat">المصدر<b style="font-size:15px">2027</b></div></div><input id="syllabusSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." oninput="renderSyllabusVocab()"></div>
+<div class="card"><span class="eyebrow">EL ABBADY • WORD LAB 2027</span><h2>📖 مفردات المنهج — الوحدات الست</h2><p>المكان المخصص لملخص الكلمات الذي سيرسله المدرّس. لم تتم إضافة أي كلمات منهج حتى الآن؛ ستظهر الوحدات هنا بعد اعتماد الملخص.</p><div class="grid"><div class="stat">كلمات معتمدة<b id="syllabusTotal">0</b></div><div class="stat">وحدات جاهزة<b>0</b></div><div class="stat">المضافة للمكتبة<b id="syllabusAdded">0</b></div><div class="stat">الحالة<b style="font-size:15px">بانتظار الملخص</b></div></div><input id="syllabusSearch" placeholder="🔎 البحث سيعمل بعد إضافة الملخص..." oninput="renderSyllabusVocab()" disabled></div>
 <div id="syllabusVocabList"></div>
 </div>
 <div id="add" class="page">
@@ -270,7 +270,7 @@ button.btn,input,textarea,select{font-size:14px}
 <button class="btn" onclick="exportJSON()" style="width:100%">تصدير نسخة JSON ⬇</button>
 <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" style="margin-top:10px">
 <button class="btn" onclick="exportCSV()" style="width:100%;margin-top:10px">تصدير CSV</button>
-<button class="btn" onclick="if(confirm('متأكد؟ هيمسح كل حاجة')){localStorage.clear();location.reload()}" style="width:100%;margin-top:10px;background:#ff4757">حذف كل البيانات</button>
+<p class="hint">تقدمك مرتبط بحسابك في الأكاديمية. لا تستخدم مسح بيانات المتصفح لحذف تقدم الحساب.</p>
 </div>
 </div>
 </main>
@@ -823,7 +823,8 @@ save(); alert('اتضافت لقايمة '+g+' ✅'); renderPronTable();
 }
 function exportJSON(){let blob=new Blob([JSON.stringify({words,stats,groupOrder})],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='abdo-backup.json'; a.click();}
 function exportCSV(){let csv='Group,English,Arabic\n'+words.map(w=>`"${w.group}","${w.en}","${w.ar}"`).join('\n'); let blob=new Blob(['\ufeff'+csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='abdo-words.csv'; a.click();}
-function importJSON(e){let f=e.target.files[0]; let r=new FileReader(); r.onload=()=>{let d=JSON.parse(r.result); if(d.words)words=d.words; if(d.stats)stats=d.stats; if(d.groupOrder)groupOrder=d.groupOrder; words.forEach(w=>delete w.pron); selectedIdx.clear(); save(); alert('استرجعت المعلومات يامعلم✅');}; r.readAsText(f);}
+function importJSON(e){let f=e.target.files[0]; let r=new FileReader(); r.onload=()=>{let d=JSON.parse(r.result); if(d.words)words=d.words; if(d.stats)stats=d.stats; if(d.groupOrder)groupOrder=d.groupOrder; words=words.filter(w=>w.source!=='ElABBADY English Revision 2027');
+words.forEach(w=>delete w.pron); selectedIdx.clear(); save(); alert('استرجعت المعلومات يامعلم✅');}; r.readAsText(f);}
 function typeEnter(e){
 if(e&&e.preventDefault) e.preventDefault();
 if(document.getElementById('nextBtn').disabled) checkType(); else nextQ();
@@ -832,34 +833,20 @@ return false;
 document.getElementById('typed').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.keyCode===13){ typeEnter(e); } });
 document.getElementById('groupName').addEventListener('input',()=>{ document.getElementById('reviewGroupName').innerText=document.getElementById('groupName').value.trim()||'لسه مكتبتش اسم القايمة'; });
 
-/* EL ABBADY FUNNY 2027 vocabulary import — one-time, non-destructive. */
-const syllabusVocab2027 = [
- {group:'Unit 01 • Inside the World of Care',items:[['administer','يعطي العلاج / يطبّق العلاج'],['consciousness','الوعي'],['paramedic','مسعف'],['CPR','الإنعاش القلبي الرئوي'],['emergency','حالة طارئة'],['rewarding','مُرضٍ / يمنح شعورًا بالرضا'],['rollercoaster','تقلبات حادة / أفعوانية'],['heartbreaking','محزن للغاية'],['collapse','ينهار'],['medication','دواء / علاج'],['victim','ضحية'],['shift','نوبة عمل']]},
- {group:'Unit 02 • The Power of Machines',items:[['adopt','يتبنّى / يعتمد'],['artifact','قطعة أثرية / شيء مصنوع'],['infrastructure','البنية التحتية'],['automation','الأتمتة / التشغيل الآلي'],['troubleshoot','يكتشف العطل ويحلّه'],['device','جهاز'],['technician','فني'],['sophisticated','متطور ومعقد'],['renewable','متجدد'],['revolutionize','يُحدث ثورة / يغيّر جذريًا'],['efficiency','الكفاءة'],['distraction','مُشتّت']]},
- {group:'Unit 03 • Protect Nature, Protect Future',items:[['drought','جفاف'],['emissions','انبعاثات'],['marginalized','مهمّش'],['extreme weather','طقس قاسٍ / متطرف'],['meteorologist','خبير أرصاد جوية'],['forecast','توقعات الطقس'],['heat wave','موجة حر'],['scorching','شديد الحرارة / حارق'],['equity','إنصاف / عدالة'],['activism','نشاط من أجل قضية'],['mitigate','يخفف / يحدّ من'],['renewable','متجدد']]},
- {group:'Unit 04 • Marine Life',items:[['bleach','يُبيّض / يجعل الشيء باهتًا'],['erosion','تآكل'],['fragile','هش / سهل الكسر'],['hazardous','خطير'],['ecosystem','نظام بيئي'],['non-invasive','غير مُضر / لا ينتشر بشكل ضار'],['eco-friendly','صديق للبيئة'],['protection','حماية'],['coral reefs','الشعاب المرجانية'],['species','نوع / فصيلة'],['endangered','مهدد بالانقراض'],['thrive','يزدهر / ينمو بنجاح']]},
- {group:'Unit 05 • From Muscles to Mindset',items:[['workplace','مكان العمل'],['impact','تأثير'],['human skills','مهارات التعامل مع الآخرين'],['causative','صيغة السببية'],['have something done','يجعل شخصًا آخر ينفذ له شيئًا'],['get something done','يرتب إنجاز شيء بواسطة شخص آخر'],['future workforce','القوى العاملة المستقبلية'],['soft skills','المهارات الشخصية والاجتماعية']]},
- {group:'Unit 06 • Let’s Hang Out!',items:[['socializing','التواصل الاجتماعي / قضاء الوقت مع الآخرين'],['misfortune','سوء الحظ'],['benefit','فائدة / ميزة'],['review','مراجعة / تقييم'],['invitation','دعوة'],['respond','يرد / يستجيب'],['synonym','مرادف'],['antonym','مضاد']]}
-];
-function seedSyllabusVocab2027(){
- if(localStorage.getItem('elAbbadyFunny_vocab2027_seed_v1')) return 0;
- let added=0;
- for(const unit of syllabusVocab2027){for(const [en,ar] of unit.items){const exists=words.some(w=>String(w.en||'').trim().toLowerCase()===en.toLowerCase()&&(w.group||'عام')===unit.group);if(!exists){words.push({en,ar,group:unit.group,status:'new',reviews:0,source:'ElABBADY English Revision 2027'});added++;}}if(!groupOrder.includes(unit.group))groupOrder.push(unit.group);}
- localStorage.setItem('elAbbadyFunny_vocab2027_seed_v1','1');return added;
-}
+/* المنهج ينتظر ملخص المدرّس؛ لا نزرع كلمات افتراضية أو غير معتمدة. */
+const syllabusVocab2027=[];
+function seedSyllabusVocab2027(){return 0;}
 function renderSyllabusVocab(){
- const host=document.getElementById('syllabusVocabList');if(!host)return;const q=(document.getElementById('syllabusSearch')?.value||'').trim().toLowerCase();
- const total=syllabusVocab2027.reduce((n,u)=>n+u.items.length,0),added=syllabusVocab2027.reduce((n,u)=>n+u.items.filter(([en])=>words.some(w=>w.en.toLowerCase()===en.toLowerCase()&&(w.group||'عام')===u.group)).length,0);
- document.getElementById('syllabusTotal').textContent=total;document.getElementById('syllabusAdded').textContent=added;
- host.innerHTML=syllabusVocab2027.map((u,ui)=>{const rows=u.items.filter(([en,ar])=>!q||en.toLowerCase().includes(q)||ar.toLowerCase().includes(q));if(!rows.length)return '';return `<section class="unit-vocab"><h3>${u.group}</h3><div class="unit-sub">${rows.length} كلمة ظاهرة من ${u.items.length}</div>${rows.map(([en,ar])=>`<div class="vocab-row"><span class="en">${gEsc(en)}</span><span class="ar">${gEsc(ar)}</span><button class="small-btn primary" onclick="speak(${JSON.stringify(en)})">🔊 اسمع</button></div>`).join('')}<button class="btn btn3" style="margin-top:12px;width:100%" onclick="playSyllabusUnit(${ui})">🎯 امتحن على الوحدة دي</button></section>`;}).join('')||'<div class="card">مفيش كلمات مطابقة للبحث.</div>';
+ const host=document.getElementById('syllabusVocabList');if(!host)return;
+ const total=document.getElementById('syllabusTotal'),added=document.getElementById('syllabusAdded');
+ if(total)total.textContent='0';if(added)added.textContent='0';
+ host.innerHTML='<section class="card" style="text-align:center;padding:28px"><div style="font-size:34px">📘</div><h3>ملخص الكلمات لسه ما وصلش</h3><p>القسم جاهز لاستقبال الوحدات والكلمات والمعاني بعد إرسال الملخص واعتماده. مش هنضيف كلمات تخمينية.</p><span class="pill">CONTENT PENDING</span></section>';
 }
-function playSyllabusUnit(i){const u=syllabusVocab2027[i];if(!u)return;gCustomPool=words.filter(w=>(w.group||'عام')===u.group);if(!gCustomPool.length)return alert('الوحدة دي لسه مفيهاش كلمات في المكتبة.');currentPlayGroup=u.group;gCustomPool=null;show('play');startGame('mixed');}
-
 words.forEach(w=>delete w.pron);
 history.forEach(h=>delete h.pron);
 localStorage.removeItem('abdoPronCache');
 localStorage.removeItem('abdoPronCacheV2');
-const seededSyllabusCount=seedSyllabusVocab2027();
+/* لا توجد كلمات منهج افتراضية. */
 updateHome(); renderReview(); renderHistory(); refreshPlayGroups(); save();
 
 /* ===================== V12: ألعاب جديدة ===================== */
