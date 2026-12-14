@@ -1,6 +1,6 @@
 import {useMemo,useState} from 'react';
 import {BookOpen,Target,ClipboardCheck,Lightbulb,PlayCircle,FileText,Headphones,PenLine,MessageCircle,RefreshCw,CheckCircle2,ChevronDown,ChevronUp,GraduationCap,Users,BarChart3,CalendarDays,Sparkles} from 'lucide-react';
-type Role='admin'|'teacher'|'student'|'parent';
+type Role='admin'|'teacher'|'student'|'parent'|'guest';
 type Props={role:Role};
 const stages=[
  {title:'تهيئة وفهم الهدف',time:'5 دقائق',desc:'ابدأ بسؤال قصير أو موقف واقعي، ثم اعرض ناتج التعلم المطلوب من الدرس.',tasks:['أعرف أنا هتعلم إيه','أراجع معلومة مرتبطة بالدرس'],icon:Target},
