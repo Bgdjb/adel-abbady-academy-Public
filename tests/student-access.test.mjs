@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const migration = readFileSync(new URL('../supabase/migrations/20261214190000_restrict_student_courses_and_enrollment_by_grade.sql', import.meta.url), 'utf8');
+const assignmentPolicies = readFileSync(new URL('../supabase/migrations/20261208215831_tighten_student_grade_and_assignment_access.sql', import.meta.url), 'utf8');
 
 test('student course loading maps the selected grade to the course school year', () => {
   assert.match(app, /schoolYearForStudentGrade/);
@@ -13,7 +14,7 @@ test('student course loading maps the selected grade to the course school year',
 
 test('student assignments are loaded through enrollment-scoped RLS', () => {
   assert.match(app, /from\('assignments'\)\.select\('\*'\)\.eq\('published',true\)/);
-  assert.match(migration, /assignments_read_enrolled_or_staff/);
+  assert.match(assignmentPolicies, /assignments_read_enrolled_or_staff/);
 });
 
 test('database restricts student course reads and self-enrollment to the matching grade', () => {
