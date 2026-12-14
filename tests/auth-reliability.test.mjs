@@ -42,11 +42,11 @@ test('duplicate email responses are identified instead of shown as successful ne
   assert.match(app, /لم ننشئ حسابًا مكررًا/);
 });
 
-test('unconfirmed signup explains the saved account and delays resend attempts', () => {
-  assert.match(app, /setResendCooldown\(1800\)/);
-  assert.match(app, /Date\.now\(\)\+1800000/);
-  assert.match(app, /حسابك محفوظ بالفعل/);
-  assert.match(app, /هترجع للأكاديمية وتقدر تسجّل الدخول/);
+test('phone signup explains when Supabase requires SMS confirmation', () => {
+  assert.match(app, /signUp\(\{phone:normalizedPhone!,password/);
+  assert.match(app, /تأكيد رقم الهاتف برسالة SMS/);
+  assert.match(app, /إيقاف Phone Confirmation/);
+  assert.doesNotMatch(app, /<label>البريد الإلكتروني/);
 });
 
 test('successful login clears the confirmation resend cooldown', () => {
@@ -54,15 +54,9 @@ test('successful login clears the confirmation resend cooldown', () => {
   assert.match(app, /sessionStorage\.removeItem\('adel-auth-resend-after'\)/);
 });
 
-test('email provider rate limits do not encourage duplicate signup attempts', () => {
-  assert.match(app, /over_email_send_rate_limit/);
-  assert.match(app, /لا تعِد إنشاءه ولا تطلب رسائل متكررة/);
-  assert.match(app, /adel-auth-resend-after/);
-  assert.match(app, /resendCooldown>0/);
-  assert.match(app, /إعداد SMTP مخصص/);
+test('phone login uses the normalized Egyptian phone number and password', () => {
+  assert.match(app, /signInWithPassword\(normalizedPhone\?\{phone:normalizedPhone,password\}/);
+  assert.match(app, /normalizeEgyptianMobile\(mode==='signup'\?phone:email\)/);
+  assert.match(app, /تسجيل الهاتف غير مفعّل في إعدادات Supabase/);
 });
 
-test('resend requests are blocked during the client-side safety cooldown', () => {
-  assert.match(app, /if\(resendCooldown>0\)\{setError/);
-  assert.match(app, /setResendCooldown\(1800\)/);
-});
