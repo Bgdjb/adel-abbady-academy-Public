@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القاموس الإنجليزي العربي | ADEL ABBADY</title>
+<meta name="description" content="قاموس إنجليزي عربي مجاني يضم أكثر من 87 ألف مدخل، مع بحث سريع وحفظ الكلمات للمراجعة.">
+<link rel="canonical" href="https://bgdjb.github.io/adel-abbady-academy-Public/dictionary/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071426;color:#eaf2fa;font-family:Tahoma,Arial,sans-serif;line-height:1.8}.wrap{width:min(900px,92%);margin:auto}.top{padding:18px 0;border-bottom:1px solid #29445a}.top a{color:#a9e8d7;text-decoration:none;font-weight:bold}.hero{padding:35px 0 20px}h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.muted{color:#b5c6d6}.panel{background:#102238;border:1px solid #29445a;border-radius:18px;padding:20px;margin:18px 0}.search{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:180px;padding:15px;border-radius:12px;border:1px solid #557187;background:#071426;color:white;font-size:17px}button{padding:13px 20px;border:0;border-radius:12px;background:#0d796e;color:white;font-weight:bold;font-size:16px;cursor:pointer}.result{border-top:1px solid #29445a;padding:14px 0}.word{font-size:21px;font-weight:bold;color:#a9e8d7;direction:ltr;text-align:left}.meaning{font-size:18px}.status{color:#f0d28a}.small{font-size:13px;color:#9fb2c3}a:focus,button:focus,input:focus{outline:3px solid #f0c76b;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../">ADEL ABBADY ENGLISH ACADEMY</a> · <a href="../learn/">المكتبة التعليمية</a></div></header>
+<main class="wrap">
+<section class="hero"><h1>📚 القاموس الإنجليزي–العربي</h1><p class="muted">ابحث عن الكلمة الإنجليزية واعرف معناها بالعربي. القاموس يحتوي على 87,424 مدخلًا، ويمكنك استخدامه أيضًا داخل ألعاب EL ABBADY FUNNY.</p></section>
+<section class="panel">
+<div class="search"><input id="term" type="search" autocomplete="off" placeholder="اكتب كلمة بالإنجليزية..." aria-label="ابحث في القاموس"><button id="search">ابحث</button></div>
+<p id="status" class="status" role="status">جاري تحميل القاموس لأول مرة...</p>
+<div id="results" aria-live="polite"></div>
+</section>
+<p class="small">المصدر: FreeDict English–Arabic 0.6.3. قد تختلف صياغة بعض الترجمات حسب السياق؛ راجع الكلمة داخل جملة للتأكد من المعنى المقصود.</p>
+</main>
+<script>
+(()=> {
+const status=document.getElementById('status'),term=document.getElementById('term'),results=document.getElementById('results'),button=document.getElementById('search');
+let entries=[],map=new Map();
+function plain(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');return (doc.body.textContent||'').replace(/\\s+/g,' ').trim();}
+async function init(){try{const r=await fetch('../funny/dictionary-data.json',{cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);entries=await r.json();if(!Array.isArray(entries)||entries.length<87000)throw Error('الملف غير مكتمل');for(const x of entries){if(x&&x[0])map.set(String(x[0]).toLowerCase(),x)}status.textContent='القاموس جاهز: '+map.size.toLocaleString('en-US')+' مدخلًا.';}catch(e){status.textContent='تعذر تحميل القاموس الآن. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.';}}
+function search(){const q=term.value.trim().toLowerCase();results.replaceChildren();if(!q)return;let found=[];if(map.has(q))found.push(map.get(q));else{for(const [w,x] of map){if(w.startsWith(q)){found.push(x);if(found.length>=25)break;}}if(!found.length){for(const [w,x] of map){if(w.includes(q)){found.push(x);if(found.length>=25)break;}}}}if(!found.length){status.textContent='لم نعثر على الكلمة. جرّب كتابة جزء آخر منها.';return;}status.textContent='نتائج البحث: '+found.length;for(const x of found){const row=document.createElement('article');row.className='result';const w=document.createElement('div');w.className='word';w.textContent=x[0];const m=document.createElement('div');m.className='meaning';m.textContent=plain(x[1])||'لا توجد ترجمة نصية';row.append(w,m);results.append(row);}}
+button.addEventListener('click',search);term.addEventListener('keydown',e=>{if(e.key==='Enter')search()});init();
+})();
+</script>
+</body></html>
