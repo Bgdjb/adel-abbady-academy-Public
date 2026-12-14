@@ -301,7 +301,7 @@ button.btn,input,textarea,select{font-size:14px}
 </div>
 </div>
 <div id="grammar" class="page"><div class="card grammar-hero"><h2>🧠 أكاديمية الجرامر</h2><p>شرح عربي واضح وأمثلة إنجليزية وخرائط بصرية وتدريبات سريعة. المحتوى تأسيسي وإثرائي، ولا يُنسب لوحدة رسمية إلا بعد مطابقته بكتاب الوزارة.</p><select id="grammarGrade" onchange="renderGrammar()"><option value="all">كل المستويات</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select><input id="grammarSearch" placeholder="ابحث عن قاعدة..." oninput="renderGrammar()"></div><div id="grammarLessons"></div></div>
-<div id="dictionary" class="page"><div class="card dictionary-hero"><h2>📕 القاموس الذكي</h2><p>ابحث عن معنى الكلمة، اسمع نطقها، وشاهد تعريفًا إنجليزيًا وأمثلة عند توفرها. الكلمات التي تبحث عنها تُحفظ على جهازك.</p><input id="dictSearchInput" placeholder="اكتب كلمة إنجليزية..." onkeydown="if(event.key==='Enter')lookupDictionary()"><button class="btn btn2" onclick="lookupDictionary()">🔎 ابحث</button><div class="dictionary-import"><button class="btn btn3" id="dictLoadFullBtn" onclick="loadFullDictionary(true)">📚 تحميل القاموس الكامل (87,424 كلمة)</button><div id="dictFullStatus" class="hint">سيتم حفظ القاموس على جهازك ليعمل دون اتصال بعد التحميل الأول.</div><input id="dictArchiveFile" type="file" accept=".tar.xz,.txz" hidden onchange="importFullDictionaryFile(event)"></div><div id="dictResult">ابدأ بكلمة مثل environment أو achievement.</div></div><div class="card"><h3>قاموسك المحفوظ</h3><div id="dictSaved"></div></div><div class="card"><p>التعريفات والنطق من Free Dictionary API، والترجمة العربية من خدمة ترجمة عبر الإنترنت عند توفر الاتصال.</p><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">مصدر التعريفات والنطق</a><p>لتحميل قاموس إنجليزي–عربي مستقل للاستخدام دون اتصال: <a href="https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz" target="_blank" rel="noopener">FreeDict English–Arabic (87,424 مدخلًا)</a>. النسخة الكاملة تُحمّل مرة واحدة وتُحفظ على جهازك للبحث دون اتصال. المصدر: FreeDict English–Arabic 0.6.3، عدد 87,424 مدخلًا، بترخيص GPL-2.0-or-later. <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">نص الترخيص</a>.</p></div></div><div id="settings" class="page">
+<div id="dictionary" class="page"><div class="card dictionary-hero"><h2>📕 القاموس الذكي</h2><p>ابحث عن معنى الكلمة، اسمع نطقها، وشاهد تعريفًا إنجليزيًا وأمثلة عند توفرها. الكلمات التي تبحث عنها تُحفظ على جهازك.</p><input id="dictSearchInput" placeholder="اكتب كلمة إنجليزية..." onkeydown="if(event.key==='Enter')lookupDictionary()"><button class="btn btn2" onclick="lookupDictionary()">🔎 ابحث</button><div class="dictionary-import"><button class="btn btn3" id="dictLoadFullBtn" onclick="loadFullDictionary(false)">📚 تحميل / تجهيز القاموس الكامل (87,424 كلمة)</button> <button class="btn" type="button" onclick="document.getElementById('dictArchiveFile').click()">📂 اختيار ملف القاموس</button><div id="dictFullStatus" class="hint" role="status" aria-live="polite">سيبدأ تجهيز القاموس تلقائيًا عند فتح الصفحة، وسيُحفظ على هذا الجهاز بعد نجاح الاستيراد.</div><input id="dictArchiveFile" type="file" accept=".tar.xz,.txz" hidden onchange="importFullDictionaryFile(event)"></div><div id="dictResult">ابدأ بكلمة مثل environment أو achievement.</div></div><div class="card"><h3>قاموسك المحفوظ</h3><div id="dictSaved"></div></div><div class="card"><p>التعريفات والنطق من Free Dictionary API، والترجمة العربية من خدمة ترجمة عبر الإنترنت عند توفر الاتصال.</p><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">مصدر التعريفات والنطق</a><p>لتحميل قاموس إنجليزي–عربي مستقل للاستخدام دون اتصال: <a href="https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.stardict.tar.xz" target="_blank" rel="noopener">FreeDict English–Arabic (87,424 مدخلًا)</a>. النسخة الكاملة تُحمّل مرة واحدة وتُحفظ على جهازك للبحث دون اتصال. المصدر: FreeDict English–Arabic 0.6.3، عدد 87,424 مدخلًا، بترخيص GPL-2.0-or-later. <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">نص الترخيص</a>.</p></div></div><div id="settings" class="page">
 <div class="card"><h2>نسخ احتياطي</h2>
 <button class="btn" onclick="exportJSON()" style="width:100%">تصدير نسخة JSON ⬇</button>
 <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" style="margin-top:10px">
@@ -1451,7 +1451,7 @@ async function processFullDictArchive(buffer){
  fullDictStatus('⏳ قراءة الكلمات والمعاني العربية...');
  const [idxBytes,dictBytes]=await Promise.all([gzipBytes(files['eng-ara.idx.gz']),gzipBytes(files['eng-ara.dict.dz'])]);
  const entries=parseStarDictIndex(idxBytes,dictBytes);
- if(entries.length<80000)throw new Error('عدد المدخلات المستخرج أقل من المتوقع؛ لم يتم حفظ القاموس.');
+ if(entries.length<87000)throw new Error('عدد المدخلات المستخرج ('+entries.length.toLocaleString('en-US')+') أقل من المتوقع؛ لم يتم حفظ القاموس.');
  await saveFullDictCache(entries);makeFullDictMap(entries);
  fullDictStatus('✅ تم تجهيز '+fullDictionaryCount.toLocaleString('en-US')+' مدخلًا. القاموس محفوظ على هذا الجهاز ويعمل دون اتصال.');
  return fullDictionaryCount;
@@ -1470,8 +1470,7 @@ async function loadFullDictionary(force){
    if(!response.ok)throw new Error('تعذر تنزيل ملف القاموس ('+response.status+').');
    return await processFullDictArchive(await response.arrayBuffer());
   }catch(err){
-   fullDictStatus('لم يكتمل التنزيل التلقائي: '+(err.message||'خطأ اتصال')+' يمكنك اختيار ملف StarDict من جهازك.');
-   const input=document.getElementById('dictArchiveFile');if(input)input.click();
+   fullDictStatus('تعذر تجهيز القاموس تلقائيًا: '+(err.message||'خطأ اتصال')+'. اضغط «اختيار ملف القاموس» وحدد ملف FreeDict الذي نزلته.');
    return 0;
   }finally{fullDictionaryPromise=null;}
  })();
@@ -1484,7 +1483,7 @@ async function importFullDictionaryFile(event){
  event.target.value='';
 }
 async function findInFullDictionary(term){
- if(!fullDictionaryMap){const cached=await readFullDictCache().catch(()=>null);if(cached)makeFullDictMap(cached);}
+ if(!fullDictionaryMap){const cached=await readFullDictCache().catch(()=>null);if(cached&&cached.length>=87000)makeFullDictMap(cached);}
  if(!fullDictionaryMap)return null;
  const hit=fullDictionaryMap.get(term.toLocaleLowerCase('en'));if(!hit)return null;
  const ar=plainArabicFromHtml(hit.html);
@@ -1496,6 +1495,8 @@ async function lookupDictionary(){
  const host=document.getElementById('dictResult');if(!term)return;
  host.innerHTML='⏳ جاري البحث...';
  const key=term.toLowerCase();
+ if(fullDictionaryPromise)await fullDictionaryPromise;
+ else if(!fullDictionaryMap)await loadFullDictionary(false);
  let entry=await findInFullDictionary(term);
  if(!entry)entry=dictCache[key]&&typeof dictCache[key]==='object'?dictCache[key]:null;
  if(!entry){
