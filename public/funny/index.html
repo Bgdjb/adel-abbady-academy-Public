@@ -711,7 +711,7 @@ async function searchDictionaryForExam(){
  if(!fullDictionaryMap)await loadFullDictionary(false);
  if(!fullDictionaryMap){host.innerHTML='<p>القاموس الكامل لم يتم تحميله بعد. حاول مرة أخرى.</p>';return;}
  const found=[];
- for(const hit of fullDictionaryMap.values()){const ar=plainArabicFromHtml(hit.html);if(hit.word.toLocaleLowerCase('en').includes(term)||ar.toLocaleLowerCase('ar').includes(term)){found.push({en:hit.word,ar,group:'القاموس المحدد',source:'freedict-eng-ara-0.6.3',status:'new',reviews:0});if(found.length>=80)break;}}
+ for(const hit of fullDictionaryMap.values()){const html=String(hit.html||'');if(hit.word.toLocaleLowerCase('en').includes(term)||html.toLocaleLowerCase('ar').includes(term)){const ar=plainArabicFromHtml(html);found.push({en:hit.word,ar,group:'القاموس المحدد',source:'freedict-eng-ara-0.6.3',status:'new',reviews:0});if(found.length>=80)break;}}
  host.innerHTML=found.length?found.map(w=>{const key=w.en.toLocaleLowerCase('en'),checked=selectedDictionaryExamWords.has(key);return '<label style="display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #e8edf3"><input type="checkbox" '+(checked?'checked':'')+' data-key="'+gEsc(key)+'" data-word="'+gEsc(w.en)+'" data-ar="'+gEsc(w.ar)+'" onchange="toggleDictionaryExamWord(this.dataset.key,this.dataset.word,this.dataset.ar,this.checked)"><span style="direction:ltr;text-align:left;flex:1"><b>'+gEsc(w.en)+'</b><small style="display:block;direction:rtl;text-align:right">'+gEsc(w.ar)+'</small></span><button type="button" class="small-btn" data-word="'+gEsc(w.en)+'" onclick="speak(this.dataset.word)">🔊</button></label>';}).join(''):'<p>مفيش نتائج مطابقة في القاموس.</p>';
  renderDictionaryExamCount();
 }
