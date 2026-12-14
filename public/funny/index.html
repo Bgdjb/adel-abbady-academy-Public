@@ -458,11 +458,11 @@ if(/[a-zA-Z]/.test(l) && !/[\u0600-\u06FF]/.test(l)) enList.push(l);
 else if(/[\u0600-\u06FF]/.test(l) && !/[a-zA-Z]/.test(l)) arList.push(l);
 else if(/[a-zA-Z]/.test(l) && /[\u0600-\u06FF]/.test(l)){
 let en=extractEnFull(l), ar=extractArFull(l);
-if(en&&ar) review.push({en:en, ar:ar, group:g, status:'new', reviews:0});
+if(en&&ar) review.push({en:en, ar:ar, group:g, grade:selectedGrade, term:selectedTerm, status:'new', reviews:0});
 }
 });
 for(let i=0;i<Math.max(enList.length, arList.length);i++){
-if(enList[i] && arList[i]) review.push({en:cleanEnStrong(enList[i]), ar:cleanAr(arList[i]), group:g, status:'new', reviews:0});
+if(enList[i] && arList[i]) review.push({en:cleanEnStrong(enList[i]), ar:cleanAr(arList[i]), group:g, grade:selectedGrade, term:selectedTerm, status:'new', reviews:0});
 }
 }
 renderReview();
