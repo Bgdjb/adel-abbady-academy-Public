@@ -1887,3 +1887,19 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 @media(max-width:760px){.academy-comic-showcase .academy-gallery-grid{grid-template-columns:1fr 1fr}.academy-comic-showcase .academy-gallery-wide{grid-column:1/-1;min-height:230px}.academy-comic-showcase .academy-gallery-wide img{min-height:230px}}
 @media(max-width:460px){.academy-comic-showcase{padding:14px}.academy-comic-showcase .academy-gallery-grid{gap:9px}.academy-comic-showcase .academy-gallery-card,.academy-comic-showcase .academy-gallery-card img{min-height:175px}.academy-comic-showcase .academy-gallery-wide,.academy-comic-showcase .academy-gallery-wide img{min-height:220px}.academy-comic-showcase .academy-gallery-card>div:last-child{padding:12px}.academy-comic-showcase .academy-gallery-card b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.academy-comic-showcase .academy-gallery-card,.academy-comic-showcase .academy-gallery-card img,.academy-comic-gallery .academy-comic-panels article{transition:none}}
+
+
+/* Expanded original comic artwork gallery */
+.academy-comic-world{margin-block:26px}
+.academy-comic-world .academy-gallery-heading{max-width:760px;margin-inline:auto;text-align:center}
+.academy-comic-world .academy-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.academy-comic-world .academy-gallery-card{min-height:230px;background:#081426}
+.academy-comic-world .academy-gallery-card img{object-fit:cover;object-position:center;opacity:1;padding:0}
+.academy-comic-world .academy-gallery-wide{grid-column:span 2;grid-row:span 1;min-height:300px}
+.academy-comic-world .academy-gallery-wide img{min-height:300px}
+.academy-comic-world .academy-gallery-card:not(.academy-gallery-wide) img{min-height:230px}
+.academy-comic-world .academy-gallery-card>div:last-child{background:linear-gradient(transparent,rgba(3,9,19,.96));padding:18px}
+.academy-comic-world .academy-gallery-card b{color:#ffdf91;font-size:18px}
+.academy-comic-world .academy-gallery-card small{font-size:13px}
+@media(max-width:760px){.academy-comic-world .academy-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-comic-world .academy-gallery-wide{grid-column:1/-1;min-height:250px}.academy-comic-world .academy-gallery-wide img{min-height:250px}}
+@media(max-width:420px){.academy-comic-world .academy-gallery-grid{gap:9px}.academy-comic-world .academy-gallery-card,.academy-comic-world .academy-gallery-card img,.academy-comic-world .academy-gallery-card:not(.academy-gallery-wide) img{min-height:190px}.academy-comic-world .academy-gallery-wide,.academy-comic-world .academy-gallery-wide img{min-height:220px}.academy-comic-world .academy-gallery-card>div:last-child{padding:12px}.academy-comic-world .academy-gallery-card b{font-size:15px}}
