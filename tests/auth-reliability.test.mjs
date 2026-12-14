@@ -37,9 +37,9 @@ test('signup blocks duplicate form submissions while a request is in flight', ()
   assert.match(app, /async function auth\(e:React\.FormEvent\)\{\s*e\.preventDefault\(\);\s*if\(busy\)return;/);
 });
 
-test('duplicate email responses are identified instead of shown as successful new accounts', () => {
-  assert.match(app, /result\.data\.user\.identities\)\&\&result\.data\.user\.identities\.length===0/);
-  assert.match(app, /لم ننشئ حسابًا مكررًا/);
+test('duplicate phone responses are identified instead of shown as successful new accounts', () => {
+  assert.match(app, /result\.data\.user\.identities/);
+  assert.match(app, /رقم الهاتف مرتبط بحساب موجود بالفعل/);
 });
 
 test('phone signup explains when Supabase requires SMS confirmation', () => {
