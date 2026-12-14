@@ -76,6 +76,24 @@ button.btn{background:var(--navy2)}button.btn2{background:var(--gold);color:#1a2
 @media(max-width:700px){.vocab-row{grid-template-columns:1fr 1fr}.vocab-row button{grid-column:1/-1}}
 @media(max-width:700px){.mobile-nav{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:7px 2px}.mobile-nav button{font-size:17px;padding:7px 0;min-width:0}.main{padding:12px 10px 88px}.card{padding:15px}.grid{gap:8px}.stat{padding:11px 7px}.stat b{font-size:23px}.top-mobile{position:sticky;top:6px;z-index:8}}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #18b6ad66;outline-offset:2px}.main{min-width:0}.card{overflow-wrap:anywhere}.quiz-opt{line-height:1.5}
 
+/* Curriculum word bank and game hub refresh */
+.curriculum-hero{background:linear-gradient(130deg,#10243b,#146c70);color:#fff;border:0}
+.curriculum-hero .eyebrow{color:#f5d77b}.curriculum-hero p{color:#e5f3f2}
+.curriculum-hero .stat{background:#ffffff16;color:#fff;border:1px solid #ffffff25}
+.curriculum-hero .stat b{color:#f6d77a}
+.curriculum-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.curriculum-filters label{font-weight:700;font-size:13px}
+.grade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.grade-tile{border:1px solid #dce7e8;border-radius:17px;padding:16px 10px;background:linear-gradient(145deg,#fff,#f0f7f7);color:#172b46;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:0 7px 18px #102a3a0b;transition:transform .18s,border-color .18s}
+.grade-tile:hover{transform:translateY(-3px);border-color:#18b6ad}
+.grade-tile span{font-size:27px}.grade-tile b{font-size:14px}.grade-tile small{font-size:10px;letter-spacing:1px;color:#087f83;font-weight:800}
+.curriculum-empty{text-align:center;padding:30px 18px;background:linear-gradient(140deg,#fff,#eef8f7)}
+.empty-icon{font-size:38px}.curriculum-word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.curriculum-word{border:1px solid #e1ebeb;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:5px;background:#fbfdfd}
+.curriculum-word b{direction:ltr;text-align:left;color:#087f83;font-size:16px}
+.curriculum-word span{font-size:13px}.curriculum-word small{color:#71808d}
+.curriculum-word button{align-self:flex-start}
+@media(max-width:700px){.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade-tile{padding:13px 7px}.curriculum-filters{grid-template-columns:1fr}.curriculum-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Compact, readable typography across EL ABBADY FUNNY */
 body{font-size:14px;line-height:1.6}
 h1{font-size:clamp(22px,2.2vw,29px);line-height:1.35}
@@ -148,13 +166,30 @@ button.btn,input,textarea,select{font-size:14px}
 <div class="card"><h3>القوايم بتاعتك</h3><div id="recent"></div></div>
 </div>
 <div id="vocab2027" class="page">
-<div class="card"><span class="eyebrow">EL ABBADY • WORD LAB 2027</span><h2>📖 مفردات المنهج — الوحدات الست</h2><p>المكان المخصص لملخص الكلمات الذي سيرسله المدرّس. لم تتم إضافة أي كلمات منهج حتى الآن؛ ستظهر الوحدات هنا بعد اعتماد الملخص.</p><div class="grid"><div class="stat">كلمات معتمدة<b id="syllabusTotal">0</b></div><div class="stat">وحدات جاهزة<b>0</b></div><div class="stat">المضافة للمكتبة<b id="syllabusAdded">0</b></div><div class="stat">الحالة<b style="font-size:15px">بانتظار الملخص</b></div></div><input id="syllabusSearch" placeholder="🔎 البحث سيعمل بعد إضافة الملخص..." oninput="renderSyllabusVocab()" disabled></div>
+<div class="card curriculum-hero"><span class="eyebrow">EL ABBADY • COMPLETE CURRICULUM WORD BANK</span><h2>📚 بنك كلمات المنهج المصري</h2><p>اختار صفك، وبعدها الترم والوحدة. كل كلمة هتكون مرتبطة بمصدرها ومعناها، وتقدر تتدرب عليها أو تضيف كلماتك الخاصة.</p>
+<div class="grid"><div class="stat">كلمات المنهج<b id="syllabusTotal">0</b></div><div class="stat">الصفوف<b>8</b></div><div class="stat">كلماتك المضافة<b id="syllabusAdded">0</b></div><div class="stat">حالة المراجعة<b style="font-size:14px">قيد التجهيز</b></div></div>
+<input id="syllabusSearch" placeholder="🔎 ابحث في كلمات الصف المختار..." oninput="renderSyllabusVocab()">
+<div class="curriculum-filters"><label>الصف الدراسي<select id="curriculumGrade" onchange="renderSyllabusVocab()"><option value="all">كل الصفوف</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select></label>
+<label>الترم<select id="curriculumTerm" onchange="renderSyllabusVocab()"><option value="all">الترمين</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></label></div></div>
+<div class="grade-grid">
+<button class="grade-tile" onclick="chooseGrade('prep1')"><span>📘</span><b>أولى إعدادي</b><small>PREP 1</small></button>
+<button class="grade-tile" onclick="chooseGrade('prep2')"><span>📗</span><b>تانية إعدادي</b><small>PREP 2</small></button>
+<button class="grade-tile" onclick="chooseGrade('prep3')"><span>📙</span><b>تالتة إعدادي</b><small>PREP 3</small></button>
+<button class="grade-tile" onclick="chooseGrade('sec1')"><span>🎓</span><b>أولى ثانوي عام</b><small>SECONDARY 1</small></button>
+<button class="grade-tile" onclick="chooseGrade('sec2')"><span>🏅</span><b>تانية ثانوي عام</b><small>SECONDARY 2</small></button>
+<button class="grade-tile" onclick="chooseGrade('sec3')"><span>🚀</span><b>تالتة ثانوي عام</b><small>SECONDARY 3</small></button>
+<button class="grade-tile" onclick="chooseGrade('bac1')"><span>🌟</span><b>أولى بكالوريا</b><small>BACCALAUREATE 1</small></button>
+<button class="grade-tile" onclick="chooseGrade('bac2')"><span>🏆</span><b>تانية بكالوريا</b><small>BACCALAUREATE 2</small></button>
+</div>
 <div id="syllabusVocabList"></div>
 </div>
 <div id="add" class="page">
 <div class="card"><h2>📷 اقرأ الصورة وحولها لكلمات</h2><p>اكتب اسم القايمة الاول - ده اجباري - وبعدين ارفع الصورة. لو الصورة صغيرة هنبعتها زي ما هي من غير ضغط عشان مفيش كلمة تقع.</p>
-<label style="font-weight:bold">اسم القايمة <span class="required">*</span> - مثال: Unit Three Part Two</label>
-<input id="groupName" placeholder="اكتب هنا: Unit Three Part Two - اجباري قبل الحفظ">
+<label style="font-weight:bold">الصف الدراسي</label>
+<select id="wordGrade"><option value="">كلمات عامة / غير محددة</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select>
+<label style="font-weight:bold">الترم</label><select id="wordTerm"><option value="">غير محدد</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
+<label style="font-weight:bold">اسم الوحدة / القايمة <span class="required">*</span></label>
+<input id="groupName" placeholder="مثال: Unit 1 - Life in a Digital World">
 <label class="upload-zone">📷 اضغط هنا واختار صورة الكلمات
 <input type="file" id="imgInput" accept="image/*" onchange="previewImage(event)">
 </label>
@@ -402,6 +437,7 @@ return g;
 }
 function parseBulk(){
 let g=getGroupName(); if(!g) return;
+const selectedGrade=document.getElementById('wordGrade')?.value||''; const selectedTerm=document.getElementById('wordTerm')?.value||'';
 let raw=document.getElementById('bulk').value.trim();
 review=[];
 if(!raw) return alert('اكتب كلمات الاول او ارفع صورة');
@@ -413,7 +449,7 @@ let idx=l.indexOf('|');
 let left=l.slice(0,idx).trim(), right=l.slice(idx+1).trim();
 let en=/[a-zA-Z]/.test(left)?cleanEnStrong(left):cleanEnStrong(right);
 let ar=/[\u0600-\u06FF]/.test(right)?cleanAr(right):cleanAr(left);
-if(en&&ar) review.push({en:en, ar:ar, group:g, status:'new', reviews:0});
+if(en&&ar) review.push({en:en, ar:ar, group:g, grade:selectedGrade, term:selectedTerm, status:'new', reviews:0});
 });
 } else {
 let enList=[], arList=[];
@@ -434,7 +470,7 @@ alert('تمام ✅ فهمت '+review.length+' كلمة في قايمة: '+g);
 }
 function addOneRow(){
 let g=document.getElementById('groupName').value.trim()||'عام';
-review.push({en:'',ar:'',group:g,status:'new',reviews:0});renderReview();}
+review.push({en:'',ar:'',group:g,grade:document.getElementById('wordGrade')?.value||'',term:document.getElementById('wordTerm')?.value||'',status:'new',reviews:0});renderReview();}
 function renderReview(){
 let g=document.getElementById('groupName').value.trim()||'لسه مكتبتش اسم القايمة';
 document.getElementById('reviewGroupName').innerText=g;
@@ -446,7 +482,7 @@ function saveReview(){
 let g=getGroupName(); if(!g) return;
 let ok=review.filter(w=>w.en&&w.ar);
 if(!ok.length)return alert('اكتب كلمة واحدة على الاقل او ارفع صورة الاول');
-ok.forEach(w=>{ w.group=g; delete w.pron; });
+ok.forEach(w=>{ w.group=g; w.grade=document.getElementById('wordGrade')?.value||w.grade||''; w.term=document.getElementById('wordTerm')?.value||w.term||''; delete w.pron; });
 if(!groupOrder.includes(g)) groupOrder.unshift(g);
 words=[...ok,...words]; review=[]; renderReview(); document.getElementById('bulk').value='';
 document.getElementById('addOCRBtn').style.display='none';
@@ -591,7 +627,7 @@ let en=prompt('اكتب الكلمة الانجليزي اللي وقعت، زي
 let ar=prompt('اكتب معناها بالعربي، زي يُنْكِرْ، او سيبه فاضي وهنترجمها من القاموس:', '');
 if(!ar) ar=await translateWord(en.trim());
 if(!ar) return alert('مقدرناش نترجمها، اكتب معناها يدوي');
-words.unshift({en:en.trim(), ar:ar.trim(), group:g, status:'new', reviews:0});
+words.unshift({en:en.trim(), ar:ar.trim(), group:g, grade:document.getElementById('wordGrade')?.value||'', term:document.getElementById('wordTerm')?.value||'', status:'new', reviews:0});
 selectedIdx.clear();
 save(); renderLibrary(); alert('اتضافت لقايمة '+g+' ✅');
 }
@@ -816,7 +852,7 @@ if(!currentPron.en) return alert('اكتب كلمة الاول');
 let g=prompt('هتضيفها في انهي قايمة؟ اكتب اسم القايمة:', document.getElementById('groupName').value||'عام');
 if(!g) return;
 if(currentPron.ar.includes('جاري')||currentPron.ar.includes('تأكد')){ let tr=prompt('اكتب ترجمتها بالعربي:', ''); if(tr) currentPron.ar=tr; else return; }
-words.unshift({en:currentPron.en, ar:currentPron.ar, group:g, status:'new', reviews:0});
+words.unshift({en:currentPron.en, ar:currentPron.ar, group:g, grade:document.getElementById('wordGrade')?.value||'', term:document.getElementById('wordTerm')?.value||'', status:'new', reviews:0});
 selectedIdx.clear();
 if(!groupOrder.includes(g)) groupOrder.unshift(g);
 save(); alert('اتضافت لقايمة '+g+' ✅'); renderPronTable();
@@ -833,14 +869,18 @@ return false;
 document.getElementById('typed').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.keyCode===13){ typeEnter(e); } });
 document.getElementById('groupName').addEventListener('input',()=>{ document.getElementById('reviewGroupName').innerText=document.getElementById('groupName').value.trim()||'لسه مكتبتش اسم القايمة'; });
 
-/* المنهج ينتظر ملخص المدرّس؛ لا نزرع كلمات افتراضية أو غير معتمدة. */
-const syllabusVocab2027=[];
-function seedSyllabusVocab2027(){return 0;}
+/* بنك المنهج: لا تُعرض كلمة على أنها رسمية إلا بعد توثيقها من كتاب الصف. */
+const curriculumGrades={prep1:'أولى إعدادي',prep2:'تانية إعدادي',prep3:'تالتة إعدادي',sec1:'أولى ثانوي عام',sec2:'تانية ثانوي عام',sec3:'تالتة ثانوي عام',bac1:'أولى بكالوريا',bac2:'تانية بكالوريا'};
+function chooseGrade(g){const el=document.getElementById('curriculumGrade');if(el)el.value=g;renderSyllabusVocab();}
 function renderSyllabusVocab(){
  const host=document.getElementById('syllabusVocabList');if(!host)return;
+ const g=document.getElementById('curriculumGrade')?.value||'all',t=document.getElementById('curriculumTerm')?.value||'all',q=(document.getElementById('syllabusSearch')?.value||'').trim().toLowerCase();
+ const pool=words.filter(w=>(!g||g==='all'||w.grade===g)&&(!t||t==='all'||w.term===t)&&(String(w.source||'').includes('curriculum')||!!w.grade));
  const total=document.getElementById('syllabusTotal'),added=document.getElementById('syllabusAdded');
- if(total)total.textContent='0';if(added)added.textContent='0';
- host.innerHTML='<section class="card" style="text-align:center;padding:28px"><div style="font-size:34px">📘</div><h3>ملخص الكلمات لسه ما وصلش</h3><p>القسم جاهز لاستقبال الوحدات والكلمات والمعاني بعد إرسال الملخص واعتماده. مش هنضيف كلمات تخمينية.</p><span class="pill">CONTENT PENDING</span></section>';
+ if(total)total.textContent=pool.length;if(added)added.textContent=pool.filter(w=>w.source!=='curriculum-official').length;
+ const shown=pool.filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.toLowerCase().includes(q)||(w.group||'').toLowerCase().includes(q));
+ if(!shown.length){host.innerHTML='<section class="card curriculum-empty"><div class="empty-icon">📖</div><h3>'+(g==='all'?'اختار صفك الدراسي':'مفيش كلمات مضافة للمستوى ده لسه')+'</h3><p>هنا هتظهر كلمات الكتاب مرتبة حسب الصف والترم والوحدة بعد استخراجها ومراجعتها. تقدر تضيف كلماتك من «إضافة كلمات» وهتظهر في المستوى اللي اخترته.</p><button class="btn btn3" onclick="show(\'add\')">＋ أضف كلمات للمستوى</button></section>';return;}
+ host.innerHTML='<section class="card"><h3>'+((g==='all'?'كل الصفوف':curriculumGrades[g])+(t==='all'?'':' • الترم '+t))+' — '+shown.length+' كلمة</h3><div class="curriculum-word-grid">'+shown.map(w=>'<article class="curriculum-word"><b>'+gEsc(w.en)+'</b><span>'+gEsc(w.ar)+'</span><small>'+gEsc(w.group||'قائمة شخصية')+'</small><button class="small-btn primary" onclick="startSingleWord('+words.indexOf(w)+')">🎯 تدرب</button></article>').join('')+'</div></section>';
 }
 words.forEach(w=>delete w.pron);
 history.forEach(h=>delete h.pron);
