@@ -1,11 +1,11 @@
-const CACHE_NAME = 'adel-academy-shell-v12';
+const CACHE_NAME = 'adel-academy-shell-v13';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([appEntry, new URL('./academy-icon.svg', scopeUrl).toString()]))
+      .then((cache) => cache.addAll([appEntry, new URL('./academy-icon.svg', scopeUrl).toString(), new URL('./manifest.webmanifest', scopeUrl).toString()]))
       .then(() => self.skipWaiting())
   );
 });
