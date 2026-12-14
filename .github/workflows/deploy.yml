@@ -35,7 +35,7 @@ jobs:
           entries = []
           pos = 0
           while pos < len(idx):
-              end = idx.find(b"\\0", pos)
+              end = idx.find(b"\0", pos)
               if end < 0 or end + 9 > len(idx):
                   break
               word = idx[pos:end].decode("utf-8")
