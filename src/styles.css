@@ -2215,3 +2215,8 @@ button,input,select,textarea{font:inherit}
 .app[data-theme="light"] .academy-sticker{background:#fffdf8;border-color:#fff;color:#45608b}
 .app[data-theme="dark"] .academy-sticker{background:#172944;color:#eef4ff;border-color:#5a77a6}
 @media(max-width:760px){.academy-sticker{padding:5px 7px 5px 5px;font-size:8px}.academy-sticker img{width:24px;height:24px}.sticker-spark{top:6%;right:3%}.sticker-book{bottom:8%;left:2%}.sticker-medal{top:7%;left:3%}.app[data-theme="light"] .sidebar{box-shadow:8px 0 26px #25466d1a}}
+
+[data-accent="sky"]{--accent:#0284c7;--accent-strong:#0369a1;--accent-soft:#e0f5ff;--accent-border:#a8e3fb}
+[data-accent="coral"]{--accent:#e76f51;--accent-strong:#cc563b;--accent-soft:#fff0e9;--accent-border:#ffc6b5}
+[data-accent="lavender"]{--accent:#8b5cf6;--accent-strong:#7042d5;--accent-soft:#f2edff;--accent-border:#d8c8ff}
+[data-accent="mint"]{--accent:#0d9b83;--accent-strong:#087e6c;--accent-soft:#e5fbf3;--accent-border:#a9ead7}
