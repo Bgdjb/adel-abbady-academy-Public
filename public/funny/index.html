@@ -130,7 +130,7 @@ button.btn,input,textarea,select{font-size:14px}
  table{display:block;max-width:100%;overflow-x:auto}
 }
 
-.grammar-hero{background:linear-gradient(130deg,#172b46,#5541a8);color:white}.grammar-hero p{color:#edf0ff}.grammar-lesson{background:white;border:1px solid #dce7ec;border-radius:16px;padding:16px;margin:12px 0}.grammar-visual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#f1f5ff;border-radius:12px;padding:12px}.grammar-node{background:white;border:1px solid #dce7ec;border-radius:10px;padding:10px;text-align:center}.grammar-node b{display:block;color:#087f83}.grammar-example{direction:ltr;text-align:left;background:#eaf8f6;padding:10px;border-radius:10px}.grammar-quiz button{margin:5px;padding:9px;border:1px solid #ccd;border-radius:9px;background:white}.grammar-feedback{font-weight:bold;min-height:24px}.mobile-nav{grid-template-columns:repeat(9,minmax(0,1fr))}@media(max-width:700px){.mobile-nav button{font-size:14px}}.grammar-lesson details{margin-top:10px}.grammar-lesson summary{cursor:pointer;font-weight:700;color:#5541a8}.grammar-quiz button:disabled{opacity:.7}</style>
+.grammar-hero{background:linear-gradient(130deg,#172b46,#5541a8);color:white}.grammar-hero p{color:#edf0ff}.grammar-lesson{background:white;border:1px solid #dce7ec;border-radius:16px;padding:16px;margin:12px 0}.grammar-visual{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#f1f5ff;border-radius:12px;padding:12px}.grammar-node{background:white;border:1px solid #dce7ec;border-radius:10px;padding:10px;text-align:center}.grammar-node b{display:block;color:#087f83}.grammar-example{direction:ltr;text-align:left;background:#eaf8f6;padding:10px;border-radius:10px}.grammar-quiz button{margin:5px;padding:9px;border:1px solid #ccd;border-radius:9px;background:white}.grammar-feedback{font-weight:bold;min-height:24px}.mobile-nav{grid-template-columns:repeat(9,minmax(0,1fr))}@media(max-width:700px){.mobile-nav button{font-size:14px}}.grammar-lesson details{margin-top:10px}.grammar-lesson summary{cursor:pointer;font-weight:700;color:#5541a8}.grammar-quiz button:disabled{opacity:.7}.dictionary-hero{background:linear-gradient(135deg,#142a46,#0d777b);color:white}.dictionary-hero p{color:#e6f5f5}.dictionary-hero #dictResult{background:#ffffff18;border-radius:12px;padding:14px;margin-top:12px}.dictionary-hero .meaning{font-size:24px;font-weight:800;color:#ffe08a}.dictionary-hero .definition{background:white;color:#25364b;border-radius:10px;padding:10px;margin:8px 0}.dictionary-saved{padding:8px;border-bottom:1px solid #ddd}</style>
 </head>
 <body>
 <div class="app">
@@ -138,7 +138,7 @@ button.btn,input,textarea,select{font-size:14px}
 <div class="brand"><div class="brand-mark">EF</div><div><b>EL ABBADY FUNNY</b><br><span>ENGLISH LEARNING HUB</span></div></div>
 <div class="nav">
 <button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
-<button onclick="show('vocab2027',this)">📖 مفردات المنهج 2027</button><button onclick="show('grammar',this)">🧠 أكاديمية الجرامر</button>
+<button onclick="show('vocab2027',this)">📖 مفردات المنهج 2027</button><button onclick="show('grammar',this)">🧠 أكاديمية الجرامر</button><button onclick="show('dictionary',this)">📕 القاموس الذكي</button>
 <button onclick="show('add',this)">➕ إضافة كلمات + صور</button>
 <button onclick="show('library',this)">📚 مكتبة القوايم</button>
 <button onclick="show('play',this)">🎮 العب وراجع</button>
@@ -301,7 +301,7 @@ button.btn,input,textarea,select{font-size:14px}
 </div>
 </div>
 <div id="grammar" class="page"><div class="card grammar-hero"><h2>🧠 أكاديمية الجرامر</h2><p>شرح عربي واضح وأمثلة إنجليزية وخرائط بصرية وتدريبات سريعة. المحتوى تأسيسي وإثرائي، ولا يُنسب لوحدة رسمية إلا بعد مطابقته بكتاب الوزارة.</p><select id="grammarGrade" onchange="renderGrammar()"><option value="all">كل المستويات</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي عام</option><option value="sec2">تانية ثانوي عام</option><option value="sec3">تالتة ثانوي عام</option><option value="bac1">أولى بكالوريا</option><option value="bac2">تانية بكالوريا</option></select><input id="grammarSearch" placeholder="ابحث عن قاعدة..." oninput="renderGrammar()"></div><div id="grammarLessons"></div></div>
-<div id="settings" class="page">
+<div id="dictionary" class="page"><div class="card dictionary-hero"><h2>📕 القاموس الذكي</h2><p>ابحث عن معنى الكلمة، اسمع نطقها، وشاهد تعريفًا إنجليزيًا وأمثلة عند توفرها. الكلمات التي تبحث عنها تُحفظ على جهازك.</p><input id="dictSearchInput" placeholder="اكتب كلمة إنجليزية..." onkeydown="if(event.key==='Enter')lookupDictionary()"><button class="btn btn2" onclick="lookupDictionary()">🔎 ابحث</button><div id="dictResult">ابدأ بكلمة مثل environment أو achievement.</div></div><div class="card"><h3>قاموسك المحفوظ</h3><div id="dictSaved"></div></div><div class="card"><p>التعريفات والنطق من Free Dictionary API، والترجمة العربية من خدمة ترجمة عبر الإنترنت عند توفر الاتصال.</p><a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">مصدر التعريفات والنطق</a></div></div><div id="settings" class="page">
 <div class="card"><h2>نسخ احتياطي</h2>
 <button class="btn" onclick="exportJSON()" style="width:100%">تصدير نسخة JSON ⬇</button>
 <input type="file" id="importFile" accept=".json" onchange="importJSON(event)" style="margin-top:10px">
@@ -312,7 +312,7 @@ button.btn,input,textarea,select{font-size:14px}
 </main>
 </div>
 <div class="mobile-nav">
-<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('grammar')">🧠</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button><button onclick="show('settings')" aria-label="الإعدادات">⚙️</button>
+<button onclick="show('home')">🏠</button><button onclick="show('vocab2027')">📖</button><button onclick="show('grammar')">🧠</button><button onclick="show('dictionary')">📕</button><button onclick="show('add')">➕</button><button onclick="show('library')">📚</button><button onclick="show('play')">🎮</button><button onclick="show('pronounce')">🔊</button><button onclick="show('stats')">📊</button><button onclick="show('settings')" aria-label="الإعدادات">⚙️</button>
 </div>
 <script>
 window.funnyCloudRestored=false;
@@ -342,7 +342,7 @@ let ordered=[...groupOrder.filter(g=>all.includes(g)), ...all.filter(g=>!groupOr
 return ordered;
 }
 function save(){localStorage.setItem('abdoWords',JSON.stringify(words));localStorage.setItem('abdoGroupOrder',JSON.stringify(groupOrder));localStorage.setItem('abdoStats',JSON.stringify(stats));localStorage.setItem('abdoHistory',JSON.stringify(history));localStorage.setItem('abdoDictCache',JSON.stringify(dictCache));updateHome();refreshPlayGroups();if(window.funnyCloudRestored)funnySendCloudSync();}
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library')renderLibrary(); if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library')renderLibrary(); if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='dictionary')renderDictionarySaved(); if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
 
 /* ===== قاموس شامل: بيجرب كذا مصدر ورا بعض لحد ما يترجم ===== */
 async function translateWord(w){
