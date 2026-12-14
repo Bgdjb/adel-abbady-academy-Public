@@ -9,7 +9,7 @@ const apps: { id: AppId; name: string; description: string; url: string; icon: t
   { id: 'mind-os', name: 'MIND OS', description: 'مساحة المعرفة والمواد والبطاقات التعليمية وتنظيم الأفكار.', url: 'https://bgdjb.github.io/brain-/', icon: Brain },
   { id: 'elabbady-teacher', name: 'ELABBADY 2.0', description: 'إدارة الطلاب والمجموعات والحضور والاختبارات والتقارير.', url: 'https://bgdjb.github.io/ELABBADY-/', icon: BriefcaseBusiness }
 ];
-type Role = 'admin' | 'teacher' | 'student' | 'parent';
+type Role = 'admin' | 'teacher' | 'student' | 'parent' | 'guest';
 export default function UnifiedAppSuite({ role = 'student' }: { role?: Role }) {
   const visible = apps.filter(app => app.id !== 'elabbady-teacher' || role === 'admin' || role === 'teacher');
   const [active, setActive] = useState<AppId>('memo');
