@@ -23,7 +23,7 @@ test('PWA manifest keeps its entry point and scope inside the GitHub Pages proje
 
 
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v8/);
+  assert.match(worker, /adel-academy-shell-v9/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
 });
@@ -64,4 +64,23 @@ test('El ABBADY FUNNY embedded JavaScript parses and uses the cloud restore hand
 test('El ABBADY FUNNY never ships OCR API credentials in its public HTML', () => {
   assert.doesNotMatch(funnyPage, /OCR_API_KEY|api\\.ocr\\.space/i);
   assert.match(funnyPage, /ميزة قراءة الكلمات من الصور غير مفعّلة/);
+});
+
+const shareSystem = await readFile(new URL('../public/share-system.js', import.meta.url), 'utf8');
+
+test('universal share launcher is a compact accessible icon and supports dragging', () => {
+  assert.match(shareSystem, /width:44px;height:44px/);
+  assert.match(shareSystem, /aria-label','مشاركة واستيراد/);
+  assert.match(shareSystem, /pointerdown/);
+  assert.match(shareSystem, /pointermove/);
+  assert.match(shareSystem, /localStorage\.setItem\(positionKey/);
+  assert.match(shareSystem, /navigator\.share/);
+});
+
+test('universal share inbox supports shared files, selected text, links and error feedback', () => {
+  assert.match(shareSystem, /usSelection/);
+  assert.match(shareSystem, /usFiles/);
+  assert.match(shareSystem, /usImport/);
+  assert.match(shareSystem, /share-error/);
+  assert.match(worker, /share-target/);
 });
