@@ -17,8 +17,15 @@ test('the academy restores Supabase sessions and resolves the signed-in profile 
 
 test('public navigation exposes learning pages but excludes private account and admin routes', () => {
   assert.match(app, /const guestSections=new Set\(\['overview','courses','assignments','practice','unified-apps','guide','comic-stories','updates','methodology','donations','appearance'\]\)/);
-  assert.match(app, /دخول مباشر بدون حساب/);
+  assert.match(app, /تصفح المحتوى العام/);
   assert.match(app, /تقدر تبدأ التعلّم والتدريب المتاح مباشرةً، بدون حساب/);
+});
+
+test('account header exposes the signed-in identity and local sign-out action', () => {
+  assert.match(app, /profile\?\.full_name\|\|"زائر الأكاديمية"/);
+  assert.match(app, /className="account-logout" onClick=\{signout\}/);
+  assert.match(app, /auth\.signOut\(\{scope:'local'\}\)/);
+  assert.match(app, /className="account-login" onClick=\{\(\)=>setAuthOpen\(true\)\}/);
 });
 
 test('email provider rate limits do not encourage duplicate signup attempts', () => {
