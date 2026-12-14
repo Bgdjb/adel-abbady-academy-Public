@@ -1858,3 +1858,32 @@ html .main{margin-right:var(--adel-sidebar-width,258px);width:calc(100% - var(--
 .master-mister-steps .unlocked{color:#147b72;background:rgba(20,123,114,.12);border-color:rgba(20,123,114,.3)}
 .master-mister-steps .locked{opacity:.55}
 @media(max-width:520px){.master-mister-card{align-items:flex-start;padding:14px;gap:12px}.master-mister-avatar{width:58px;height:58px;flex-basis:58px;font-size:30px}}
+
+
+/* Academy comic universe: visual hierarchy, motion and responsive panels */
+.academy-comic-showcase{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border-radius:26px;background:radial-gradient(circle at 85% 8%,#173f68 0,transparent 34%),linear-gradient(135deg,#050b17,#101d34 58%,#1d2945);color:#f5f7fb;border:1px solid #31415b;box-shadow:0 18px 48px #050b1729}
+.academy-comic-showcase .academy-gallery-heading h2{color:#fff;font-size:clamp(24px,4vw,36px);margin:8px 0}
+.academy-comic-showcase .academy-gallery-heading p{color:#c4d0e0}
+.academy-comic-showcase .eyebrow{color:#e8bd5c}
+.academy-comic-showcase .academy-gallery-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin-top:18px}
+.academy-comic-showcase .academy-gallery-card{position:relative;min-height:210px;border:1px solid #53617a;border-radius:18px;overflow:hidden;background:#111d31;isolation:isolate;transition:transform .25s ease,border-color .25s ease}
+.academy-comic-showcase .academy-gallery-card:hover{transform:translateY(-4px);border-color:#e8bd5c}
+.academy-comic-showcase .academy-gallery-card img{width:100%;height:100%;min-height:210px;position:absolute;inset:0;object-fit:cover;opacity:.88;transition:transform .45s ease}
+.academy-comic-showcase .academy-gallery-card:hover img{transform:scale(1.045)}
+.academy-comic-showcase .academy-gallery-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050914eF);z-index:0}
+.academy-comic-showcase .academy-gallery-card>div:last-child{position:absolute;z-index:1;bottom:0;right:0;left:0;padding:17px;display:grid;gap:5px;color:white}
+.academy-comic-showcase .academy-gallery-card b{font-size:17px}.academy-comic-showcase .academy-gallery-card small{color:#d4dbea;line-height:1.6}
+.academy-comic-showcase .academy-gallery-wide{min-height:310px}.academy-comic-showcase .academy-gallery-wide img{min-height:310px}
+.academy-comic-showcase .academy-gallery-symbol{display:grid;place-items:center;background:radial-gradient(circle,#263d5c,#090f1c 72%);border-color:#b98d3c}
+.academy-comic-showcase .academy-gallery-symbol:after{display:none}
+.academy-comic-showcase .academy-symbol-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4cf70;text-shadow:0 4px 18px #000;font-weight:900;letter-spacing:3px}
+.academy-comic-showcase .academy-symbol-art span{font-size:13px}.academy-comic-showcase .academy-symbol-art b{font-size:clamp(26px,4vw,42px);font-style:italic}.academy-comic-showcase .academy-symbol-art i{font-size:55px;font-style:normal}
+.academy-comic-trailer .trailer-audio-box{display:grid;gap:8px;padding:14px;border:1px solid #d7e1ea;border-radius:15px;background:rgba(20,40,65,.06)}
+.trailer-voice-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;border:0;border-radius:10px;padding:9px 13px;background:#172b46;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.trailer-voice-button.secondary{background:transparent;color:inherit;border:1px solid #9ba9b9}
+.academy-comic-gallery .academy-comic-frame{border:2px solid #d4a94e;box-shadow:0 12px 35px #07152822}
+.academy-comic-gallery .academy-comic-panels article{transition:transform .2s ease,box-shadow .2s ease}
+.academy-comic-gallery .academy-comic-panels article:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10243b18}
+@media(max-width:760px){.academy-comic-showcase .academy-gallery-grid{grid-template-columns:1fr 1fr}.academy-comic-showcase .academy-gallery-wide{grid-column:1/-1;min-height:230px}.academy-comic-showcase .academy-gallery-wide img{min-height:230px}}
+@media(max-width:460px){.academy-comic-showcase{padding:14px}.academy-comic-showcase .academy-gallery-grid{gap:9px}.academy-comic-showcase .academy-gallery-card,.academy-comic-showcase .academy-gallery-card img{min-height:175px}.academy-comic-showcase .academy-gallery-wide,.academy-comic-showcase .academy-gallery-wide img{min-height:220px}.academy-comic-showcase .academy-gallery-card>div:last-child{padding:12px}.academy-comic-showcase .academy-gallery-card b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.academy-comic-showcase .academy-gallery-card,.academy-comic-showcase .academy-gallery-card img,.academy-comic-gallery .academy-comic-panels article{transition:none}}
