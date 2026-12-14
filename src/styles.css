@@ -1964,3 +1964,52 @@ html[data-visual-style="comic"] footer{color:#94a6bd}
 html[data-visual-style="comic"] .academy-comic-gallery,html[data-visual-style="comic"] .academy-comic-showcase{border-color:#98743b}
 html[data-visual-style="comic"] .academy-comic-gallery .academy-comic-panels article{background:#152942;border-color:#465875;color:#fff}
 @media(max-width:700px){.visual-style-options{grid-template-columns:1fr}.visual-style-option{grid-template-columns:90px minmax(0,1fr)}}
+
+
+/* Third identity: Comic Blue — illustrated royal-blue and violet world */
+.comic-blue-style-preview{background:radial-gradient(circle at 70% 15%,#6e4fd1,#102b65 65%,#07152d);border:1px solid #77aaff}
+.comic-blue-style-preview i{background:linear-gradient(180deg,#b9d8ff,#6b8cff);transform:skew(-12deg)}
+.comic-blue-style-preview b{color:#e7edff}
+.visual-style-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.comic-blue-option.selected{border-color:#598cff;box-shadow:0 0 0 3px #598cff25}
+html[data-visual-style="comic-blue"] body{background:#09152c;color:#edf3ff}
+html[data-visual-style="comic-blue"] .main{background:radial-gradient(ellipse at 80% 0%,#203c79 0,transparent 36%),linear-gradient(180deg,#0a1730,#111d3b)}
+html[data-visual-style="comic-blue"] .topbar{background:#101f40;border-bottom-color:#354d7c;color:#f5f7ff}
+html[data-visual-style="comic-blue"] .topbar h2,html[data-visual-style="comic-blue"] .user-chip b{color:#fff}
+html[data-visual-style="comic-blue"] .eyebrow{color:#a9c7ff}
+html[data-visual-style="comic-blue"] .content{color:#edf3ff}
+html[data-visual-style="comic-blue"] .section-head h3,html[data-visual-style="comic-blue"] .section-head p{color:#edf3ff}
+html[data-visual-style="comic-blue"] .stat-card,html[data-visual-style="comic-blue"] .course-card,html[data-visual-style="comic-blue"] .list-card,html[data-visual-style="comic-blue"] .skill-card,html[data-visual-style="comic-blue"] .ws-card,html[data-visual-style="comic-blue"] .appearance-panel,html[data-visual-style="comic-blue"] .appearance-hero{background:#17294d;border-color:#3b5483;color:#f2f6ff;box-shadow:0 12px 30px #02081445}
+html[data-visual-style="comic-blue"] .stat-card b,html[data-visual-style="comic-blue"] .course-body h4,html[data-visual-style="comic-blue"] .skill-card b,html[data-visual-style="comic-blue"] .ws-card h3,html[data-visual-style="comic-blue"] .appearance-heading h3{color:#fff}
+html[data-visual-style="comic-blue"] .stat-card small,html[data-visual-style="comic-blue"] .course-body p,html[data-visual-style="comic-blue"] .skill-card small,html[data-visual-style="comic-blue"] .appearance-heading p{color:#c0d0ef}
+html[data-visual-style="comic-blue"] .course-body,html[data-visual-style="comic-blue"] .list-row,html[data-visual-style="comic-blue"] .ws-row{border-color:#344b77}
+html[data-visual-style="comic-blue"] .icon-btn,html[data-visual-style="comic-blue"] .lang,html[data-visual-style="comic-blue"] .search,html[data-visual-style="comic-blue"] .search input{background:#17294d;border-color:#405b8e;color:#e9efff}
+html[data-visual-style="comic-blue"] .icon-btn svg,html[data-visual-style="comic-blue"] .search svg{color:#a9c7ff}
+html[data-visual-style="comic-blue"] .sidebar{background:linear-gradient(180deg,#08152e,#182e59);border-left:1px solid #3c5485}
+html[data-visual-style="comic-blue"] .nav-item.active{background:linear-gradient(100deg,#3e6ed2,#8c7be9);color:#fff}
+html[data-visual-style="comic-blue"] .nav-item:hover:not(.active){background:#ffffff12;color:#fff}
+html[data-visual-style="comic-blue"] .help-card{background:#1b315b;border-color:#668ce0}
+html[data-visual-style="comic-blue"] .primary{background:linear-gradient(110deg,#386bd3,#7968d8);color:#fff;box-shadow:0 5px 15px #0003}
+html[data-visual-style="comic-blue"] .primary:hover{background:linear-gradient(110deg,#4b80ec,#9283f1)}
+html[data-visual-style="comic-blue"] .secondary,html[data-visual-style="comic-blue"] .text-btn{background:#243b69;border-color:#5c76ae;color:#e2eaff}
+html[data-visual-style="comic-blue"] .welcome{background:radial-gradient(circle at 80% 10%,#526ec4,transparent 38%),linear-gradient(115deg,#0a1732,#1d3b78 60%,#503b8a);border:1px solid #6b86d2;box-shadow:0 16px 38px #02081466}
+html[data-visual-style="comic-blue"] .welcome h1{color:#fff}
+html[data-visual-style="comic-blue"] .welcome p{color:#d7e2ff}
+html[data-visual-style="comic-blue"] .stat-icon,html[data-visual-style="comic-blue"] .skill-icon,html[data-visual-style="comic-blue"] .list-icon{background:#2b4378;color:#b9d3ff}
+html[data-visual-style="comic-blue"] .pill{background:#2b4378;color:#d9e5ff}
+html[data-visual-style="comic-blue"] .empty{background:#17294d;border-color:#526b9d;color:#d5e1f8}
+html[data-visual-style="comic-blue"] .empty b{color:#fff}
+html[data-visual-style="comic-blue"] .notice{background:#203966;color:#dce7ff}
+html[data-visual-style="comic-blue"] .modal{background:#17294d;color:#f4f6fa}
+html[data-visual-style="comic-blue"] .modal input,html[data-visual-style="comic-blue"] .modal textarea{background:#0c1934;border-color:#40598a;color:#fff}
+html[data-visual-style="comic-blue"] .visual-style-option{background:#102142;border-color:#40598a;color:#fff}
+html[data-visual-style="comic-blue"] .visual-style-option.selected{border-color:#83aaff;box-shadow:0 0 0 3px #83aaff22}
+html[data-visual-style="comic-blue"] .visual-style-copy small,html[data-visual-style="comic-blue"] .visual-style-note{color:#c0d0ef}
+html[data-visual-style="comic-blue"] .appearance-mode-row{border-color:#40598a}
+html[data-visual-style="comic-blue"] .appearance-mode-row b{color:#fff}
+html[data-visual-style="comic-blue"] .appearance-mode-row small{color:#c0d0ef}
+html[data-visual-style="comic-blue"] footer{color:#a7bce4}
+html[data-visual-style="comic-blue"] .academy-comic-gallery,html[data-visual-style="comic-blue"] .academy-comic-showcase{border-color:#7298e8}
+html[data-visual-style="comic-blue"] .academy-comic-gallery .academy-comic-panels article{background:#1a2e54;border-color:#4c6597;color:#fff}
+@media(max-width:900px){.visual-style-options{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.visual-style-options{grid-template-columns:1fr}}
