@@ -23,7 +23,7 @@ test('PWA manifest keeps its entry point and scope inside the GitHub Pages proje
 
 
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v9/);
+  assert.match(worker, /adel-academy-shell-v10/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
 });
