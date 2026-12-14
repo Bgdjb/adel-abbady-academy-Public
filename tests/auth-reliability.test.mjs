@@ -28,6 +28,11 @@ test('account header exposes the signed-in identity and local sign-out action', 
   assert.match(app, /className="account-login" onClick=\{\(\)=>setAuthOpen\(true\)\}/);
 });
 
+test('mobile account panel keeps sign-out available when the topbar profile is hidden', () => {
+  assert.match(app, /className="sidebar-account"/);
+  assert.match(app, /className="sidebar-logout" onClick=\{signout\}/);
+});
+
 test('email provider rate limits do not encourage duplicate signup attempts', () => {
   assert.match(app, /over_email_send_rate_limit/);
   assert.match(app, /لا تعِد إنشاءه ولا تطلب رسائل متكررة/);
