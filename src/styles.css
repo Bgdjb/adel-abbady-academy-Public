@@ -2300,3 +2300,9 @@ button,input,select,textarea{font:inherit}
   .side-edge-toggle{z-index:86}
   .sidebar-account{margin-bottom:10px}
 }
+
+.auth-confirmation-help{margin:12px 0;padding:12px 14px;border:1px solid #d9e7f1;border-radius:12px;background:#f4f8fc;color:#334155;text-align:right}
+.auth-confirmation-help b{display:block;font-size:13px;margin-bottom:5px}
+.auth-confirmation-help p{margin:0;font-size:12px;line-height:1.8;color:#64748b}
+[data-theme=dark] .auth-confirmation-help{background:#18263b;border-color:#344968;color:#e6edf7}
+[data-theme=dark] .auth-confirmation-help p{color:#b8c7da}
