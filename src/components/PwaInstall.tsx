@@ -76,7 +76,7 @@ export default function PwaInstall() {
       <button className="pwa-help-close" type="button" onClick={() => setHelp(false)} aria-label="إغلاق"><X size={15}/></button>
       <b>ثبّت الأكاديمية كتطبيق على جهازك</b>
       {platform === 'ios' ? <>
-        <p>على iPhone أو iPad: افتح الأكاديمية في Safari، واضغط زر المشاركة <Share size={13}/ ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+        <p>على iPhone أو iPad: افتح الأكاديمية في Safari، واضغط زر المشاركة <Share size={13}/> ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
       </> : platform === 'android' ? <>
         <p>على Android: افتح قائمة Chrome (⋮)، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
       </> : <>
