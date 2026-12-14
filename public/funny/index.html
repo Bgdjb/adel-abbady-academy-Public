@@ -670,15 +670,30 @@ function refreshPlayGroups(){
 let sel=document.getElementById('playGroup'); if(!sel) return;
 let cur=sel.value||currentPlayGroup||'ALL';
 let groups=getGroups();
-sel.innerHTML='<option value="ALL">🌍 كله مع بعض - كل القوايم</option>'+groups.map(g=>`<option value="${g}">${g} (${words.filter(w=>(w.group||'عام')===g).length} كلمة)</option>`).join('');
-if(groups.includes(cur)) sel.value=cur; else sel.value='ALL';
+sel.innerHTML='<option value="ALL">🌍 كل قوائمك المضافة ('+words.length+' كلمة)</option><option value="FULL_DICT">📚 القاموس الإنجليزي–العربي الكامل (87,424 مدخل)</option>'+groups.map(g=>`<option value="${g}">${g} (${words.filter(w=>(w.group||'عام')===g).length} كلمة)</option>`).join('');
+if(cur==='FULL_DICT'||cur==='ALL'||groups.includes(cur)) sel.value=cur; else sel.value='ALL';
 updatePlayInfo();
 }
 function updatePlayInfo(){
 let sel=document.getElementById('playGroup'); if(!sel) return;
 currentPlayGroup=sel.value;
+const info=document.getElementById('playInfo');
+if(currentPlayGroup==='FULL_DICT'){
+ info.innerText='📚 هتتدرب على القاموس الكامل: 87,424 مدخلًا. يتم تحميله وتجهيزه عند أول استخدام.';
+ if(!fullDictionaryMap&&!fullDictionaryPromise)loadFullDictionary(false);
+ return;
+}
 let list=currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup);
-document.getElementById('playInfo').innerText=currentPlayGroup==='ALL'?'هتمتحن على كل القوايم: '+list.length+' كلمة':'هتمتحن على قايمة: '+currentPlayGroup+' - '+list.length+' كلمة';
+info.innerText=currentPlayGroup==='ALL'?'هتمتحن على كل قوائمك: '+list.length+' كلمة':'هتمتحن على قايمة: '+currentPlayGroup+' - '+list.length+' كلمة';
+}
+function getFullDictionaryGamePool(){
+ if(!fullDictionaryMap)return [];
+ const pool=[];
+ fullDictionaryMap.forEach(hit=>{
+  const ar=plainArabicFromHtml(hit.html);
+  if(hit.word&&ar&&/[\\u0600-\\u06FF]/.test(ar))pool.push({en:hit.word,ar,group:'القاموس الكامل',grade:'',term:'',source:'freedict-eng-ara-0.6.3',status:'new',reviews:0});
+ });
+ return pool;
 }
 function updateHome(){
 let mastered=words.filter(w=>w.status=='mastered').length;
@@ -702,12 +717,17 @@ stats={xp:0,correct:0,wrong:0};
 save(); renderStats(); alert('اتصفرت الإحصائيات ✅ الكلمات لسه موجودة زي ما هي');
 }
 function startGame(m){
-let pool=currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup);
-if(pool.length<3 && (m==='en-ar'||m==='ar-en'||m==='mixed'))return alert('القايمة دي فيها اقل من 3 كلمات، ضيف كلمات الاول');
-if(!pool.length)return alert('مفيش كلمات هنا');
-quizLabel=currentPlayGroup==='ALL'?'كل القوايم':currentPlayGroup;
-mode=m; quiz=[...pool].sort(()=>Math.random()-0.5).slice(0,20); qi=0; score=0;
-document.getElementById('quizBox').style.display='block'; nextQ();
+ if(currentPlayGroup==='FULL_DICT'&&!fullDictionaryMap){
+  const info=document.getElementById('playInfo');if(info)info.innerText='⏳ جاري تجهيز القاموس الكامل قبل بدء اللعبة...';
+  loadFullDictionary(false).then(()=>{if(fullDictionaryMap)startGame(m);});
+  return;
+ }
+ let pool=currentPlayGroup==='FULL_DICT'?getFullDictionaryGamePool():(currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup));
+ if(pool.length<3 && (m==='en-ar'||m==='ar-en'||m==='mixed'))return alert('القايمة دي فيها اقل من 3 كلمات، ضيف كلمات الاول');
+ if(!pool.length)return alert('مفيش كلمات صالحة للعبة في القاموس ده.');
+ quizLabel=currentPlayGroup==='FULL_DICT'?'القاموس الكامل (87,424 مدخل)':(currentPlayGroup==='ALL'?'كل القوايم':currentPlayGroup);
+ mode=m; quiz=[...pool].sort(()=>Math.random()-0.5).slice(0,20); qi=0; score=0;
+ document.getElementById('quizBox').style.display='block'; nextQ();
 }
 function startSingleWord(idx){
 let w=words[idx]; if(!w) return;
@@ -895,7 +915,7 @@ let GM={};
 const gEl=id=>document.getElementById(id);
 const gEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function gShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function gPool(){ if(gCustomPool&&gCustomPool.length) return gCustomPool; return currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup); }
+function gPool(){ if(gCustomPool&&gCustomPool.length) return gCustomPool; if(currentPlayGroup==='FULL_DICT')return getFullDictionaryGamePool(); return currentPlayGroup==='ALL'?words:words.filter(w=>(w.group||'عام')===currentPlayGroup); }
 function stopGames(keepPool){
 if(GM.timer) clearInterval(GM.timer);
 if(GM.tmo) clearTimeout(GM.tmo);
