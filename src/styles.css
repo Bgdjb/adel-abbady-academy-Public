@@ -2717,3 +2717,8 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
  .academy-hero-feature{border-radius:15px}
 }
 @media(max-width:380px){.academy-hero-roster{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+
+/* Brand mark: edge-to-edge image, no white canvas or inset */
+.brand-mark{padding:0!important;overflow:hidden!important;background:#17243b!important;border:1px solid #c39a4b!important;display:grid!important;place-items:center!important}
+.brand-mark img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border:0!important;background:transparent!important;margin:0!important;padding:0!important;border-radius:inherit!important}
