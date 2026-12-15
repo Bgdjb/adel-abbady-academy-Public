@@ -2544,3 +2544,10 @@ button{max-width:100%;touch-action:manipulation}
   .public-points{gap:6px}
   .public-points span{font-size:10px}
 }
+
+
+/* Fantasy ELABBADY scoring layout additions */
+.fantasy-rules ul{margin:8px 0;padding-right:20px;color:var(--muted,#738096);font-size:11px;line-height:2}
+.fantasy-rules li{margin:2px 0}
+.fantasy-table{min-width:860px}
+@media(max-width:560px){.fantasy-table{min-width:790px}.fantasy-rules{padding:13px}.fantasy-rules ul{padding-right:17px}}
