@@ -2,38 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>القاموس الإنجليزي العربي | ADEL ABBADY</title>
-<meta name="description" content="قاموس إنجليزي عربي مجاني يضم أكثر من 87 ألف مدخل، مع بحث سريع وحفظ الكلمات للمراجعة.">
-<link rel="canonical" href="https://bgdjb.github.io/adel-abbady-academy-Public/dictionary/">
+<title>قاموس الأكاديمية | ADEL ABBADY</title>
+<meta name="description" content="القاموس الإنجليزي العربي والتدريب على الكلمات داخل EL ABBADY FUNNY.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071426;color:#eaf2fa;font-family:Tahoma,Arial,sans-serif;line-height:1.8}.wrap{width:min(900px,92%);margin:auto}.top{padding:18px 0;border-bottom:1px solid #29445a}.top a{color:#a9e8d7;text-decoration:none;font-weight:bold}.hero{padding:35px 0 20px}h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.muted{color:#b5c6d6}.panel{background:#102238;border:1px solid #29445a;border-radius:18px;padding:20px;margin:18px 0}.search{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:180px;padding:15px;border-radius:12px;border:1px solid #557187;background:#071426;color:white;font-size:17px}button{padding:13px 20px;border:0;border-radius:12px;background:#0d796e;color:white;font-weight:bold;font-size:16px;cursor:pointer}.result{border-top:1px solid #29445a;padding:14px 0}.word{font-size:21px;font-weight:bold;color:#a9e8d7;direction:ltr;text-align:left}.meaning{font-size:18px}.status{color:#f0d28a}.small{font-size:13px;color:#9fb2c3}a:focus,button:focus,input:focus{outline:3px solid #f0c76b;outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;background:#0c1728;color:#eef5ff;font-family:Tahoma,Arial,sans-serif}.top{padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101f36;border-bottom:1px solid #29445a}.top a{color:#b8f3e6;text-decoration:none;font-weight:800}.intro{padding:18px 4%;max-width:1100px;margin:auto}.intro h1{font-size:clamp(22px,4vw,34px);margin:0 0 6px}.intro p{margin:0;color:#c1d0df;line-height:1.7}.frame{display:block;width:min(1200px,96%);height:calc(100vh - 150px);min-height:780px;margin:0 auto 20px;border:1px solid #314a62;border-radius:16px;background:#f3f7f8}@media(max-width:600px){.frame{width:100%;height:calc(100vh - 165px);min-height:900px;border-radius:0}.top{padding:12px 4%}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="../">ADEL ABBADY ENGLISH ACADEMY</a> · <a href="../learn/">المكتبة التعليمية</a></div></header>
-<main class="wrap">
-<section class="hero"><h1>📚 القاموس الإنجليزي–العربي</h1><p class="muted">ابحث عن الكلمة الإنجليزية واعرف معناها بالعربي. القاموس يحتوي على 87,424 مدخلًا، ويمكنك استخدامه أيضًا داخل ألعاب EL ABBADY FUNNY.</p></section>
-<section class="panel">
-<div class="search"><input id="term" type="search" autocomplete="off" placeholder="اكتب كلمة بالإنجليزية..." aria-label="ابحث في القاموس"><button id="search">ابحث</button></div>
-<p id="status" class="status" role="status">جاري تحميل القاموس لأول مرة...</p>
-<div id="results" aria-live="polite"></div>
-</section>
-<p class="small">المصدر: FreeDict English–Arabic 0.6.3. قد تختلف صياغة بعض الترجمات حسب السياق؛ راجع الكلمة داخل جملة للتأكد من المعنى المقصود.</p>
-</main>
-<script>
-(()=> {
-const status=document.getElementById('status'),term=document.getElementById('term'),results=document.getElementById('results'),button=document.getElementById('search');
-let entries=[],map=new Map();
-function plain(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');return (doc.body.textContent||'').replace(/\\s+/g,' ').trim();}
-async function init(){try{const r=await fetch('./dictionary-data.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);entries=await r.json();if(!Array.isArray(entries)||entries.length<87000)throw Error('الملف غير مكتمل');for(const x of entries){if(x&&x[0])map.set(String(x[0]).toLowerCase(),x)}status.textContent='القاموس جاهز: '+map.size.toLocaleString('en-US')+' مدخلًا.';}catch(e){status.textContent='تعذر تحميل القاموس الآن. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.';}}
-function speakWord(word){
-  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){status.textContent='المتصفح لا يدعم النطق الصوتي. افتح الصفحة في Chrome وفعّل خدمة تحويل النص إلى كلام.';return;}
-  const synth=window.speechSynthesis,utterance=new SpeechSynthesisUtterance(word),voices=synth.getVoices();
-  utterance.lang='en-US';const voice=voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)utterance.voice=voice;
-  synth.cancel();synth.speak(utterance);
- }
- function search(){const q=term.value.trim().toLowerCase();results.replaceChildren();if(!q)return;let found=[];if(map.has(q))found.push(map.get(q));else{for(const [w,x] of map){if(w.startsWith(q)){found.push(x);if(found.length>=25)break;}}if(!found.length){for(const [w,x] of map){if(w.includes(q)){found.push(x);if(found.length>=25)break;}}}}if(!found.length){status.textContent='لم نعثر على الكلمة. جرّب كتابة جزء آخر منها.';return;}status.textContent='نتائج البحث: '+found.length;for(const x of found){const row=document.createElement('article');row.className='result';const w=document.createElement('div');w.className='word';w.textContent=x[0];const m=document.createElement('div');m.className='meaning';m.textContent=plain(x[1])||'لا توجد ترجمة نصية';const listen=document.createElement('button');listen.type='button';listen.textContent='🔊 اسمع النطق';listen.style.marginTop='10px';listen.addEventListener('click',()=>speakWord(x[0]));row.append(w,m,listen);results.append(row);}}
-button.addEventListener('click',search);term.addEventListener('keydown',e=>{if(e.key==='Enter')search()});init();
-})();
-</script>
-</body></html>
+<header class="top"><a href="../">ADEL ABBADY ENGLISH ACADEMY</a><a href="../funny/">منطقة الألعاب والتدريب</a></header>
+<section class="intro"><h1>📚 قاموس الأكاديمية الإنجليزي–العربي</h1><p>ابحث عن الكلمات، اسمع النطق، واحفظ الكلمات وراجعها بالألعاب. افتح القاموس من داخل EL ABBADY FUNNY؛ بيانات المنهج المضافة تظهر هناك أيضًا.</p></section>
+<iframe class="frame" title="قاموس الأكاديمية" src="../funny/index.html?tab=dictionary" loading="eager"></iframe>
+</body>
+</html>
