@@ -2782,3 +2782,21 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
  .academy-hero-random,.academy-hero-feature-copy button{transition:none}
  .academy-hero-feature-art .academy-hero-art{animation:none}
 }
+
+/* Academy hero motion accents: Spider descent, Superman menu carrier, Joker message reveal */
+.brand-mark{position:relative;overflow:visible}
+.brand-mark .spider-drop{position:absolute;z-index:8;right:4px;top:-8px;font-size:17px;line-height:1;filter:drop-shadow(0 2px 2px #06152b88);animation:spider-lower 3.8s ease-in-out infinite}
+.brand-mark .spider-drop:before{content:"";position:absolute;width:1px;height:22px;background:linear-gradient(#d8efff,#ffffff88);left:50%;bottom:100%;transform:translateX(-50%)}
+@keyframes spider-lower{0%,100%{transform:translateY(-3px)}50%{transform:translateY(12px)}}
+.hero-menu-wrap{position:relative;isolation:isolate}
+.hero-menu-wrap .superman-hero{z-index:3;position:absolute;right:8px;top:-15px;font-size:25px;transform-origin:50% 90%;filter:drop-shadow(0 3px 3px #07152b66);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.hero-menu-wrap .superman-hero:after{content:"";position:absolute;width:17px;height:23px;right:1px;top:13px;background:linear-gradient(145deg,#e94c55,#a51f37);clip-path:polygon(0 0,100% 0,82% 100%,42% 78%,12% 100%);transform-origin:top center;z-index:-1;animation:cape-flutter 1.2s ease-in-out infinite alternate}
+.hero-menu-wrap.menu-is-open .superman-hero{transform:translate(-4px,12px) rotate(-13deg) scale(1.12)}
+.hero-menu-wrap.menu-is-closed .superman-hero{transform:translate(-2px,-2px) rotate(7deg)}
+.nav-master-toggle{position:relative;padding-right:43px!important;overflow:visible}
+.joker-pop{display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100vw - 32px));line-height:1.8;animation:joker-reveal .24s ease-out both}
+.joker-pop span{flex:1}.joker-pop button{flex:none}
+@keyframes joker-reveal{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cape-flutter{from{transform:rotate(-8deg) skewY(-3deg)}to{transform:rotate(9deg) skewY(4deg)}}
+@media(prefers-reduced-motion:reduce){.brand-mark .spider-drop,.hero-menu-wrap .superman-hero:after,.joker-pop{animation:none!important;transition:none!important}}
+@media(max-width:600px){.brand-mark .spider-drop{font-size:14px}.hero-menu-wrap .superman-hero{font-size:21px;top:-11px}}
