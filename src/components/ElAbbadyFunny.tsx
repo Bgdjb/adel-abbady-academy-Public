@@ -2,14 +2,14 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {Cloud,CloudOff,RefreshCw,Sparkles} from 'lucide-react';
 type Word={en:string;ar:string;group:string;status?:string;reviews?:number;[key:string]:unknown};
-type Payload={words:Word[];stats:{xp:number;correct:number;wrong:number};groups:string[];groupOrder?:string[];history?:unknown[];dictCache?:Record<string,string>};
+type Payload={words:Word[];stats:{xp:number;correct:number;wrong:number};groups:string[];groupOrder?:string[];history?:unknown[];dictCache?:Record<string,string>;seededVocab2027?:boolean};
 type Props={profile:{id:string};supabase:SupabaseClient};
 const emptyPayload:Payload={words:[],stats:{xp:0,correct:0,wrong:0},groups:[]};
 function normalizePayload(value:any):Payload{
  const words:Word[]=Array.isArray(value?.words)?value.words.filter((w:any)=>w&&typeof w.en==='string'&&typeof w.ar==='string'&&typeof w.group==='string').slice(0,10000).map((w:any)=>({ ...w,en:w.en.trim().slice(0,120),ar:w.ar.trim().slice(0,180),group:w.group.trim().slice(0,120),status:typeof w.status==='string'?w.status:undefined,reviews:Number.isFinite(Number(w.reviews))?Math.max(0,Number(w.reviews)):0 })).filter((w:Word)=>w.en&&w.ar&&w.group):[];
  const n=(v:any)=>Number.isFinite(Number(v))?Math.max(0,Math.min(100000000,Math.floor(Number(v)))):0;
  const groups=Array.isArray(value?.groups)?value.groups.filter((g:any)=>typeof g==='string').map((g:string)=>g.trim().slice(0,120)).filter(Boolean).slice(0,500):[...new Set(words.map(w=>w.group))];
- return {words,stats:{xp:n(value?.stats?.xp),correct:n(value?.stats?.correct),wrong:n(value?.stats?.wrong)},groups:[...new Set([...groups,...words.map(w=>w.group)])],groupOrder:Array.isArray(value?.groupOrder)?value.groupOrder.filter((g:any)=>typeof g==='string').slice(0,500):groups,history:Array.isArray(value?.history)?value.history.slice(-500):[],dictCache:value?.dictCache&&typeof value.dictCache==='object'?value.dictCache:{}};
+ return {words,stats:{xp:n(value?.stats?.xp),correct:n(value?.stats?.correct),wrong:n(value?.stats?.wrong)},groups:[...new Set([...groups,...words.map(w=>w.group)])],groupOrder:Array.isArray(value?.groupOrder)?value.groupOrder.filter((g:any)=>typeof g==='string').slice(0,500):groups,history:Array.isArray(value?.history)?value.history.slice(-500):[],dictCache:value?.dictCache&&typeof value.dictCache==='object'?value.dictCache:{},seededVocab2027:Boolean(value?.seededVocab2027)};
 }
 export default function ElAbbadyFunny({profile,supabase}:Props){
  const frame=useRef<HTMLIFrameElement>(null);
