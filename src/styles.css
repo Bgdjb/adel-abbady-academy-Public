@@ -2755,3 +2755,30 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 @keyframes academy-iron-scan{0%,70%,100%{transform:translateX(0) skewX(-22deg);opacity:0}12%,28%{opacity:1}45%{transform:translateX(440%) skewX(-22deg);opacity:0}}
 @media(max-width:700px){.sidebar:after{display:none}.hero-mission-card:before{animation-duration:8s}.content{animation-duration:.28s}}
 @media(prefers-reduced-motion:reduce){.brand-mark:before,.brand-mark:after,.sidebar:after,.nav-item:after,.hero-mission-card:before,.hero-mission-card>.hero-avatar,.hero-squad-launcher>span:nth-child(2),.hero-squad-grid>button:hover>.hero-avatar,.content{animation:none!important;transition:none!important;transform:none!important}}
+
+
+/* Character hall interactions: daily missions, random discovery and accessible controls */
+.academy-hero-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.academy-hero-random{border:1px solid #8fcaff55;background:#ffffff12;color:#eaf6ff;border-radius:999px;padding:8px 11px;font:700 10px inherit;cursor:pointer;transition:transform .18s,background .18s}
+.academy-hero-random:hover{transform:translateY(-2px);background:#ffffff22}
+.academy-hero-feature-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.academy-hero-feature-copy .academy-hero-complete{background:#ffffff12;border:1px solid #9fe4d766;color:#d7fff3;box-shadow:none}
+.academy-hero-feature-copy .academy-hero-complete:hover{background:#0e8f7966}
+.academy-hero-progress{display:block;margin-top:9px;color:#b7d9ee!important;font-size:10px!important;font-weight:700}
+.academy-hero-hall button:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+@media(max-width:600px){
+ .academy-hero-hall-head{align-items:flex-start;flex-direction:column}
+ .academy-hero-head-actions{width:100%;justify-content:space-between}
+ .academy-hero-feature{grid-template-columns:105px minmax(0,1fr);gap:10px;padding:12px}
+ .academy-hero-feature-art{min-height:130px}
+ .academy-hero-feature-art .academy-hero-art{max-width:120px}
+ .academy-hero-feature-copy p{font-size:11px}
+ .academy-hero-feature-actions{display:grid;grid-template-columns:1fr}
+ .academy-hero-feature-actions button{width:100%}
+ .academy-hero-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .academy-hero-pick{padding:7px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .academy-hero-random,.academy-hero-feature-copy button{transition:none}
+ .academy-hero-feature-art .academy-hero-art{animation:none}
+}
