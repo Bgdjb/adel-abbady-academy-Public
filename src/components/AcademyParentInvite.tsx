@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
-import {QrCode,X,Copy,Check,RefreshCw,ShieldCheck,Users,Link2,Clock3} from 'lucide-react';
+import {QrCode,X,Copy,Check,ShieldCheck,Users,Link2,Clock3} from 'lucide-react';
 type Profile={id:string;academy_role:'admin'|'teacher'|'student'|'parent';full_name:string;phone?:string|null};
 type Props={supabase:SupabaseClient;profile:Profile;onError:(s:string)=>void;onMessage:(s:string)=>void};
 export default function AcademyParentInvite({supabase,profile,onError,onMessage}:Props){
