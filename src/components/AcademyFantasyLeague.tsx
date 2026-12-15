@@ -35,7 +35,8 @@ export default function AcademyFantasyLeague({supabase,profile,onMessage,onError
  },[supabase,grade,onError]);
  useEffect(()=>{load()},[load]);
  const sorted=useMemo(()=>[...players].sort((a,b)=>Number(b.total_points)-Number(a.total_points)||a.full_name.localeCompare(b.full_name,'ar')),[players]);
- const leaders=sorted.slice(0,3);\n const myPosition=sorted.findIndex(p=>p.student_id===profile?.id);
+ const leaders=sorted.slice(0,3);
+ const myPosition=sorted.findIndex(p=>p.student_id===profile?.id);
  async function addSeason(){
   if(!isAdmin||!seasonName.trim())return;
   setLoading(true);
