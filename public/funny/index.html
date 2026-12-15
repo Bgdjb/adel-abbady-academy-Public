@@ -1626,6 +1626,7 @@ seedAllGradeEnrichment();
 
 seedCurriculumWords();
 
+const requestedFunnyTab=new URLSearchParams(location.search).get('tab');if(requestedFunnyTab&&document.getElementById(requestedFunnyTab))show(requestedFunnyTab);
 </script>
 </body>
 </html>
