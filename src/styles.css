@@ -2599,3 +2599,29 @@ button{max-width:100%;touch-action:manipulation}
 /* Iron Man repulsor beam */
 .ironman-hero.iron-blasting:after{content:"";position:absolute;right:100%;top:50%;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,transparent,#fbbf24,#38bdf8);box-shadow:0 0 9px #38bdf8,0 0 16px #fbbf24;transform:translateY(-50%);animation:repulsor-fire .58s ease-out forwards;pointer-events:none}
 @keyframes repulsor-fire{0%{width:0;opacity:0}20%{opacity:1}75%{width:105px;opacity:1}100%{width:130px;opacity:0}}
+
+
+/* Academy Hero Squad: functional shortcuts across roles */
+.hero-squad-dock{position:fixed;z-index:1200;right:22px;bottom:24px;direction:rtl;font-family:inherit}
+.hero-squad-launcher{position:relative;display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#172554,#0f766e);color:#fff;box-shadow:0 10px 28px rgba(15,23,42,.28);font:800 12px inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hero-squad-launcher:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(15,23,42,.34)}
+.hero-squad-launcher>span:nth-child(2){font-size:20px}
+.hero-squad-launcher b{font-size:12px}
+.hero-squad-orbit{position:absolute;top:-7px;right:9px;color:#facc15;animation:hero-orbit 2.4s linear infinite}
+.hero-squad-panel{position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 28px));padding:14px;border:1px solid var(--border,rgba(148,163,184,.28));border-radius:19px;background:var(--card,#fff);color:var(--text,#172033);box-shadow:0 18px 55px rgba(15,23,42,.25);animation:hero-panel-in .2s ease-out}
+.hero-squad-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.hero-squad-head>div{display:grid;gap:3px}
+.hero-squad-head small{font-size:9px;letter-spacing:1.3px;color:var(--muted,#64748b);font-weight:900}
+.hero-squad-head b{font-size:14px}
+.hero-squad-head>button{border:0;background:var(--surface,#f1f5f9);color:inherit;border-radius:9px;width:29px;height:29px;font-size:19px;cursor:pointer}
+.hero-squad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero-squad-grid>button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;text-align:right;column-gap:8px;row-gap:2px;min-width:0;padding:9px;border:1px solid var(--border,rgba(148,163,184,.25));border-radius:12px;background:var(--surface,#f8fafc);color:inherit;cursor:pointer;transition:transform .18s,border-color .18s}
+.hero-squad-grid>button:hover{transform:translateY(-2px);border-color:var(--accent,#0f9488)}
+.hero-squad-grid>button>span{grid-row:1/3;grid-column:1;font-size:24px;text-align:center}
+.hero-squad-grid>button>b{font-size:11px;line-height:1.3}
+.hero-squad-grid>button>small{font-size:9px;color:var(--muted,#64748b);line-height:1.35}
+.hero-squad-foot{margin:10px 2px 0;font-size:9px;color:var(--muted,#64748b);line-height:1.5}
+@keyframes hero-orbit{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(.9)}}
+@keyframes hero-panel-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.hero-squad-dock{right:12px;bottom:78px}.hero-squad-panel{bottom:57px;right:0;width:min(340px,calc(100vw - 24px));max-height:min(68vh,520px);overflow:auto}.hero-squad-launcher{padding:9px 13px}.hero-squad-grid>button{padding:8px}}
+@media(prefers-reduced-motion:reduce){.hero-squad-orbit,.hero-squad-panel{animation:none!important}.hero-squad-launcher,.hero-squad-grid>button{transition:none}}
