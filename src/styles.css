@@ -2722,3 +2722,36 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 /* Brand mark: edge-to-edge image, no white canvas or inset */
 .brand-mark{padding:0!important;overflow:hidden!important;background:#17243b!important;border:1px solid #c39a4b!important;display:grid!important;place-items:center!important}
 .brand-mark img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border:0!important;background:transparent!important;margin:0!important;padding:0!important;border-radius:inherit!important}
+
+
+/* ADEL ABBADY — motion identity layer (lightweight CSS, mobile-first) */
+.brand-mark{position:relative;isolation:isolate;transform:translateZ(0)}
+.brand-mark:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 43deg,#f4d58a66 44deg 45deg,transparent 46deg 90deg);opacity:0;transform:scale(.35);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.brand-mark:after{content:"✦";position:absolute;z-index:3;right:-4px;top:-7px;color:#f6d98f;font-size:13px;text-shadow:0 0 8px #f6d98f99;opacity:0;transform:translateY(-8px) rotate(-30deg);transition:opacity .2s,transform .35s}
+.brand:hover .brand-mark:before,.brand-mark:focus-within:before{opacity:.8;transform:scale(1.15)}
+.brand:hover .brand-mark:after{opacity:1;transform:translateY(0) rotate(0)}
+.sidebar{isolation:isolate;overflow:visible}
+.sidebar:after{content:"🦸🏻‍♂️";position:absolute;z-index:0;left:9px;bottom:86px;font-size:35px;line-height:1;opacity:.15;filter:drop-shadow(0 4px 8px #0005);transform:translateY(0) rotate(-7deg);pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.sidebar:hover:after{opacity:.5;transform:translate(7px,-12px) rotate(7deg)}
+.sidebar nav{position:relative;z-index:1}
+.nav-item{position:relative;overflow:hidden}
+.nav-item:after{content:"";position:absolute;inset-inline-start:-45px;top:50%;width:34px;height:2px;border-radius:10px;background:linear-gradient(90deg,transparent,#f4d58a,transparent);opacity:0;transform:translateY(-50%) rotate(-25deg)}
+.nav-item:hover:after,.nav-item.active:after{animation:academy-menu-swoosh .65s ease-out}
+@keyframes academy-menu-swoosh{0%{inset-inline-start:-45px;opacity:0}25%{opacity:1}100%{inset-inline-start:110%;opacity:0}}
+.hero-mission-card{position:relative;overflow:hidden;isolation:isolate}
+.hero-mission-card:before{content:"";position:absolute;z-index:-1;inset:-60% auto -60% -35%;width:35%;background:linear-gradient(90deg,transparent,#f4d58a20,transparent);transform:skewX(-22deg);animation:academy-iron-scan 5.8s ease-in-out infinite}
+.hero-mission-card>.hero-avatar{transform-origin:50% 90%;animation:academy-hero-hover 3.2s ease-in-out infinite}
+.hero-mission-actions>button:first-child{transition:transform .2s,box-shadow .2s}
+.hero-mission-actions>button:first-child:hover{transform:translateY(-2px);box-shadow:0 7px 16px #0f766e33}
+.hero-squad-launcher>span:nth-child(2){display:inline-block;animation:academy-hero-hover 2.7s ease-in-out infinite}
+.hero-squad-launcher.is-open>span:nth-child(2){animation:academy-hero-launch .45s ease-out}
+.hero-squad-panel{transform-origin:bottom right}
+.hero-squad-grid>button{position:relative;overflow:hidden}
+.hero-squad-grid>button:hover>.hero-avatar{animation:academy-hero-launch .48s ease-out}
+.content{animation:academy-page-enter .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes academy-page-enter{from{opacity:.65;transform:translateY(9px) scale(.996);filter:blur(1px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes academy-hero-hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes academy-hero-launch{0%{transform:translateY(12px) scale(.85);opacity:.7}65%{transform:translateY(-5px) scale(1.08)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes academy-iron-scan{0%,70%,100%{transform:translateX(0) skewX(-22deg);opacity:0}12%,28%{opacity:1}45%{transform:translateX(440%) skewX(-22deg);opacity:0}}
+@media(max-width:700px){.sidebar:after{display:none}.hero-mission-card:before{animation-duration:8s}.content{animation-duration:.28s}}
+@media(prefers-reduced-motion:reduce){.brand-mark:before,.brand-mark:after,.sidebar:after,.nav-item:after,.hero-mission-card:before,.hero-mission-card>.hero-avatar,.hero-squad-launcher>span:nth-child(2),.hero-squad-grid>button:hover>.hero-avatar,.content{animation:none!important;transition:none!important;transform:none!important}}
