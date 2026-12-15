@@ -2674,39 +2674,42 @@ button{max-width:100%;touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.academy-hero-feature-art .academy-hero-art{animation:none}.academy-hero-pick,.academy-hero-feature-copy button{transition:none}}
 
 
-/* EL ABBADY SIGNATURE IDENTITY — black, calligraphy gold, clear learning surfaces */
-:root{--ea-gold:#d6ad4b;--ea-gold-deep:#a87b25;--ea-ink:#11100e;--ea-paper:#f7f5ef;--ea-line:#e7dfcb;--ea-muted:#756f63}
-body{background:var(--ea-paper);color:#211e18}
-.sidebar{background:linear-gradient(180deg,#171511 0%,#0d0c0a 100%);border-left:1px solid #3b3020}
-.brand-mark{background:linear-gradient(145deg,#f2d27b,#a87820)!important;color:#17120a!important;box-shadow:0 5px 18px #d6ad4b35}
-.brand b{color:#f4e6c2!important}.brand small{color:#c9b47e!important}
-.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#d8b45c,#b88a32)!important;color:#17130c!important;box-shadow:0 5px 16px #d6ad4b22}
+
+/* EL ABBADY ACADEMY — refined identity inspired by the calligraphy mark */
+:root{--ea-navy:#17243b;--ea-blue:#2866a8;--ea-teal:#2b8c89;--ea-gold:#c39a4b;--ea-gold-soft:#f3ead7;--ea-paper:#f6f8fb;--ea-line:#e5e9ef;--ea-text:#1b2738}
+body{background:var(--ea-paper);color:var(--ea-text)}
+.sidebar{background:linear-gradient(180deg,#17243b 0%,#101a2c 100%);border-left:1px solid #263955}
+.brand-mark{background:linear-gradient(145deg,#243a5c,#14233b)!important;border:1px solid #c39a4b66!important;box-shadow:0 5px 16px #07152b24!important;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.brand b{color:#fff!important}.brand small{color:#b8c7db!important}
+.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#294e78,#236f79)!important;color:#fff!important;box-shadow:0 5px 16px #07152b24}
 .nav-item{transition:background .2s,color .2s,transform .2s}.nav-item:hover{transform:translateX(-2px)}
 .main{background:var(--ea-paper)}
-.topbar{background:#fffdf8;border-bottom:1px solid var(--ea-line);box-shadow:0 4px 22px #2b211008}
-.eyebrow{color:#9b7428!important;letter-spacing:.09em}
-.primary,.topbar .share-action,.academy-hero-feature-copy button{background:linear-gradient(135deg,#e7c56e,#b88b35)!important;color:#1b160b!important;border:1px solid #c59a43!important;box-shadow:0 6px 18px #b88b3522}
-.primary:hover,.academy-hero-feature-copy button:hover{filter:brightness(1.04);transform:translateY(-1px)}
-.secondary,.text-btn{border-color:#d6c69e!important;color:#75551c!important}
-.course-card,.stat-card,.list-card,.appearance-panel,.admin-command-center,.section-card,.widget-card{border-color:var(--ea-line)!important;box-shadow:0 10px 28px #33270d0a}
+.topbar{background:#fff;border-bottom:1px solid var(--ea-line);box-shadow:0 4px 22px #14243a08}
+.eyebrow{color:#a17b37!important;letter-spacing:.08em}
+.primary,.topbar .share-action,.academy-hero-feature-copy button{background:linear-gradient(135deg,#2d70b4,#245b91)!important;color:#fff!important;border:1px solid #255d91!important;box-shadow:0 6px 18px #245b9122}
+.primary:hover,.academy-hero-feature-copy button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.secondary,.text-btn{border-color:#d8c9a8!important;color:#8a682d!important}
+.course-card,.stat-card,.list-card,.appearance-panel,.admin-command-center,.section-card,.widget-card{border-color:var(--ea-line)!important;box-shadow:0 10px 28px #14243a0a}
 .stat-grid>*,.stat-card{border-radius:16px}
-.academy-hero-hall{background:radial-gradient(circle at 85% 10%,#6d5424 0,transparent 28%),linear-gradient(145deg,#171511,#090908)!important;border:1px solid #8c6b2e!important;box-shadow:0 18px 40px #1a140b20;color:#f5ead0}
-.academy-hero-hall h2,.academy-hero-feature-copy h3{color:#f7e6bb!important}
-.academy-hero-hall p,.academy-hero-pick small{color:#cfc2a4!important}
-.academy-hero-count{background:#d9b75f!important;color:#17120a!important}
-.academy-hero-feature{border:1px solid #9d7938!important;background:linear-gradient(110deg,#272116,#11100d)!important}
-.academy-hero-feature-copy small{color:#e2bd60!important}
-.academy-hero-pick{background:#211d16!important;border:1px solid #51432a!important;color:#f3e7cc!important}
-.academy-hero-pick.active{border-color:#e3bf62!important;background:#3b2d17!important;box-shadow:0 0 0 2px #d6ad4b33!important}
+.academy-hero-hall{background:radial-gradient(circle at 85% 10%,#315d7d 0,transparent 30%),linear-gradient(145deg,#172943,#101c30)!important;border:1px solid #c39a4b66!important;box-shadow:0 18px 40px #14243a20;color:#f6f8fc}
+.academy-hero-hall h2,.academy-hero-feature-copy h3{color:#fff!important}
+.academy-hero-hall p,.academy-hero-pick small{color:#d1ddec!important}
+.academy-hero-count{background:#e7d5ad!important;color:#24334a!important}
+.academy-hero-feature{border:1px solid #c39a4b55!important;background:linear-gradient(110deg,#203752,#17253b)!important}
+.academy-hero-feature-copy>small{color:#e3c27d!important}
+.academy-hero-pick{background:#ffffff0d!important;border:1px solid #ffffff24!important;color:#f5f7fb!important}
+.academy-hero-pick.active{border-color:#d6b56e!important;background:#ffffff1b!important;box-shadow:0 0 0 2px #d6b56e33!important}
 .academy-hero-pick .academy-hero-art{max-width:76px;height:82px}
 .academy-hero-roster{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-.mini-hero{border:1px solid #d5b15d!important;background:#f6edda!important;color:#76551d!important}
-.auth-shell .brand-mark{background:linear-gradient(145deg,#f2d27b,#a87820)!important}
+.mini-hero{border:1px solid #d9c69c!important;background:#f7f3e9!important;color:#34577b!important}
+.auth-shell .brand-mark{background:linear-gradient(145deg,#243a5c,#14233b)!important}
 .setup-card{border-top:4px solid var(--ea-gold)!important}
-footer{border-top:1px solid var(--ea-line);color:#81765e}
+footer{border-top:1px solid var(--ea-line);color:#78869a}
+.public-nav .brand-mark{width:46px;height:46px}
 @media(max-width:760px){
- .sidebar{background:#14120e}
- .topbar{background:#fffdf8}
+ .sidebar{background:#17243b}
+ .topbar{background:#fff}
  .academy-hero-roster{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  .academy-hero-pick .academy-hero-art{max-width:58px;height:62px}
  .academy-hero-pick b{font-size:9px}
