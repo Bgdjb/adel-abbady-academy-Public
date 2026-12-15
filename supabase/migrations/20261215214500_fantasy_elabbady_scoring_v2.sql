@@ -33,4 +33,4 @@ language sql set search_path = ''
 as $function$ select * from private.academy_fantasy_leaderboard_impl(p_grade_level); $function$;
 revoke all on function public.academy_fantasy_leaderboard(text) from public,anon;
 grant execute on function public.academy_fantasy_leaderboard(text) to authenticated;
-revoke all on function private.academy_fantasy_leaderboard_impl(text) from public,anon,authenticated;
+revoke all on function private.academy_fantasy_leaderboard_impl(text) from public,anon;\ngrant execute on function private.academy_fantasy_leaderboard_impl(text) to authenticated;
