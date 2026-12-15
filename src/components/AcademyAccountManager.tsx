@@ -1,17 +1,18 @@
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {Ban,CheckCircle2,RefreshCw,Search,ShieldCheck,Unlock,Users} from 'lucide-react';
-type Person={id:string;full_name:string;phone:string|null;parent_phone:string|null;academy_role:'admin'|'teacher'|'student'|'parent';requested_role:string;account_status:string;grade_level:string|null;created_at:string};
+type Person={id:string;full_name:string;phone?:string|null;parent_phone?:string|null;academy_role:'admin'|'teacher'|'student'|'parent';requested_role?:string;account_status:string;grade_level:string|null;created_at:string};
 type Control={user_id:string;is_blocked:boolean;reason:string|null};
 type Props={profile:{id:string;academy_role:'admin'|'teacher'};supabase:SupabaseClient;onMessage:(s:string)=>void;onError:(s:string)=>void};
 export default function AcademyAccountManager({profile,supabase,onMessage,onError}:Props){
  const [people,setPeople]=useState<Person[]>([]),[controls,setControls]=useState<Record<string,Control>>({}),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[busy,setBusy]=useState(false);
  const admin=profile.academy_role==='admin';
- const load=useCallback(async()=>{setBusy(true);const profileFields=admin?'id,full_name,phone,parent_phone,academy_role,requested_role,account_status,grade_level,created_at':'id,full_name,academy_role,account_status,grade_level,created_at';
- const [p,c]=await Promise.all([
-  supabase.from('academy_profiles').select(profileFields).order('created_at',{ascending:false}).limit(500),
-  admin?supabase.from('academy_account_controls').select('user_id,is_blocked,reason'):Promise.resolve({data:[],error:null})
- ]);setBusy(false);if(p.error){onError(p.error.message);return}if(c.error&&admin){onError(c.error.message);return}setPeople((p.data||[]) as Person[]);setControls(Object.fromEntries(((c.data||[]) as Control[]).map(x=>[x.user_id,x])))},[supabase,onError,admin]);
+ const load=useCallback(async()=>{setBusy(true);
+ const p=admin
+  ?await supabase.from('academy_profiles').select('id,full_name,phone,parent_phone,academy_role,requested_role,account_status,grade_level,created_at').order('created_at',{ascending:false}).limit(500)
+  :await supabase.from('academy_profiles').select('id,full_name,academy_role,account_status,grade_level,created_at').order('created_at',{ascending:false}).limit(500);
+ const c=admin?await supabase.from('academy_account_controls').select('user_id,is_blocked,reason'):{data:[] as Control[],error:null};
+ setBusy(false);if(p.error){onError(p.error.message);return}if(c.error&&admin){onError(c.error.message);return}setPeople((p.data||[]) as Person[]);setControls(Object.fromEntries(((c.data||[]) as Control[]).map(x=>[x.user_id,x])))},[supabase,onError,admin]);
  useEffect(()=>{void load()},[load]);
  const visible=useMemo(()=>people.filter(p=>{const q=query.trim().toLowerCase();const matches=!q||[p.full_name,admin?p.phone||'':'',admin?p.parent_phone||'':'',p.grade_level||''].some(x=>x.toLowerCase().includes(q));const blocked=!!controls[p.id]?.is_blocked;const status=filter==='all'||(filter==='blocked'&&blocked)||(filter==='pending'&&p.account_status==='pending')||(filter==='active'&&p.account_status==='active')||(filter==='students'&&p.academy_role==='student')||(filter==='teachers'&&p.academy_role==='teacher')||(filter==='parents'&&p.academy_role==='parent');return matches&&status}),[people,controls,query,filter]);
  async function setBlocked(p:Person,blocked:boolean){if(!admin)return;const reason=blocked?(window.prompt('اكتب سبب إيقاف الحساب:', 'مراجعة إدارية')||'إيقاف إداري'):null;if(blocked&&(!reason||!reason.trim()))return;setBusy(true);const {error}=await supabase.from('academy_account_controls').upsert({user_id:p.id,is_blocked:blocked,reason,updated_by:profile.id,updated_at:new Date().toISOString()},{onConflict:'user_id'});setBusy(false);if(error){onError(error.message);return}onMessage(blocked?'تم إيقاف الحساب من دخول مساحة الأكاديمية.':'تم إعادة تفعيل الحساب.');void load()}
