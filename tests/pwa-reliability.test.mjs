@@ -25,7 +25,7 @@ test('PWA manifest keeps its entry point and scope inside the GitHub Pages proje
 
 
 test('student home-screen shortcuts resolve to their intended in-app sections', () => {
-  assert.match(app, /'daily-life','achievements'\]\.includes\(requested\)/);
+  assert.match(app, /'daily-life','achievements','fantasy-league'\]\.includes\(requested\)/);
   assert.match(manifest.shortcuts.find((shortcut) => shortcut.name === 'مهامي اليومية والصلوات').url, /tab=daily-life/);
   assert.match(manifest.shortcuts.find((shortcut) => shortcut.name === 'الجوائز والإنجازات').url, /tab=achievements/);
 });
