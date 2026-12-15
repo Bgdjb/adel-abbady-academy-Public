@@ -2551,3 +2551,7 @@ button{max-width:100%;touch-action:manipulation}
 .fantasy-rules li{margin:2px 0}
 .fantasy-table{min-width:860px}
 @media(max-width:560px){.fantasy-table{min-width:790px}.fantasy-rules{padding:13px}.fantasy-rules ul{padding-right:17px}}
+
+.fantasy-my-rank{display:inline-flex;align-items:center;padding:7px 11px;border-radius:10px;background:#fff4d8;color:#815c16;font-size:11px;font-weight:900}
+.fantasy-table tbody tr.is-you{outline:2px solid #d8b65e;outline-offset:-2px;background:#fff8e6}
+.fantasy-you-tag{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:20px;background:#e9f2ff;color:#245a9f;font-size:9px;font-weight:800}
