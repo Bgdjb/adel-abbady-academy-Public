@@ -40,6 +40,6 @@ export default function AcademyMediaPlayer({title,mediaPath,lessonType,supabase,
    <label>السرعة<select value={speed} onChange={e=>changeSpeed(Number(e.target.value))}>{speeds.map(v=><option key={v} value={v}>{v}x</option>)}</select></label>
    {kind==='video'&&<button type="button" onClick={fullscreen} aria-label="ملء الشاشة"><Maximize2 size={17}/></button>}
   </div>
-  <p className="academy-media-hint"><Volume2 size={14}/> الصوت والتحكم في الإيقاف والاستكمال ومستوى الصوت متاح من أدوات المشغل. التوقف المؤقت يحفظ موضعك الحالي.</p>
+  <p className="academy-media-hint"><Volume2 size={14}/> الصوت والتحكم في الإيقاف والاستكمال ومستوى الصوت متاح من أدوات المشغل. يُحفظ تقدمك تلقائيًا لحساب الطالب، ويمكنك استكمال الدرس من آخر موضع.</p>
  </section>;
 }
