@@ -2800,3 +2800,7 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 @keyframes cape-flutter{from{transform:rotate(-8deg) skewY(-3deg)}to{transform:rotate(9deg) skewY(4deg)}}
 @media(prefers-reduced-motion:reduce){.brand-mark .spider-drop,.hero-menu-wrap .superman-hero:after,.joker-pop{animation:none!important;transition:none!important}}
 @media(max-width:600px){.brand-mark .spider-drop{font-size:14px}.hero-menu-wrap .superman-hero{font-size:21px;top:-11px}}
+
+/* Keep the descending web character visible beyond the icon edge. */
+.brand-mark{overflow:visible!important}
+.brand-mark>img{border-radius:inherit}
