@@ -2595,3 +2595,7 @@ button{max-width:100%;touch-action:manipulation}
 @keyframes hero-screen-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-.1deg)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 @media(max-width:700px){.topbar-title-row{gap:4px}.topbar-title-row h2{font-size:16px!important;max-width:calc(100vw - 185px)}.ironman-hero,.hulk-hero,.joker-hero{width:26px;height:26px;font-size:16px}.spider-hero{left:43px;top:-13px;font-size:20px}.superman-hero{right:5px;font-size:18px}.smash-word{font-size:clamp(26px,10vw,54px)}}
 @media(prefers-reduced-motion:reduce){.spider-hero,.superman-hero,.hero-smashing,.hero-smash-overlay,.smash-word,.crack-mark{animation:none!important}.mini-hero{transition:none}}
+
+/* Iron Man repulsor beam */
+.ironman-hero.iron-blasting:after{content:"";position:absolute;right:100%;top:50%;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,transparent,#fbbf24,#38bdf8);box-shadow:0 0 9px #38bdf8,0 0 16px #fbbf24;transform:translateY(-50%);animation:repulsor-fire .58s ease-out forwards;pointer-events:none}
+@keyframes repulsor-fire{0%{width:0;opacity:0}20%{opacity:1}75%{width:105px;opacity:1}100%{width:130px;opacity:0}}
