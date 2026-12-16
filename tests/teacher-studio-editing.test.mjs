@@ -20,6 +20,6 @@ test('student learning room shows real lesson progress and teacher summaries',()
  assert.match(student,/academy_lesson_progress/);
  assert.match(student,/eq\('student_id',studentId\)/);
  assert.match(student,/student-course-progress/);
- assert.match(student,/student-lesson-summary/);
+ assert.match(student,/student-learning-summary/);
  assert.match(student,/completed_at/);
 });

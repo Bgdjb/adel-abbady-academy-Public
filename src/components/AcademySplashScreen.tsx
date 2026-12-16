@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, BookOpen, GraduationCap, Sparkles, Star, Trophy } from 'lucide-react';
+import { Award, BookOpen, Trophy, Sparkles, Star, Trophy } from 'lucide-react';
 
 export default function AcademySplashScreen(){
   const [messageIndex,setMessageIndex]=useState(0);
@@ -11,7 +11,7 @@ export default function AcademySplashScreen(){
   return <main className="academy-splash" dir="rtl" aria-label="جارٍ تحميل أكاديمية عادل عبادي">
     <div className="splash-glow splash-glow-one"/><div className="splash-glow splash-glow-two"/>
     <div className="splash-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
-    <div className="splash-brand"><span className="splash-brand-mark"><GraduationCap size={23}/></span><div><b>ADEL ABBADY</b><small>ENGLISH ACADEMY</small></div></div>
+    <div className="splash-brand"><span className="splash-brand-mark"><Trophy size={23}/></span><div><b>ADEL ABBADY</b><small>ENGLISH ACADEMY</small></div></div>
     <section className="splash-center">
       <div className="splash-art-wrap">
         <div className="splash-orbit orbit-outer"/><div className="splash-orbit orbit-inner"/>
