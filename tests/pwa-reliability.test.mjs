@@ -46,7 +46,7 @@ test('mobile academy navigation and account access remain reachable on small scr
 });
 
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v18/);
+  assert.match(worker, /adel-academy-shell-v19/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
 });
@@ -120,4 +120,18 @@ test('universal share inbox supports shared files, selected text, links and erro
   assert.match(shareSystem, /usImport/);
   assert.match(shareSystem, /share-error/);
   assert.match(worker, /share-target/);
+});
+
+test('offline cache preloads games and dictionary as separate navigation documents', () => {
+  assert.match(worker, /new URL\('\.\/funny\/index\.html', scopeUrl\)/);
+  assert.match(worker, /new URL\('\.\/dictionary\/index\.html', scopeUrl\)/);
+  assert.match(worker, /await cache\.put\(request, response\.clone\(\)\)/);
+  assert.match(worker, /const normalizedUrl = new URL\(url\.pathname, url\.origin\)\.toString\(\)/);
+});
+
+test('opening a nested game or dictionary page never overwrites the main app shell cache', () => {
+  assert.match(worker, /const isAppShell = url\.pathname === scopePath/);
+  assert.match(worker, /if \(isAppShell\) await cache\.put\(appEntry, response\.clone\(\)\)/);
+  assert.match(worker, /const cachedPage = await caches\.match\(request, \{ ignoreSearch: true \}\)/);
+  assert.match(worker, /return isAppShell \? \(\(await caches\.match\(appEntry\)\) \|\| Response\.error\(\)\) : Response\.error\(\)/);
 });
