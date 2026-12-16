@@ -1,8 +1,8 @@
 {
   "id": "/adel-abbady-academy-Public/",
-  "name": "العبادي أكاديمي | ADEL ABBADY ACADEMY",
-  "short_name": "العبادي أكاديمي",
-  "description": "منصة العبادي أكاديمي لتعلّم اللغة الإنجليزية مع الأستاذ عادل العبادي.",
+  "name": "ADEL ABBADY ENGLISH ACADEMY | أكاديمية العبادي",
+  "short_name": "أكاديمية العبادي",
+  "description": "ADEL ABBADY ENGLISH ACADEMY — منصة تعليم اللغة الإنجليزية مع الأستاذ عادل العبادي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/adel-abbady-academy-Public/?source=pwa",
@@ -21,7 +21,7 @@
   ],
   "icons": [
     {
-      "src": "/adel-abbady-academy-Public/academy-icon.svg",
+      "src": "/adel-abbady-academy-Public/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
@@ -54,5 +54,4 @@
       "url": "/adel-abbady-academy-Public/?tab=achievements"
     }
   ]
-
 }
