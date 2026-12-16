@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
+<defs>
+ <linearGradient id="panel" x1="25" y1="15" x2="495" y2="405" gradientUnits="userSpaceOnUse"><stop stop-color="#172b48"/><stop offset="1" stop-color="#070e1c"/></linearGradient>
+ <linearGradient id="gold" x1="150" y1="80" x2="365" y2="355" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1b5"/><stop offset=".35" stop-color="#f3c75e"/><stop offset=".72" stop-color="#d89a32"/><stop offset="1" stop-color="#98601d"/></linearGradient>
+ <filter id="glow" x="65" y="20" width="390" height="390" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect x="8" y="8" width="504" height="404" rx="34" fill="url(#panel)" stroke="#b98a39" stroke-opacity=".55" stroke-width="2"/>
+<circle cx="260" cy="198" r="165" stroke="#e5bd6c" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="260" cy="198" r="135" stroke="#e5bd6c" stroke-opacity=".17" stroke-width="2" stroke-dasharray="5 11"/>
+<ellipse cx="260" cy="330" rx="120" ry="22" fill="#e8b74f" opacity=".2" filter="url(#glow)"/>
+<path d="M178 95h164l-10 94c-5 56-32 100-72 128-40-28-67-72-72-128Z" fill="url(#gold)" stroke="#fff0b5" stroke-width="8" stroke-linejoin="round"/>
+<path d="M179 125h-60c0 73 31 116 96 130m126-130h60c0 73-31 116-96 130" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+<path d="M260 317v39m-55 0h110v19H205z" fill="url(#gold)" stroke="#fff0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="m260 37 13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4Z" fill="#ffe9a1"/>
+<path d="m95 190 8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3Z" fill="#e9bb5b"/>
+<path d="m425 190 8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3Z" fill="#e9bb5b"/>
+<path d="M104 305c23 26 49 40 77 45m260-45c-23 26-49 40-77 45" stroke="#dba84b" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<circle cx="130" cy="91" r="5" fill="#fff0b5"/><circle cx="390" cy="91" r="5" fill="#fff0b5"/><circle cx="90" cy="275" r="4" fill="#fff0b5"/><circle cx="430" cy="275" r="4" fill="#fff0b5"/>
+</svg>
