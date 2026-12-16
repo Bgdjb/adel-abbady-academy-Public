@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adel-academy-shell-v18';
+const CACHE_NAME = 'adel-academy-shell-v19';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
 const coreFiles = [
@@ -8,6 +8,9 @@ const coreFiles = [
   new URL('./academy-social.svg', scopeUrl).toString(),
   new URL('./manifest.webmanifest', scopeUrl).toString(),
   new URL('./share-system.js', scopeUrl).toString(),
+  // Cache the standalone learning areas too; they are separate navigation documents.
+  new URL('./funny/index.html', scopeUrl).toString(),
+  new URL('./dictionary/index.html', scopeUrl).toString(),
 ];
 
 self.addEventListener('install', (event) => {
@@ -65,14 +68,27 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).then(async (response) => {
-        if (response.ok) {
-          const copy = response.clone();
+        if (response.ok && response.type !== 'opaque') {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put(appEntry, copy);
+          // Keep each navigation document in its own cache key. In particular,
+          // an iframe visit to /funny/ must never replace the main app shell.
           await cache.put(request, response.clone());
+          const normalizedUrl = new URL(url.pathname, url.origin).toString();
+          await cache.put(normalizedUrl, response.clone());
+          const scopePath = new URL(self.registration.scope).pathname;
+          const isAppShell = url.pathname === scopePath
+            || url.pathname === new URL(appEntry).pathname;
+          if (isAppShell) await cache.put(appEntry, response.clone());
         }
         return response;
-      }).catch(async () => (await caches.match(request, { ignoreSearch: true })) || (await caches.match(appEntry)) || Response.error())
+      }).catch(async () => {
+        const cachedPage = await caches.match(request, { ignoreSearch: true });
+        if (cachedPage) return cachedPage;
+        const scopePath = new URL(self.registration.scope).pathname;
+        const isAppShell = url.pathname === scopePath
+          || url.pathname === new URL(appEntry).pathname;
+        return isAppShell ? ((await caches.match(appEntry)) || Response.error()) : Response.error();
+      })
     );
     return;
   }
