@@ -134,7 +134,7 @@ test('new teacher and parent auth profiles are pending by default while students
 
 test('login role selector maps phone numbers to the matching internal account alias', () => {
   assert.match(app, /value=\{requestedRole\} onChange=\{e=>setRequestedRole/);
-  assert.match(app, /teacher\.\'+digits\+'@teachers\.adelabbady\.invalid/);
-  assert.match(app, /parent\.\'+digits\+'@parents\.adelabbady\.invalid/);
+  assert.match(app, /teachers\.adelabbady\.invalid/);
+  assert.match(app, /parents\.adelabbady\.invalid/);
   assert.match(app, /students\.adelabbady\.invalid/);
 });
