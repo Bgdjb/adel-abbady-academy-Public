@@ -2860,3 +2860,15 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .auth-brand{background:linear-gradient(145deg,#101d36,#1d3558 72%,#6f5527)!important}
 .auth-brand>span{color:#f1d88c!important}
 .auth-form .eyebrow{color:#9b7429!important}
+
+
+/* Interactive Superman cape menu control */
+.hero-menu-wrap .superman-cape-toggle{position:absolute;z-index:6;right:5px;top:-22px;width:62px;height:68px;padding:0;border:0;background:transparent;display:grid;place-items:start center;cursor:pointer;overflow:visible}
+.hero-menu-wrap .superman-cape-toggle:focus-visible{outline:2px solid #e6c77e;outline-offset:3px;border-radius:12px}
+.hero-menu-wrap .superman-cape-toggle .superman-hero-art{position:relative;z-index:2;right:auto;top:auto;width:51px;height:65px;object-fit:contain;filter:drop-shadow(0 3px 4px #07152b66);transition:transform .35s ease}
+.hero-menu-wrap .superman-cape-toggle .superman-cape{position:absolute;z-index:1;top:22px;right:10px;width:42px;height:37px;background:linear-gradient(145deg,#f04c55,#a51d32);clip-path:polygon(17% 0,83% 0,100% 100%,50% 73%,0 100%);transform-origin:50% 0;transition:width .42s ease,height .42s ease,transform .42s ease,filter .42s ease;filter:drop-shadow(0 2px 2px #07152b55)}
+.hero-menu-wrap .superman-cape-toggle.cape-open .superman-cape{width:60px;height:54px;transform:translateY(3px) rotate(-5deg);filter:drop-shadow(0 5px 5px #07152b55)}
+.hero-menu-wrap .superman-cape-toggle.cape-closed .superman-cape{width:31px;height:27px;transform:translateY(-2px) rotate(5deg)}
+.hero-menu-wrap .superman-cape-toggle.cape-open .superman-hero-art{transform:translateY(2px) rotate(-5deg)}
+.hero-menu-wrap .superman-cape-toggle.cape-closed .superman-hero-art{transform:translateY(-2px) scale(.94)}
+@media(prefers-reduced-motion:reduce){.hero-menu-wrap .superman-cape-toggle *{transition:none!important}}
