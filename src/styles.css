@@ -2845,7 +2845,7 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .funny-ironman-stage span{font-size:11px;color:#d7dfeb}
 @keyframes spider-lower{0%,100%{transform:translateY(-3px)}50%{transform:translateY(12px)}}
 @media(max-width:700px){.spider-drop-art{width:34px;height:42px}.hero-menu-wrap .superman-hero-art{width:45px;height:55px;top:-27px}.hero-menu-wrap.menu-is-open .superman-hero-art{transform:translate(-13px,16px) rotate(-17deg) scale(1.04)}.funny-ironman-stage{min-height:100px;padding:8px 12px}.funny-ironman-stage img{width:112px;height:95px}.hero-avatar-image{width:72px;height:88px}}
-@media(prefers-reduced-motion:reduce){.spider-drop-art,.hero-menu-wrap .superman-hero-art{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.spider-drop-art,.hero-menu-wrap .superman-hero-art{animation:none!important;animation:none;transition:none}}
 
 .brand-mark img.spider-drop-art{width:39px!important;height:48px!important;max-width:none!important;object-fit:contain!important;border-radius:0!important;position:absolute!important;z-index:8!important;right:-5px!important;top:-16px!important;background:transparent!important;padding:0!important;margin:0!important}
 @media(max-width:700px){.brand-mark img.spider-drop-art{width:34px!important;height:42px!important}}
