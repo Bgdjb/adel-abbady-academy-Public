@@ -3057,3 +3057,22 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .public-home-comic .academy-qr-fab{bottom:78px}
 .academy-home-shortcuts{max-width:1180px;margin:16px auto 28px;padding:0 4px}
 .academy-home-shortcuts .public-quick-heading h3{font-size:19px;margin:6px 0}
+
+/* Academy course-first navigation refresh */
+.academy-my-courses-first{margin:0 auto 18px;max-width:1240px}
+.academy-my-courses-first .section-head{margin-bottom:12px}
+.academy-my-courses-first .section-head h3{font-size:21px;margin:4px 0}
+.academy-comic-home-art{max-width:1240px;margin:14px auto 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(190px,.7fr);align-items:center;gap:18px;padding:14px;border:1px solid var(--academy-line,#dbe5e3);border-radius:18px;background:var(--surface,#fff);overflow:hidden}
+.academy-comic-home-art img{display:block;width:100%;max-height:250px;object-fit:cover;border-radius:13px;animation:academyComicFloat 6s ease-in-out infinite}
+.academy-comic-home-art h3{font-size:20px;margin:7px 0}
+.academy-comic-home-art p{font-size:12px;line-height:1.8;opacity:.72;margin:0}
+@keyframes academyComicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.academy-home-mini-stats{max-width:1240px;margin:12px auto}
+.academy-home-mini-stats .stat-grid{gap:8px}
+.academy-home-mini-stats .stat-grid>*{padding:10px;min-height:64px}
+.top-notifications{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--academy-line,#dbe5e3);border-radius:10px;background:var(--surface,#fff);color:inherit;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.top-notifications:hover{border-color:var(--academy-accent,#0f8b83)}
+.parent-link-fab{touch-action:none;user-select:none;cursor:grab}
+.parent-link-fab:active{cursor:grabbing}
+@media(max-width:650px){.academy-comic-home-art{grid-template-columns:1fr;gap:9px;padding:10px}.academy-comic-home-art img{max-height:190px}.academy-comic-home-art h3{font-size:17px}.top-notifications span{display:none}.academy-home-mini-stats .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.academy-comic-home-art img{animation:none}}

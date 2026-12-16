@@ -65,7 +65,7 @@ export default function PwaInstall() {
     }
   }
 
-  if (installed) return <span className="pwa-installed" role="status"><CheckCircle2 size={14}/> التطبيق مثبت</span>;
+  if (installed) return null;
 
   return <div className="pwa-install-wrap">
     <button className="pwa-install-button" type="button" onClick={install} disabled={installing} aria-expanded={help}>
