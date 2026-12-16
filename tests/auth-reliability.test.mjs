@@ -146,7 +146,7 @@ test('admins can promote active student accounts through the guarded role-review
   assert.ok(manager.includes('async function changeRole'));
   assert.ok(manager.includes("supabase.rpc('admin_review_academy_account'"));
   assert.ok(manager.includes('option value="admin">أدمن'));
-  assert.ok(migration.includes("v_previous_status = 'active'"));
+  assert.ok(migration.includes("admin_assignment_requires_active_account"));
   assert.ok(migration.includes('private.academy_platform_owners'));
   assert.ok(migration.includes('platform_owner_only'));
   assert.ok(migration.includes('self_role_change_not_allowed'));
