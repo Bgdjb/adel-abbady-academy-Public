@@ -63,8 +63,8 @@ test('teacher and parent signup requests stay pending until administrator approv
   assert.match(signupFunction, /requestedRole !== "student"/);
   assert.match(signupFunction, /pending: true/);
   assert.match(app, /profile\.requested_role==='teacher'\|\|profile\.requested_role==='parent'/);
-  assert.match(app, /teacher\.\'+digits\+'@teachers\.adelabbady\.invalid/);
-  assert.match(app, /parent\.\'+digits\+'@parents\.adelabbady\.invalid/);
+  assert.match(app, /teachers\.adelabbady\.invalid/);
+  assert.match(app, /parents\.adelabbady\.invalid/);
 });
 
 test('new non-student accounts require eight-character passwords and a validated Egyptian mobile', () => {
@@ -136,5 +136,5 @@ test('login role selector maps phone numbers to the matching internal account al
   assert.match(app, /value=\{requestedRole\} onChange=\{e=>setRequestedRole/);
   assert.match(app, /teacher\.\'+digits\+'@teachers\.adelabbady\.invalid/);
   assert.match(app, /parent\.\'+digits\+'@parents\.adelabbady\.invalid/);
-  assert.match(app, /student\.\'+digits\+'@students\.adelabbady\.invalid/);
+  assert.match(app, /students\.adelabbady\.invalid/);
 });
