@@ -1,23 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
 <defs>
- <linearGradient id="bg" x1="30" y1="20" x2="482" y2="492" gradientUnits="userSpaceOnUse"><stop stop-color="#17243b"/><stop offset="1" stop-color="#050b16"/></linearGradient>
- <linearGradient id="gold" x1="120" y1="90" x2="390" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0ad"/><stop offset=".34" stop-color="#f2c75f"/><stop offset=".7" stop-color="#d79a32"/><stop offset="1" stop-color="#9d641c"/></linearGradient>
- <linearGradient id="shine" x1="180" y1="100" x2="330" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#e4ad45"/></linearGradient>
- <filter id="shadow" x="75" y="55" width="362" height="410" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter>
+ <linearGradient id="bg" x1="55" y1="28" x2="460" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F9FF"/><stop offset="1" stop-color="#E5F0FF"/></linearGradient>
+ <linearGradient id="brain" x1="140" y1="95" x2="390" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#6CB8FF"/><stop offset="1" stop-color="#2457B8"/></linearGradient>
+ <filter id="shadow" x="70" y="35" width="390" height="355" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="14"/></filter>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<rect x="15" y="15" width="482" height="482" rx="100" fill="none" stroke="#c99a42" stroke-opacity=".62" stroke-width="5"/>
-<circle cx="256" cy="235" r="178" fill="none" stroke="#e5bb65" stroke-opacity=".15" stroke-width="2"/>
-<circle cx="256" cy="235" r="145" fill="none" stroke="#e5bb65" stroke-opacity=".12" stroke-width="2" stroke-dasharray="5 12"/>
-<ellipse cx="256" cy="412" rx="142" ry="22" fill="#000" opacity=".55" filter="url(#shadow)"/>
-<path d="M163 125h186l-12 112c-6 65-35 116-81 148-46-32-75-83-81-148Z" fill="url(#gold)" stroke="#fff0b3" stroke-width="9" stroke-linejoin="round"/>
-<path d="M164 158H96c-1 86 37 137 113 153m139-153h68c1 86-37 137-113 153" fill="none" stroke="url(#gold)" stroke-width="25" stroke-linecap="round"/>
-<path d="M164 158H96c-1 86 37 137 113 153m139-153h68c1 86-37 137-113 153" fill="none" stroke="#fff0b3" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
-<path d="M256 385v42m-66 0h132v22H190z" fill="url(#gold)" stroke="#fff0b3" stroke-width="6" stroke-linejoin="round"/>
-<path d="M220 405h72" stroke="#9b641f" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
-<path d="m256 52 15 31 35 5-25 24 6 35-31-17-31 17 6-35-25-24 35-5Z" fill="url(#shine)" stroke="#fff0b3" stroke-width="3"/>
-<path d="m105 250 9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3Z" fill="#e5b44f"/>
-<path d="m407 250 9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3Z" fill="#e5b44f"/>
-<path d="M120 362c22 25 43 40 69 47m203-47c-22 25-43 40-69 47" fill="none" stroke="#dca94b" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-<circle cx="137" cy="115" r="5" fill="#ffe9a1"/><circle cx="377" cy="115" r="5" fill="#ffe9a1"/>
+<rect x="18" y="18" width="484" height="384" rx="34" fill="url(#bg)"/>
+<ellipse cx="260" cy="344" rx="145" ry="20" fill="#214F91" opacity=".14" filter="url(#shadow)"/>
+<circle cx="260" cy="206" r="145" fill="#D5E8FF" opacity=".55"/>
+<path d="M248 116c-10-24-39-34-61-21-14 8-21 23-19 39-25-2-46 18-46 43 0 10 4 20 10 27-19 14-23 42-8 61 8 10 19 16 32 17-3 24 14 46 38 49 13 2 25-2 34-10 8 10 20 16 34 16V111c-5 0-10 2-14 5Z" fill="url(#brain)" stroke="#1D4F9B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M272 116c10-24 39-34 61-21 14 8 21 23 19 39 25-2 46 18 46 43 0 10-4 20-10 27 19 14 23 42 8 61-8 10-19 16-32 17 3 24-14 46-38 49-13 2-25-2-34-10-8 10-20 16-34 16V111c5 0 10 2 14 5Z" fill="url(#brain)" stroke="#1D4F9B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M260 118v216M184 145c20 4 31 19 28 38m-66 15c19-2 35 9 38 28m-17 58c19-8 37-1 45 17m104-156c-20 4-31 19-28 38m66 15c-19-2-35 9-38 28m17 58c-19-8-37-1-45 17" stroke="#CBE5FF" stroke-width="9" stroke-linecap="round"/>
+<path d="M93 118l9 18 20 3-15 14 4 20-18-10-18 10 3-20-14-14 20-3 9-18Z" fill="#F0C66F"/>
+<path d="m420 102 7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-14Z" fill="#4D9DEB"/>
+<circle cx="106" cy="282" r="8" fill="#F0C66F"/><circle cx="414" cy="292" r="10" fill="#75B9F5"/>
+<rect x="185" y="355" width="150" height="12" rx="6" fill="#9CC8F2" opacity=".65"/>
 </svg>
