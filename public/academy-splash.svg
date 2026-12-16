@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" fill="none" role="img" aria-labelledby="t d"><title id="t">ADEL ABBADY English Academy learning mascot</title><desc id="d">Illustrated blue brain with books, notebook, pencil and a golden trophy with a red heart.</desc><defs><linearGradient id="b" x1="210" y1="70" x2="430" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#79C3FF"/><stop offset="1" stop-color="#2457B8"/></linearGradient><linearGradient id="g" x1="490" y1="270" x2="560" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE49A"/><stop offset="1" stop-color="#D99A27"/></linearGradient><linearGradient id="bk" x1="90" y1="350" x2="250" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#67B8F5"/><stop offset="1" stop-color="#2457B8"/></linearGradient></defs>
-<ellipse cx="320" cy="443" rx="245" ry="15" fill="#244F85" opacity=".13"/>
-<path d="m125 118 8 17 19 3-14 13 4 19-17-9-17 9 3-19-14-13 19-3 9-17Z" fill="#EFC56A"/><circle cx="500" cy="104" r="9" fill="#EFC56A"/><path d="M493 72c12-13 32-5 32 10 0 14-18 27-32 36-14-9-32-22-32-36 0-15 20-23 32-10Z" fill="#E85B63" stroke="#B83D4C" stroke-width="4"/>
-<path d="M304 83c-13-28-49-39-75-23-17 10-25 28-22 47-30-3-55 21-55 51 0 12 4 23 12 32-23 17-28 50-10 73 9 12 23 19 38 20-4 29 17 55 45 59 16 2 30-3 41-13 9 12 24 19 40 19V77c-6 0-11 2-14 6Z" fill="url(#b)" stroke="#1D4F9B" stroke-width="8" stroke-linejoin="round"/>
-<path d="M336 83c13-28 49-39 75-23 17 10 25 28 22 47 30-3 55 21 55 51 0 12-4 23-12 32 23 17 28 50 10 73-9 12-23 19-38 20 4 29-17 55-45 59-16 2-30-3-41-13-9 12-24 19-40 19V77c6 0 11 2 14 6Z" fill="url(#b)" stroke="#1D4F9B" stroke-width="8" stroke-linejoin="round"/>
-<path d="M320 88v253M232 119c23 5 37 23 33 45m-80 19c23-2 42 11 45 34m-19 68c22-9 44-1 53 20m112-186c-23 5-37 23-33 45m80 19c-23-2-42 11-45 34m19 68c-22-9-44-1-53 20" stroke="#CBE7FF" stroke-width="10" stroke-linecap="round"/>
-<path d="M274 255c0-7 5-12 11-12s11 5 11 12m39 0c0-7 5-12 11-12s11 5 11 12M294 282c15 17 37 17 52 0" stroke="#123F80" stroke-width="7" stroke-linecap="round"/>
-<path d="m72 378 155-24 20 22-157 29-18-27Z" fill="#F2C66D" stroke="#173F78" stroke-width="6" stroke-linejoin="round"/><path d="m90 405 158-25 17 25-157 29-18-29Z" fill="url(#bk)" stroke="#173F78" stroke-width="6" stroke-linejoin="round"/><path d="m107 434 157-25 15 23-155 29-17-27Z" fill="#F5F8FC" stroke="#173F78" stroke-width="6" stroke-linejoin="round"/><path d="m91 389 153-25m-137 53 151-25m-135 53 150-25" stroke="#FFF" stroke-width="4" opacity=".8"/>
-<path d="m375 382 84-22 35 48-91 23-28-49Z" fill="#F7FAFF" stroke="#173F78" stroke-width="6" stroke-linejoin="round"/><path d="m375 382 34 49m50-71 35 48m-76-15 62-16m-47 36 62-16" stroke="#6AADE8" stroke-width="4" stroke-linecap="round"/><path d="m430 355 94-95 16 15-94 96-16-16Z" fill="#EFC56A" stroke="#173F78" stroke-width="6" stroke-linejoin="round"/><path d="m524 260 13-13 16 15-13 13-16-15Z" fill="#E88C72" stroke="#173F78" stroke-width="5" stroke-linejoin="round"/><path d="m430 355-5 22 21-6" fill="#F2C66D" stroke="#173F78" stroke-width="5" stroke-linejoin="round"/>
-<path d="M500 295h68v51c0 27-15 43-34 43s-34-16-34-43v-51Z" fill="url(#g)" stroke="#8C611A" stroke-width="7" stroke-linejoin="round"/><path d="M500 307h-24c-2 28 9 43 31 46m61-46h24c2 28-9 43-31 46" stroke="#D99A27" stroke-width="10" stroke-linecap="round"/><path d="M534 390v22m-28 9h56" stroke="#8C611A" stroke-width="8" stroke-linecap="round"/><path d="M534 315c-12-13-29-5-29 9 0 12 16 24 29 33 13-9 29-21 29-33 0-14-17-22-29-9Z" fill="#E84F5B" stroke="#B83D4C" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
+<defs>
+ <linearGradient id="bg" x1="55" y1="28" x2="460" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F9FF"/><stop offset="1" stop-color="#E5F0FF"/></linearGradient>
+ <linearGradient id="brain" x1="140" y1="95" x2="390" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#6CB8FF"/><stop offset="1" stop-color="#2457B8"/></linearGradient>
+ <filter id="shadow" x="70" y="35" width="390" height="355" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect x="18" y="18" width="484" height="384" rx="34" fill="url(#bg)"/>
+<ellipse cx="260" cy="344" rx="145" ry="20" fill="#214F91" opacity=".14" filter="url(#shadow)"/>
+<circle cx="260" cy="206" r="145" fill="#D5E8FF" opacity=".55"/>
+<path d="M248 116c-10-24-39-34-61-21-14 8-21 23-19 39-25-2-46 18-46 43 0 10 4 20 10 27-19 14-23 42-8 61 8 10 19 16 32 17-3 24 14 46 38 49 13 2 25-2 34-10 8 10 20 16 34 16V111c-5 0-10 2-14 5Z" fill="url(#brain)" stroke="#1D4F9B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M272 116c10-24 39-34 61-21 14 8 21 23 19 39 25-2 46 18 46 43 0 10-4 20-10 27 19 14 23 42 8 61-8 10-19 16-32 17 3 24-14 46-38 49-13 2-25-2-34-10-8 10-20 16-34 16V111c5 0 10 2 14 5Z" fill="url(#brain)" stroke="#1D4F9B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M260 118v216M184 145c20 4 31 19 28 38m-66 15c19-2 35 9 38 28m-17 58c19-8 37-1 45 17m104-156c-20 4-31 19-28 38m66 15c-19-2-35 9-38 28m17 58c-19-8-37-1-45 17" stroke="#CBE5FF" stroke-width="9" stroke-linecap="round"/>
+<path d="M93 118l9 18 20 3-15 14 4 20-18-10-18 10 3-20-14-14 20-3 9-18Z" fill="#F0C66F"/>
+<path d="m420 102 7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-14Z" fill="#4D9DEB"/>
+<circle cx="106" cy="282" r="8" fill="#F0C66F"/><circle cx="414" cy="292" r="10" fill="#75B9F5"/>
+<rect x="185" y="355" width="150" height="12" rx="6" fill="#9CC8F2" opacity=".65"/>
 </svg>
