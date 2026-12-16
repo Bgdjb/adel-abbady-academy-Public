@@ -1,8 +1,8 @@
 {
   "id": "/adel-abbady-academy-Public/",
-  "name": "أكاديمية العبادي للغة الإنجليزية | ADEL ABBADY ENGLISH ACADEMY",
-  "short_name": "العبادي",
-  "description": "أكاديمية العبادي مع الأستاذ عادل العبادي لتعلّم اللغة الإنجليزية من خلال الشرح والتدريبات والاختبارات ومتابعة التقدم.",
+  "name": "العبادي أكاديمي | ADEL ABBADY ACADEMY",
+  "short_name": "العبادي أكاديمي",
+  "description": "منصة العبادي أكاديمي لتعلّم اللغة الإنجليزية مع الأستاذ عادل العبادي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/adel-abbady-academy-Public/?source=pwa",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#17243b",
-  "theme_color": "#17243b",
+  "background_color": "#102744",
+  "theme_color": "#102744",
   "categories": [
     "education",
     "productivity"
@@ -29,59 +29,19 @@
   ],
   "shortcuts": [
     {
-      "name": "مهامي اليومية والصلوات",
-      "short_name": "روتيني اليومي",
-      "url": "/adel-abbady-academy-Public/?tab=daily-life",
-      "icons": [
-        {
-          "src": "/adel-abbady-academy-Public/academy-icon.svg",
-          "sizes": "any"
-        }
-      ]
+      "name": "القاموس",
+      "short_name": "القاموس",
+      "url": "/adel-abbady-academy-Public/dictionary/"
     },
     {
       "name": "معمل الإنجليزي",
       "short_name": "التدريب",
-      "url": "/adel-abbady-academy-Public/?tab=practice",
-      "icons": [
-        {
-          "src": "/adel-abbady-academy-Public/academy-icon.svg",
-          "sizes": "any"
-        }
-      ]
+      "url": "/adel-abbady-academy-Public/?tab=practice"
     },
     {
       "name": "الكورسات",
       "short_name": "الكورسات",
-      "url": "/adel-abbady-academy-Public/?tab=courses",
-      "icons": [
-        {
-          "src": "/adel-abbady-academy-Public/academy-icon.svg",
-          "sizes": "any"
-        }
-      ]
-    },
-    {
-      "name": "الجوائز والإنجازات",
-      "short_name": "الجوائز",
-      "url": "/adel-abbady-academy-Public/?tab=achievements",
-      "icons": [
-        {
-          "src": "/adel-abbady-academy-Public/academy-icon.svg",
-          "sizes": "any"
-        }
-      ]
-    },
-    {
-      "name": "شهاداتي",
-      "short_name": "الشهادات",
-      "url": "/adel-abbady-academy-Public/?tab=certificates",
-      "icons": [
-        {
-          "src": "/adel-abbady-academy-Public/academy-icon.svg",
-          "sizes": "any"
-        }
-      ]
+      "url": "/adel-abbady-academy-Public/?tab=courses"
     }
   ],
   "share_target": {
