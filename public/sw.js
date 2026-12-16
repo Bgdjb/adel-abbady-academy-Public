@@ -6,6 +6,7 @@ const coreFiles = [
   appEntry,
   new URL('./academy-icon.svg', scopeUrl).toString(),
   new URL('./favicon.svg', scopeUrl).toString(),
+  new URL('./favicon-96.png', scopeUrl).toString(),
   new URL('./academy-splash.svg', scopeUrl).toString(),
   new URL('./academy-social.svg', scopeUrl).toString(),
   new URL('./manifest.webmanifest', scopeUrl).toString(),
