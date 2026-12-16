@@ -24,7 +24,7 @@ self.addEventListener('install', (event) => {
           const shell = await cache.match(appEntry);
           if (shell) {
             const html = await shell.clone().text();
-            const assets = [...html.matchAll(/(?:src|href)=["']([^"']+\\.(?:js|css)(?:\\?[^"']*)?)["']/g)]
+            const assets = [...html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)]
               .map((match) => new URL(match[1], scopeUrl).toString());
             await Promise.all(assets.map(async (asset) => {
               try { await cache.add(asset); } catch (error) { console.warn('Offline bundle skipped:', asset, error); }
