@@ -46,7 +46,7 @@ test('mobile academy navigation and account access remain reachable on small scr
 });
 
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v19/);
+  assert.match(worker, /adel-academy-shell-v24/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
 });
@@ -58,10 +58,11 @@ test('QR wordmark overlay is positioned relative to the QR image, not the dialog
   assert.match(await readFile(new URL('../src/styles.css', import.meta.url), 'utf8'), /\.academy-qr-image\{position:relative/);
 });
 
-test('offline QR is embedded locally and branded with the Arabic academy name', () => {
-  assert.match(academyQr, /data:image\/png;base64,/);
-  assert.match(academyQr, /العبادي/);
-  assert.match(academyQr, /download="QR-العبادي\.svg"/);
+test('QR is generated from the live academy URL and offers an SVG version', () => {
+  assert.match(academyQr, /qrPngUrl=.*api\.qrserver\.com/);
+  assert.match(academyQr, /qrSvgUrl=.*format=svg/);
+  assert.match(academyQr, /encodeURIComponent\(academyUrl\)/);
+  assert.match(academyQr, /ADEL ABBADY ACADEMY/);
 });
 
 test('offline worker warms the app bundles and caches only same-origin static assets', () => {

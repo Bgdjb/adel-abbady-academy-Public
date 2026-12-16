@@ -3053,3 +3053,7 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
  .public-quick-grid b{font-size:11px}.public-quick-grid small{font-size:9px}.public-course-empty{align-items:flex-start;flex-wrap:wrap}.public-course-empty span{width:100%;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.english-man-art,.public-english-man .english-man-hero:after,.splash-comic-art{animation:none!important}}
+
+.public-home-comic .academy-qr-fab{bottom:78px}
+.academy-home-shortcuts{max-width:1180px;margin:16px auto 28px;padding:0 4px}
+.academy-home-shortcuts .public-quick-heading h3{font-size:19px;margin:6px 0}

@@ -11,14 +11,14 @@ test('the academy restores Supabase sessions and resolves the signed-in profile 
   assert.match(app, /client\.auth\.onAuthStateChange/);
   assert.match(app, /function getPublicRole\(profile:Profile\|null\):Profile\['academy_role'\]\|'guest'\{return profile\?\.academy_role\|\|'guest'\}/);
   assert.match(app, /setAuthOpen\(true\)/);
-  assert.match(app, /'إنشاء حساب'/);
-  assert.match(app, /'تسجيل الدخول'/);
-  assert.match(app, /'دخول كزائر'/);
+  assert.match(app, /إنشاء حساب/);
+  assert.match(app, /تسجيل الدخول/);
+  assert.match(app, /استكشاف كزائر/);
 });
 
 test('public navigation exposes learning pages but excludes private account and admin routes', () => {
   assert.match(app, /const guestSections=new Set\(\['overview','courses','assignments','practice','unified-apps','guide','comic-stories','updates','methodology','donations','appearance'\]\)/);
-  assert.match(app, /تصفح المحتوى العام/);
+  assert.match(app, /استكشاف المنصة كزائر/);
   assert.match(app, /تقدر تبدأ التعلّم والتدريب المتاح مباشرةً، بدون حساب/);
 });
 
@@ -57,8 +57,9 @@ test('student signup keeps student-only academic fields and submits an explicit 
   assert.doesNotMatch(app, /حساب متعلّم مجاني — لأي شخص/);
 });
 
-test('teacher and parent signup requests stay pending until administrator approval', () => {
-  assert.match(app, /value:'teacher',label:'مدرس'/);
+test('teacher self-registration is hidden while parent signup remains available for administrator approval', () => {
+  assert.doesNotMatch(app, /value:'teacher',label:'مدرس'/);
+  assert.match(app, /المدرّس ينشئ حسابًا كطالب/);
   assert.match(app, /value:'parent',label:'ولي أمر'/);
   assert.match(signupFunction, /requestedRole !== "student"/);
   assert.match(signupFunction, /pending: true/);
