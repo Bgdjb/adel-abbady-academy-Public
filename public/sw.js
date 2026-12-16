@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adel-academy-shell-v17';
+const CACHE_NAME = 'adel-academy-shell-v18';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
 const coreFiles = [
@@ -6,7 +6,6 @@ const coreFiles = [
   new URL('./academy-icon.svg', scopeUrl).toString(),
   new URL('./academy-splash.svg', scopeUrl).toString(),
   new URL('./academy-social.svg', scopeUrl).toString(),
-  new URL('./academy-qr.svg', scopeUrl).toString(),
   new URL('./manifest.webmanifest', scopeUrl).toString(),
   new URL('./share-system.js', scopeUrl).toString(),
 ];
@@ -19,6 +18,21 @@ self.addEventListener('install', (event) => {
         await Promise.all(coreFiles.map(async (url) => {
           try { await cache.add(url); } catch (error) { console.warn('Offline asset skipped:', url, error); }
         }));
+        // Preload Vite's hashed JavaScript and CSS bundles so the first offline
+        // launch works after the initial successful online visit.
+        try {
+          const shell = await cache.match(appEntry);
+          if (shell) {
+            const html = await shell.clone().text();
+            const assets = [...html.matchAll(/(?:src|href)=["']([^"']+\\.(?:js|css)(?:\\?[^"']*)?)["']/g)]
+              .map((match) => new URL(match[1], scopeUrl).toString());
+            await Promise.all(assets.map(async (asset) => {
+              try { await cache.add(asset); } catch (error) { console.warn('Offline bundle skipped:', asset, error); }
+            }));
+          }
+        } catch (error) {
+          console.warn('Could not warm the app bundles for offline use:', error);
+        }
       })
       .then(() => self.skipWaiting())
   );
@@ -65,16 +79,7 @@ self.addEventListener('fetch', (event) => {
   if (isCacheableStatic(request, url)) {
     event.respondWith(
       caches.match(request).then(async (cached) => {
-        if (cached) {
-          // Return cached static files immediately; refresh quietly while online.
-          event.waitUntil(fetch(request).then(async (response) => {
-            if (response.ok && response.type === 'basic') {
-              const cache = await caches.open(CACHE_NAME);
-              await cache.put(request, response.clone());
-            }
-          }).catch(() => {}));
-          return cached;
-        }
+        if (cached) return cached;
         try {
           const response = await fetch(request);
           if (response.ok && response.type === 'basic') {
