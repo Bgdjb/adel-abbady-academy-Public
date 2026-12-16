@@ -140,3 +140,11 @@ test('opening a nested game or dictionary page never overwrites the main app she
   assert.match(worker, /const cachedPage = await caches\.match\(request, \{ ignoreSearch: true \}\)/);
   assert.match(worker, /return isAppShell \? \(\(await caches\.match\(appEntry\)\) \|\| Response\.error\(\)\) : Response\.error\(\)/);
 });
+
+test('the full English-Arabic dictionary can be downloaded once and retained locally for offline use', () => {
+  assert.match(funnyPage, /dictionary-data\.json/);
+  assert.match(funnyPage, /readFullDictCache\(\)/);
+  assert.match(funnyPage, /saveFullDictCache\(entries\)/);
+  assert.match(funnyPage, /entries\.length<87000/);
+  assert.match(funnyPage, /القاموس الكامل جاهز دون اتصال/);
+});
