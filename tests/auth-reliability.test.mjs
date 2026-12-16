@@ -97,3 +97,13 @@ test('parent invite tokens are validated before they are consumed', async () => 
   assert.match(migration, /for update/i);
   assert.match(migration, /get diagnostics v_rows = row_count/i);
 });
+
+
+test('parent invite UI selects an explicitly permitted student for staff accounts', async () => {
+  const invite = await readFile(new URL('../src/components/AcademyParentInvite.tsx', import.meta.url), 'utf8');
+  assert.match(invite, /canCreateForStudents=profile\.academy_role==='admin'\|\|profile\.academy_role==='teacher'/);
+  assert.match(invite, /eq\('academy_role','student'\)/);
+  assert.match(invite, /p_student_id:targetStudentId/);
+  assert.match(invite, /disabled=\{busy\|\|\(canCreateForStudents&&!selectedStudentId\)\}/);
+  assert.doesNotMatch(invite, /p_student_id:profile\.academy_role==='student'\?profile\.id:null/);
+});
