@@ -126,7 +126,7 @@ test('parent invite UI selects an explicitly permitted student for staff account
 });
 
 test('new teacher and parent auth profiles are pending by default while students remain active', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261216134500_require_admin_review_for_parent_and_teacher_signup.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261216133449_require_admin_review_for_parent_and_teacher_signup.sql', import.meta.url), 'utf8');
   assert.match(migration, /requested in \('teacher','parent'\) then 'pending'/);
   assert.match(migration, /requested = 'parent' then 'parent' else 'student'/);
   assert.match(migration, /revoke all on function private\.create_academy_profile_for_auth_user\(\)/);
