@@ -2811,3 +2811,38 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .academy-qr-brand-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-57%);width:27%;text-align:center;color:#142744;font-size:clamp(12px,3.6vw,17px);font-weight:1000;line-height:1.2;white-space:nowrap;pointer-events:none}
 .academy-qr-brand-sub{position:absolute;left:50%;top:calc(50% + 13px);transform:translateX(-50%);color:#98702c!important;font:800 5px Manrope,sans-serif!important;letter-spacing:.35px;white-space:nowrap;pointer-events:none}
 .academy-qr-modal>small{display:block;line-height:1.7}
+
+/* ADEL ABBADY signature palette + illustrated superhero interactions */
+:root{--academy-navy:#101d36;--academy-gold:#d8b45c;--academy-gold-deep:#b78a32;--academy-gold-soft:#fff5d9}
+.brand-mark{background:linear-gradient(145deg,#f1d88c,#c79b43)!important;color:#17243c!important;box-shadow:0 5px 14px #c69b4733}
+.spider-drop-art{width:39px;height:48px;object-fit:contain;right:-5px!important;top:-16px!important;filter:drop-shadow(0 3px 4px #07152b88);animation:spider-lower 3.8s ease-in-out infinite}
+.brand-mark .spider-drop-art:before{display:none}
+.hero-menu-wrap .superman-hero-art{width:51px;height:62px;object-fit:contain;right:0;top:-30px;transform-origin:50% 85%;filter:drop-shadow(0 5px 5px #07152b55);transition:transform .48s cubic-bezier(.2,.8,.2,1)}
+.hero-menu-wrap.menu-is-open .superman-hero-art{transform:translate(-17px,19px) rotate(-18deg) scale(1.08)}
+.hero-menu-wrap.menu-is-closed .superman-hero-art{transform:translate(-2px,-5px) rotate(8deg)}
+.nav-master-toggle{border:1px solid #d8b45c!important;background:linear-gradient(110deg,#fff8e7,#f4e5bd)!important;color:#17243c!important;box-shadow:0 4px 13px #b78a3220}
+.nav-master-toggle b{color:#9b7125}
+.nav-item.active,.nav-item:hover{background:linear-gradient(110deg,#e7c873,#cda64f)!important;color:#17243c!important;box-shadow:0 4px 12px #d8b45c35}
+.primary,.english-man-primary{background:linear-gradient(110deg,#f0d58b,#c89d47)!important;color:#17243c!important;border:1px solid #b98e3b!important;box-shadow:0 5px 14px #b78a3226}
+.primary:hover,.english-man-primary:hover{background:linear-gradient(110deg,#f6e4ad,#d6b45e)!important;color:#17243c!important}
+.text-btn{color:#a77a25!important}
+.stat-icon,.list-icon,.skill-icon{background:#fff5d9!important;color:#9a7025!important}
+.eyebrow{color:#9a772e}
+.welcome{border:1px solid #d8b45c;background:linear-gradient(110deg,#101d36,#1d3558 70%,#6f5527)!important}
+.welcome .eyebrow{color:#f1d88c!important}
+.english-man-hero{border-color:#d8b45c!important;box-shadow:0 22px 55px #08172b35,0 0 0 2px #d8b45c20}
+.english-man-kicker,.english-man-overline{color:#f1d88c!important}
+.english-man-copy h1 em{color:#e8c26e!important}
+.english-man-copy h2{color:#f5d997!important}
+.ironman-mini-art{width:36px;height:36px;object-fit:contain;display:block;transform:scale(1.7);filter:drop-shadow(0 2px 3px #101d3655)}
+.ironman-hero{background:#fff2d3!important;border:1px solid #d8b45c!important;overflow:visible}
+.hero-avatar-image{width:92px;height:104px;object-fit:contain;filter:drop-shadow(0 7px 8px #14233b25)}
+.funny-ironman-stage{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:118px;margin:4px 0 18px;padding:10px 18px;border:1px solid #d8b45c;border-radius:16px;background:linear-gradient(105deg,#101d36,#1d3558);color:#fff;overflow:hidden}
+.funny-ironman-stage img{width:154px;height:112px;object-fit:contain;align-self:flex-end;filter:drop-shadow(0 4px 6px #0007);transform:translateY(7px)}
+.funny-ironman-stage div{display:grid;gap:4px}
+.funny-ironman-stage b{font:900 11px Manrope,sans-serif;letter-spacing:1.7px;color:#f0d58b}
+.funny-ironman-stage small{font-size:13px;font-weight:900;color:#fff}
+.funny-ironman-stage span{font-size:11px;color:#d7dfeb}
+@keyframes spider-lower{0%,100%{transform:translateY(-3px)}50%{transform:translateY(12px)}}
+@media(max-width:700px){.spider-drop-art{width:34px;height:42px}.hero-menu-wrap .superman-hero-art{width:45px;height:55px;top:-27px}.hero-menu-wrap.menu-is-open .superman-hero-art{transform:translate(-13px,16px) rotate(-17deg) scale(1.04)}.funny-ironman-stage{min-height:100px;padding:8px 12px}.funny-ironman-stage img{width:112px;height:95px}.hero-avatar-image{width:72px;height:88px}}
+@media(prefers-reduced-motion:reduce){.spider-drop-art,.hero-menu-wrap .superman-hero-art{animation:none;transition:none}}
