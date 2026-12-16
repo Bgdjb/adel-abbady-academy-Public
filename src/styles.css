@@ -2907,3 +2907,9 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .student-learning-text{display:grid;gap:12px;line-height:2;white-space:pre-wrap}
 @media(max-width:820px){.student-learning-layout{grid-template-columns:1fr}.student-learning-outline{order:2}.student-learning-content{order:1}}
 @media(max-width:560px){.student-learning-course{flex:1 1 100%}.student-learning-outline,.student-learning-content{padding:11px}.academy-media-player.is-fullscreen{padding:8px!important}.academy-media-player.is-fullscreen .academy-media-frame{height:calc(100dvh - 190px)}}
+
+
+.learning-word-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.learning-word-filters label{display:flex;align-items:center;gap:7px;flex:1 1 220px;border:1px solid var(--line,#dce7ec);border-radius:10px;padding:7px 10px;background:var(--card,#fff)}
+.learning-word-filters input{border:0!important;outline:0!important;min-width:0;width:100%;background:transparent;color:inherit}
+.learning-word-filters select{min-width:125px;max-width:100%;padding:9px;border:1px solid var(--line,#dce7ec);border-radius:10px;background:var(--card,#fff);color:inherit}
