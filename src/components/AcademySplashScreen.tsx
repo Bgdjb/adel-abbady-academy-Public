@@ -1,34 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Award, BookOpen, Sparkles, Star, Trophy } from 'lucide-react';
-
+import { useEffect } from 'react';
+import { Trophy } from 'lucide-react';
+const HERO='https://v3b.fal.media/files/b/0ab63368/3Hv_YD5R1_j1JGxQTE7dx_english-man-mister.webp';
 export default function AcademySplashScreen(){
-  const [messageIndex,setMessageIndex]=useState(0);
-  const messages=['بنجهّز رحلتك التعليمية...','بنرتّب إنجازاتك وجوائزك...','جاهز تحقق مستوى جديد؟'];
-  useEffect(()=>{
-    const timer=window.setInterval(()=>setMessageIndex(v=>(v+1)%messages.length),650);
-    return ()=>window.clearInterval(timer);
-  },[]);
-  return <main className="academy-splash" dir="rtl" aria-label="Loading ADEL ABBADY ACADEMY">
-    <div className="splash-glow splash-glow-one"/><div className="splash-glow splash-glow-two"/>
-    <div className="splash-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
-    <div className="splash-brand"><span className="splash-brand-mark"><Trophy size={23}/></span><div><b>ADEL ABBADY</b><small>ACADEMY</small></div></div>
-    <section className="splash-center">
-      <div className="splash-art-wrap">
-        <div className="splash-orbit orbit-outer"/><div className="splash-orbit orbit-inner"/>
-        <span className="splash-float float-award"><Award size={25}/></span>
-        <span className="splash-float float-book"><BookOpen size={23}/></span>
-        <span className="splash-float float-star"><Star size={20}/></span>
-        <img className="splash-illustration" src="./academy-splash.svg" alt="شعار أكاديمية عادل عبادي مع كأس وشهادة وكتاب"/>
-        <span className="splash-float float-trophy"><Trophy size={24}/></span>
-        <span className="splash-float float-spark"><Sparkles size={20}/></span>
-      </div>
-      <span className="splash-eyebrow">LEARN · PRACTICE · ACHIEVE</span>
-      <h1>كل إنجاز يستاهل الاحتفال</h1>
-      <p>اتعلّم، اتقدّم، واجمع إنجازاتك خطوة بخطوة.</p>
-      <div className="splash-loading"><span/><span/><span/></div>
-      <div className="splash-progress"><i/></div>
-      <small className="splash-loading-message">{messages[messageIndex]}</small>
-    </section>
-    <footer className="splash-footer"><span>YOUR JOURNEY. YOUR ACHIEVEMENTS.</span><span>نسخة الأكاديمية التفاعلية</span></footer>
-  </main>;
+ useEffect(()=>{const timer=window.setTimeout(()=>{try{sessionStorage.setItem('adel-splash-seen','1')}catch{}},850);return()=>window.clearTimeout(timer)},[]);
+ return <main className="academy-splash academy-splash-comic" dir="rtl" aria-label="ADEL ABBADY ACADEMY"><div className="splash-brand"><span className="splash-brand-mark"><Trophy size={21}/></span><div><b>ADEL ABBADY</b><small>ACADEMY</small></div></div><section className="splash-center"><div className="splash-comic-art"><img src={HERO} alt="English Man — بطل الأكاديمية"/></div><span className="splash-eyebrow">YOUR ENGLISH ADVENTURE</span><h1>رحلتك في الإنجليزي تبدأ هنا</h1><p>اتعلّم خطوة بخطوة… وخلي كل درس مغامرة.</p><div className="splash-loading"><span/><span/><span/></div></section></main>;
 }
