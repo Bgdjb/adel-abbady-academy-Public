@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, BookOpen, Trophy, Sparkles, Star, Trophy } from 'lucide-react';
+import { Award, BookOpen, Sparkles, Star, Trophy } from 'lucide-react';
 
 export default function AcademySplashScreen(){
   const [messageIndex,setMessageIndex]=useState(0);
