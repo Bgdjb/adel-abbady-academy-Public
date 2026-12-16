@@ -1,11 +1,25 @@
-const CACHE_NAME = 'adel-academy-shell-v16';
+const CACHE_NAME = 'adel-academy-shell-v17';
 const scopeUrl = new URL(self.registration.scope);
 const appEntry = new URL('./index.html', scopeUrl).toString();
+const coreFiles = [
+  appEntry,
+  new URL('./academy-icon.svg', scopeUrl).toString(),
+  new URL('./academy-splash.svg', scopeUrl).toString(),
+  new URL('./academy-social.svg', scopeUrl).toString(),
+  new URL('./academy-qr.svg', scopeUrl).toString(),
+  new URL('./manifest.webmanifest', scopeUrl).toString(),
+  new URL('./share-system.js', scopeUrl).toString(),
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([appEntry, new URL('./academy-icon.svg', scopeUrl).toString(), new URL('./manifest.webmanifest', scopeUrl).toString()]))
+      .then(async (cache) => {
+        // Cache core assets independently: one optional asset must not cancel install.
+        await Promise.all(coreFiles.map(async (url) => {
+          try { await cache.add(url); } catch (error) { console.warn('Offline asset skipped:', url, error); }
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -18,6 +32,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isCacheableStatic(request, url) {
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return false;
+  if (request.headers.get('cache-control') === 'no-store') return false;
+  const destination = request.destination;
+  if (['script', 'style', 'image', 'font', 'audio', 'video'].includes(destination)) return true;
+  return /\.(?:js|mjs|css|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf|webmanifest|json)$/i.test(url.pathname)
+    || url.pathname.endsWith('/share-system.js');
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -26,10 +49,12 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then((response) => {
+      fetch(request).then(async (response) => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(appEntry, copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(appEntry, copy);
+          await cache.put(request, response.clone());
         }
         return response;
       }).catch(async () => (await caches.match(request, { ignoreSearch: true })) || (await caches.match(appEntry)) || Response.error())
@@ -37,16 +62,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache only the static application shell. Auth and database requests are never cached.
-  if (url.pathname.includes('/assets/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/share-system.js') || url.pathname.endsWith('/dictionary-data.json')) {
+  if (isCacheableStatic(request, url)) {
     event.respondWith(
       caches.match(request).then(async (cached) => {
-        if (cached) return cached;
+        if (cached) {
+          // Return cached static files immediately; refresh quietly while online.
+          event.waitUntil(fetch(request).then(async (response) => {
+            if (response.ok && response.type === 'basic') {
+              const cache = await caches.open(CACHE_NAME);
+              await cache.put(request, response.clone());
+            }
+          }).catch(() => {}));
+          return cached;
+        }
         try {
           const response = await fetch(request);
           if (response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
           }
           return response;
         } catch {
@@ -57,7 +90,8 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-self.addEventListener('fetch', event => {
+// The share-target inbox is local-only. It stores only files explicitly shared to the app.
+self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'POST' || !url.pathname.endsWith('/share-target/')) return;
   event.respondWith((async () => {
