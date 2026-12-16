@@ -70,3 +70,19 @@ test('phone login supports the internal student account alias and legacy phone a
   assert.match(app, /signInWithPassword\(\{phone:normalizedPhone,password\}\)/);
   assert.match(app, /normalizeEgyptianMobile\(mode==='signup'\?phone:email\)/);
 });
+
+
+test('admin account manager approves pending accounts only through the guarded review RPC', async () => {
+  const manager = await readFile(new URL('../src/components/AcademyAccountManager.tsx', import.meta.url), 'utf8');
+  assert.match(manager, /supabase\.rpc\('admin_review_academy_account'/);
+  assert.match(manager, /p_status:'active'/);
+  assert.doesNotMatch(manager, /from\('academy_profiles'\)\.update\(/);
+  assert.match(manager, /p\.account_status==='pending'/);
+  assert.match(manager, /الطلب مرفوض؛ يلزم طلب جديد/);
+});
+
+test('account export produces real CSV line breaks and a UTF-8 BOM', async () => {
+  const manager = await readFile(new URL('../src/components/AcademyAccountManager.tsx', import.meta.url), 'utf8');
+  assert.match(manager, /const csv='\\uFEFF'/);
+  assert.match(manager, /\.join\('\\n'\)/);
+});
