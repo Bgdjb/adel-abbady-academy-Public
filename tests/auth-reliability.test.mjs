@@ -143,12 +143,12 @@ test('login role selector maps phone numbers to the matching internal account al
 test('admins can promote active student accounts through the guarded role-review RPC', async () => {
   const manager = await readFile(new URL('../src/components/AcademyAccountManager.tsx', import.meta.url), 'utf8');
   const migration = await readFile(new URL('../supabase/migrations/20261216212222_allow_admin_role_assignment_for_active_accounts.sql', import.meta.url), 'utf8');
-  assert.match(manager, /async function changeRole/);
-  assert.match(manager, /supabase\\.rpc\\('admin_review_academy_account'/);
-  assert.match(manager, /option value="admin">أدمن/);
-  assert.match(migration, /v_previous_status = 'active'/);
-  assert.match(migration, /private\\.academy_platform_owners/);
-  assert.match(migration, /platform_owner_only/);
-  assert.match(migration, /self_role_change_not_allowed/);
-  assert.doesNotMatch(manager, /from\\('academy_profiles'\\)\\.update\\(/);
+  assert.ok(manager.includes('async function changeRole'));
+  assert.ok(manager.includes("supabase.rpc('admin_review_academy_account'"));
+  assert.ok(manager.includes('option value="admin">أدمن'));
+  assert.ok(migration.includes("v_previous_status = 'active'"));
+  assert.ok(migration.includes('private.academy_platform_owners'));
+  assert.ok(migration.includes('platform_owner_only'));
+  assert.ok(migration.includes('self_role_change_not_allowed'));
+  assert.ok(!manager.includes("from('academy_profiles').update("));
 });
