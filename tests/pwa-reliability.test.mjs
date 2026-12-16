@@ -46,9 +46,23 @@ test('mobile academy navigation and account access remain reachable on small scr
 });
 
 test('each release rotates the PWA shell cache and removes older academy caches', () => {
-  assert.match(worker, /adel-academy-shell-v16/);
+  assert.match(worker, /adel-academy-shell-v18/);
   assert.match(worker, /key !== CACHE_NAME/);
   assert.match(worker, /caches\.delete\(key\)/);
+});
+
+const academyQr = await readFile(new URL('../src/components/AcademyQR.tsx', import.meta.url), 'utf8');
+
+test('offline QR is embedded locally and branded with the Arabic academy name', () => {
+  assert.match(academyQr, /data:image\/png;base64,/);
+  assert.match(academyQr, /العبادي/);
+  assert.match(academyQr, /download="QR-العبادي\.svg"/);
+});
+
+test('offline worker warms the app bundles and caches only same-origin static assets', () => {
+  assert.match(worker, /coreFiles/);
+  assert.match(worker, /html\.matchAll/);
+  assert.match(worker, /Auth and database requests are never cached/);
 });
 
 test('service worker never handles cross-origin requests or non-GET requests', () => {
