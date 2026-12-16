@@ -46,6 +46,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Auth and database requests are never cached; only same-origin static assets are eligible.
 function isCacheableStatic(request, url) {
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return false;
   if (request.headers.get('cache-control') === 'no-store') return false;
