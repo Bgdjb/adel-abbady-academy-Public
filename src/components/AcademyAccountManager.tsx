@@ -64,7 +64,7 @@ export default function AcademyAccountManager({profile,supabase,onMessage,onErro
  async function setBlocked(p:Person,blocked:boolean){
   if(!admin||p.academy_role==='admin')return;
   const reason=blocked?(window.prompt('اكتب سبب إيقاف الحساب:', 'مراجعة إدارية')||''):null;
-  if(blocked&&!reason.trim())return;
+  if(blocked&&(!reason||!reason.trim()))return;
   setBusy(true);
   const {error}=await supabase.from('academy_account_controls').upsert({user_id:p.id,is_blocked:blocked,reason,updated_by:profile.id,updated_at:new Date().toISOString()},{onConflict:'user_id'});
   setBusy(false);
