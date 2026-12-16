@@ -51,6 +51,7 @@ export default function ElAbbadyFunny({profile,supabase}:Props){
  },[loaded,frameReady,profile.id]);
  return <section className="funny-embed">
   <div className="section-head"><div><span className="eyebrow">PLAYFUL ENGLISH PRACTICE</span><h3><Sparkles size={20}/> El ABBADY FUNNY</h3><p>مساحة ممتعة لحفظ الكلمات والتدريب على النطق والاختبارات. تقدمك مرتبط بحسابك.</p></div><div className="funny-sync-state">{syncing?<><RefreshCw size={15}/> جارٍ الحفظ</>:syncError?<><CloudOff size={15}/> مشكلة مزامنة</>:<><Cloud size={15}/> مزامنة الحساب</>}</div></div>
+  <div className="funny-ironman-stage" aria-label="Iron Man sitting beside the games area"><img src={import.meta.env.BASE_URL+'heroes/ironman-hero.svg'} alt="Iron Man" loading="lazy"/><div><b>IRON MAN</b><small>حارس منطقة الألعاب</small><span>اختار لعبة وابدأ التحدّي!</span></div></div>
   {syncError&&<p className="muted" role="status">{syncError}</p>}
   <div style={{position:'relative'}}>
    <iframe key={profile.id} ref={frame} title="El ABBADY FUNNY" src="/adel-abbady-academy-Public/funny/index.html" loading="eager" onLoad={()=>setFrameReady(true)} style={{width:'100%',height:frameHeight,minHeight:900,border:'1px solid var(--line,#dce7ec)',borderRadius:18,background:'#f3f7f8',display:'block'}} />
