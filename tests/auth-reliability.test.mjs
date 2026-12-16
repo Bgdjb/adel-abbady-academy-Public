@@ -86,3 +86,14 @@ test('account export produces real CSV line breaks and a UTF-8 BOM', async () =>
   assert.match(manager, /const csv='\\uFEFF'/);
   assert.match(manager, /\.join\('\\n'\)/);
 });
+
+
+test('parent invite tokens are validated before they are consumed', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261216133000_fix_parent_invite_consumption_order.sql', import.meta.url), 'utf8');
+  const phoneCheck = migration.indexOf('parent_phone_does_not_match_student_record');
+  const consume = migration.indexOf('set redeemed_by = v_parent');
+  const link = migration.indexOf('insert into public.parent_student_links');
+  assert.ok(phoneCheck > -1 && consume > phoneCheck && link > consume);
+  assert.match(migration, /for update/i);
+  assert.match(migration, /get diagnostics v_rows = row_count/i);
+});
