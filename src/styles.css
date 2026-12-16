@@ -2937,3 +2937,7 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .study-status{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg,#f5f7ff);font-size:12px}
 @media(max-width:850px){.study-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.study-tools-grid{grid-template-columns:1fr}.study-motivation-head .ws-action{width:100%;justify-content:center}.study-stats article{padding:11px}.study-stats b{font-size:17px}}
+
+.academy-youtube-embed{display:block;width:100%;aspect-ratio:16/9;min-height:220px;max-height:68vh;border:0;background:#050b14}
+.academy-media-player.is-fullscreen .academy-youtube-embed{width:100%;height:100%;max-height:none;min-height:0;aspect-ratio:auto}
+@media(max-width:600px){.academy-youtube-embed{min-height:190px}}
