@@ -8,10 +8,10 @@ export default function AcademySplashScreen(){
     const timer=window.setInterval(()=>setMessageIndex(v=>(v+1)%messages.length),650);
     return ()=>window.clearInterval(timer);
   },[]);
-  return <main className="academy-splash" dir="rtl" aria-label="جارٍ تحميل أكاديمية عادل عبادي">
+  return <main className="academy-splash" dir="rtl" aria-label="Loading ADEL ABBADY ACADEMY">
     <div className="splash-glow splash-glow-one"/><div className="splash-glow splash-glow-two"/>
     <div className="splash-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
-    <div className="splash-brand"><span className="splash-brand-mark"><Trophy size={23}/></span><div><b>ADEL ABBADY</b><small>ENGLISH ACADEMY</small></div></div>
+    <div className="splash-brand"><span className="splash-brand-mark"><Trophy size={23}/></span><div><b>ADEL ABBADY</b><small>ACADEMY</small></div></div>
     <section className="splash-center">
       <div className="splash-art-wrap">
         <div className="splash-orbit orbit-outer"/><div className="splash-orbit orbit-inner"/>
