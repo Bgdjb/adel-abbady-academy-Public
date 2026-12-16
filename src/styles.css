@@ -3079,13 +3079,13 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 
 
 /* Clear public welcome, preserved brain illustration, and responsive layouts */
-.public-brain-intro{width:min(1160px,calc(100% - 32px));margin:18px auto 10px;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(14px,3vw,34px);padding:clamp(14px,2.5vw,26px);border:1px solid #d9e5f1;border-radius:22px;background:linear-gradient(125deg,#f8fbff,#edf5ff 55%,#fff8e8);box-shadow:0 12px 32px #1b365410;overflow:hidden}
-.public-brain-visual{display:grid;place-items:center;min-width:0}
-.public-brain-visual img{display:block;width:min(100%,360px);max-height:260px;object-fit:contain;filter:drop-shadow(0 10px 12px #193b5520);animation:publicBrainFloat 5s ease-in-out infinite}
-.public-brain-copy{min-width:0}
+.public-brain-intro{width:min(920px,calc(100% - 32px));margin:18px auto 12px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(14px,2.5vw,24px);border:1px solid #d9e5f1;border-radius:22px;background:linear-gradient(125deg,#f8fbff,#edf5ff 55%,#fff8e8);box-shadow:0 12px 32px #1b365410;overflow:hidden;text-align:center}
+.public-brain-visual{display:grid;place-items:center;width:100%;min-width:0;order:0}
+.public-brain-visual img{display:block;width:min(100%,420px);max-height:285px;object-fit:contain;filter:drop-shadow(0 10px 12px #193b5520);animation:publicBrainFloat 5s ease-in-out infinite}
+.public-brain-copy{min-width:0;width:min(100%,760px);order:1}
 .public-brain-copy h1{font-size:clamp(19px,3vw,30px);line-height:1.45;margin:7px 0;color:#172c49}
-.public-brain-copy p{font-size:clamp(11px,1.3vw,14px);line-height:1.9;color:#536780;margin:0 0 13px}
-.public-brain-points{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.public-brain-copy p{font-size:clamp(11px,1.3vw,14px);line-height:1.9;color:#536780;margin:0 0 10px}
+.public-brain-points{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
 .public-brain-points span{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d8e4f3;border-radius:999px;background:#fff;color:#29486c;font-size:10px;font-weight:800;white-space:nowrap}
 .public-brain-points svg{color:#2674b9;flex:none}
 .public-brain-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
