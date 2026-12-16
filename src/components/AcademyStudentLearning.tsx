@@ -7,12 +7,14 @@ type Course={id:string;title:string;description:string|null;grade_level:string|n
 type Unit={id:string;course_id:string;title:string;description:string|null;sort_order:number};
 type QualitySource={label:string;url:string};
 type Lesson={id:string;unit_id:string;title:string;lesson_type:'video'|'text'|'audio'|'live'|'file';content:string|null;media_path:string|null;duration_seconds:number|null;sort_order:number;quality_sources?:QualitySource[]|null;subtitle_ar_path?:string|null;subtitle_en_path?:string|null};
+type LessonProgress={lesson_id:string;last_position_seconds:number|null;duration_seconds:number|null;completed_at:string|null};
 type Props={supabase:SupabaseClient;studentId:string;onBrowseCourses:()=>void};
 
 export default function AcademyStudentLearning({supabase,studentId,onBrowseCourses}:Props){
  const [courses,setCourses]=useState<Course[]>([]);
  const [units,setUnits]=useState<Unit[]>([]);
  const [lessons,setLessons]=useState<Lesson[]>([]);
+ const [progress,setProgress]=useState<LessonProgress[]>([]);
  const [activeCourse,setActiveCourse]=useState('');
  const [activeLesson,setActiveLesson]=useState('');
  const [loading,setLoading]=useState(true);
@@ -31,10 +33,12 @@ export default function AcademyStudentLearning({supabase,studentId,onBrowseCours
    }
    const courseIds=[...new Set((enrollment.data||[]).map((x:any)=>x.course_id).filter(Boolean))];
    if(!courseIds.length){
-    if(alive){setCourses([]);setUnits([]);setLessons([]);setActiveCourse('');setActiveLesson('');setLoading(false);}
+    if(alive){setCourses([]);setUnits([]);setLessons([]);setProgress([]);setActiveCourse('');setActiveLesson('');setLoading(false);}
     return;
    }
    const courseResult=await supabase.from('courses').select('id,title,description,grade_level').in('id',courseIds).eq('published',true).order('created_at',{ascending:false});
+   const progressResult=await supabase.from('academy_lesson_progress').select('lesson_id,last_position_seconds,duration_seconds,completed_at').eq('student_id',studentId);
+   if(progressResult.error){if(alive){setError('تعذر تحميل تقدمك الدراسي: '+progressResult.error.message);setLoading(false)}return}
    if(courseResult.error){
     if(alive){setError('تعذر تحميل بيانات الكورسات: '+courseResult.error.message);setLoading(false);}
     return;
@@ -59,6 +63,7 @@ export default function AcademyStudentLearning({supabase,studentId,onBrowseCours
     setCourses(courseRows);
     setUnits((unitResult.data||[]) as Unit[]);
     setLessons(lessonRows as Lesson[]);
+    setProgress((progressResult.data||[]) as LessonProgress[]);
     setActiveCourse(current=>courseRows.some(c=>c.id===current)?current:courseRows[0]?.id||'');
     setActiveLesson(current=>lessonRows.some(l=>l.id===current)?current:lessonRows[0]?.id||'');
     setLoading(false);
@@ -72,6 +77,9 @@ export default function AcademyStudentLearning({supabase,studentId,onBrowseCours
  const unitIds=useMemo(()=>new Set(courseUnits.map(u=>u.id)),[courseUnits]);
  const courseLessons=useMemo(()=>lessons.filter(l=>unitIds.has(l.unit_id)),[lessons,unitIds]);
  const lesson=courseLessons.find(l=>l.id===activeLesson)||courseLessons[0]||null;
+ const courseProgress=courseLessons.length?Math.round(courseLessons.filter(l=>progress.some(p=>p.lesson_id===l.id&&p.completed_at)).length/courseLessons.length*100):0;
+ const activeProgress=lesson?progress.find(p=>p.lesson_id===lesson.id):undefined;
+ const completedLessons=courseLessons.filter(l=>progress.some(p=>p.lesson_id===l.id&&p.completed_at)).length;
  const course=courses.find(c=>c.id===activeCourse)||null;
  const duration=(value:number|null)=>{if(!value)return '';const m=Math.floor(value/60);return m?m+' دقيقة':value+' ثانية';};
 
@@ -107,7 +115,7 @@ export default function AcademyStudentLearning({supabase,studentId,onBrowseCours
      {course&&(
       <div className="student-learning-layout">
        <aside className="student-learning-outline">
-        <h4>{course.title}</h4>
+        <h4>{course.title}</h4><div className="student-course-progress"><div><span>تقدمك في الكورس</span><b>{completedLessons}/{courseLessons.length} درس · {courseProgress}%</b></div><div className="student-course-progress-track"><i style={{width:courseProgress+'%'}}/></div></div>
         {course.description&&<p>{course.description}</p>}
         {courseUnits.map(unit=>(
          <div className="student-learning-unit" key={unit.id}>
@@ -130,10 +138,11 @@ export default function AcademyStudentLearning({supabase,studentId,onBrowseCours
           </div>
           {(lesson.lesson_type==='video'||lesson.lesson_type==='audio')&&lesson.media_path ? (
            <AcademyMediaPlayer key={lesson.id} title={lesson.title} mediaPath={lesson.media_path} lessonType={lesson.lesson_type} supabase={supabase} qualitySources={Array.isArray(lesson.quality_sources)?lesson.quality_sources:[]} subtitleArPath={lesson.subtitle_ar_path} subtitleEnPath={lesson.subtitle_en_path} lessonId={lesson.id} studentId={studentId}/>
+           {lesson.content&&<article className="ws-card student-lesson-summary"><h4>ملخص الدرس وملاحظات المدرس</h4><p>{lesson.content}</p></article>}
           ) : (
            <article className="ws-card student-learning-text">
             <FileText size={20}/>
-            <div>{lesson.content||'سيظهر محتوى الدرس هنا عندما يضيفه المدرس.'}</div>
+            <div>{lesson.content||'سيظهر محتوى الدرس هنا عندما يضيفه المدرس.'}</div>{activeProgress&&<small className="muted">{activeProgress.completed_at?'تم إكمال هذا الدرس':activeProgress.duration_seconds?'آخر موضع محفوظ: '+Math.floor(Number(activeProgress.last_position_seconds||0)/60)+' دقيقة من '+Math.floor(Number(activeProgress.duration_seconds)/60)+' دقيقة':'تم حفظ تقدم المشاهدة'}</small>}
             {lesson.media_path&&<small>المرفق: {lesson.media_path.split('/').pop()}</small>}
            </article>
           )}
