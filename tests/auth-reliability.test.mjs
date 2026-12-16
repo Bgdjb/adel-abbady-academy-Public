@@ -17,7 +17,7 @@ test('the academy restores Supabase sessions and resolves the signed-in profile 
 });
 
 test('public navigation exposes learning pages but excludes private account and admin routes', () => {
-  assert.match(app, /const guestSections=new Set\(\['overview','courses','assignments','practice','unified-apps','guide','comic-stories','updates','methodology','donations','appearance'\]\)/);
+  assert.match(app, /const guestSections=new Set\(\['overview','courses','assignments','practice','unified-apps','guide','comic-stories','updates','methodology','donations','appearance','skills'\]\)/);
   assert.match(app, /استكشاف المنصة كزائر/);
   assert.match(app, /تقدر تبدأ التعلّم والتدريب المتاح مباشرةً، بدون حساب/);
 });
