@@ -232,6 +232,20 @@ button.btn,input,textarea,select{font-size:14px}
 <button class="btn" style="background:#ff4757" onclick="clearSelection()">إلغاء التحديد ❌</button>
 </div>
 </div>
+<section class="card personal-vocab-panel" aria-label="كلماتي الشخصية" style="margin-top:14px;border:2px solid #b8e6dc;background:linear-gradient(145deg,#f7fffc,#eef8ff)">
+<h2>🗂️ كلماتي الشخصية — خاصة بحسابك</h2>
+<p style="color:#526477;line-height:1.8">القائمة دي منفصلة عن قاموس الأكاديمية العام وكلمات المنهج. أي كلمة تضيفها هنا تتحفظ مع تقدم حسابك وتتزامن على أجهزتك عند تسجيل الدخول.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px">
+<label>الكلمة بالإنجليزية<input id="personalEn" dir="ltr" placeholder="e.g. achieve"></label>
+<label>المعنى بالعربية<input id="personalAr" placeholder="يحقق"></label>
+<label>التصنيف أو اسم القائمة<input id="personalGroup" placeholder="مثلاً: كلمات الوحدة 1"></label>
+<label>مثال بالإنجليزية<input id="personalExample" dir="ltr" placeholder="I want to achieve my goal."></label>
+<label style="grid-column:1/-1">ملاحظة خاصة<input id="personalNote" placeholder="اكتب ملاحظة تساعدك تفتكر الكلمة"></label>
+</div>
+<button class="btn btn3" type="button" onclick="addPersonalWord()" style="margin-top:10px">＋ أضف الكلمة لقائمتي</button>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px"><input id="personalSearch" placeholder="🔎 ابحث في كلماتي الشخصية..." oninput="renderPersonalWords()" style="flex:1;min-width:180px"><span id="personalCount" class="pill">0 كلمة</span></div>
+<div id="personalWordList" style="margin-top:10px"></div>
+</section>
 <div id="libList"></div></div>
 </div>
 <div id="play" class="page">
@@ -357,7 +371,7 @@ let ordered=[...groupOrder.filter(g=>all.includes(g)), ...all.filter(g=>!groupOr
 return ordered;
 }
 function save(){localStorage.setItem('abdoWords',JSON.stringify(words));localStorage.setItem('abdoGroupOrder',JSON.stringify(groupOrder));localStorage.setItem('abdoStats',JSON.stringify(stats));localStorage.setItem('abdoHistory',JSON.stringify(history));localStorage.setItem('abdoDictCache',JSON.stringify(dictCache));updateHome();refreshPlayGroups();if(window.funnyCloudRestored)funnySendCloudSync();}
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library')renderLibrary(); if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='dictionary'){renderDictionarySaved();if(!fullDictionaryMap&&!fullDictionaryPromise)loadFullDictionary(false);} if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='library'){renderLibrary();renderPersonalWords();} if(id=='vocab2027')renderSyllabusVocab(); if(id=='grammar')renderGrammar(); if(id=='dictionary'){renderDictionarySaved();if(!fullDictionaryMap&&!fullDictionaryPromise)loadFullDictionary(false);} if(id=='stats')renderStats(); if(id=='pronounce')renderHistory(); if(id=='play')refreshPlayGroups();window.scrollTo(0,0);}
 
 /* ===== قاموس شامل: بيجرب كذا مصدر ورا بعض لحد ما يترجم ===== */
 async function translateWord(w){
@@ -674,6 +688,53 @@ else { words[i].status='mastered'; }
 save(); renderLibrary();
 }
 function markMastered(i){ toggleMastered(i); }
+
+function personalWordEsc(value){
+ return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function renderPersonalWords(){
+ const host=document.getElementById('personalWordList');if(!host)return;
+ const query=(document.getElementById('personalSearch')?.value||'').trim().toLowerCase();
+ const items=words.map((word,index)=>({word,index})).filter(x=>x.word&&x.word.source==='personal-vocab'&&(!query||[x.word.en,x.word.ar,x.word.group,x.word.example,x.word.note].some(v=>String(v||'').toLowerCase().includes(query))));
+ const count=document.getElementById('personalCount');if(count)count.textContent=items.length+' كلمة';
+ if(!items.length){host.innerHTML='<p style="color:#64748b;text-align:center;padding:14px">لسه مفيش كلمات شخصية مطابقة. أضف أول كلمة من النموذج فوق.</p>';return;}
+ host.innerHTML=items.map(({word,index})=>'<article style="background:#fff;border:1px solid #d8e9e5;border-radius:13px;padding:12px;margin:8px 0;display:grid;gap:7px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b dir="ltr" style="color:#087f83;font-size:18px">'+personalWordEsc(word.en)+'</b><span class="pill">'+personalWordEsc(word.group||'كلماتي الشخصية')+'</span></div><div>'+personalWordEsc(word.ar)+'</div>'+(word.example?'<small dir="ltr" style="text-align:left;color:#475569">'+personalWordEsc(word.example)+'</small>':'')+(word.note?'<small style="color:#64748b">ملاحظتي: '+personalWordEsc(word.note)+'</small>':'')+'<div class="flex"><button class="small-btn primary" type="button" onclick="editPersonalWord('+index+')">✏️ تعديل</button><button class="small-btn" type="button" style="background:#e8f6f1;color:#087f83" onclick="togglePersonalMastered('+index+')">'+(word.status==='mastered'?'↩️ أراجعها تاني':'✓ أتقنتها')+'</button><button class="small-btn" type="button" style="background:#fff0f0;color:#b42318" onclick="deletePersonalWord('+index+')">🗑️ حذف</button></div></article>').join('');
+}
+function addPersonalWord(){
+ const en=(document.getElementById('personalEn')?.value||'').trim();
+ const ar=(document.getElementById('personalAr')?.value||'').trim();
+ const group=(document.getElementById('personalGroup')?.value||'').trim()||'كلماتي الشخصية';
+ const example=(document.getElementById('personalExample')?.value||'').trim();
+ const note=(document.getElementById('personalNote')?.value||'').trim();
+ if(!en||!ar){alert('اكتب الكلمة بالإنجليزية ومعناها بالعربية أولاً.');return;}
+ if(words.some(w=>w.source==='personal-vocab'&&w.en.toLowerCase()===en.toLowerCase()&&(w.group||'كلماتي الشخصية')===group)){alert('الكلمة موجودة بالفعل في نفس القائمة.');return;}
+ words.unshift({en,ar,group,example,note,source:'personal-vocab',status:'new',reviews:0,createdAt:new Date().toISOString()});
+ if(!groupOrder.includes(group))groupOrder.unshift(group);
+ ['personalEn','personalAr','personalExample','personalNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+ save();renderPersonalWords();renderLibrary();
+}
+function editPersonalWord(index){
+ const w=words[index];if(!w||w.source!=='personal-vocab')return;
+ const en=prompt('عدّل الكلمة الإنجليزية:',w.en);if(en===null)return;
+ const ar=prompt('عدّل المعنى العربي:',w.ar);if(ar===null)return;
+ const group=prompt('عدّل اسم القائمة أو التصنيف:',w.group||'كلماتي الشخصية');if(group===null)return;
+ const example=prompt('عدّل المثال الإنجليزي (اختياري):',w.example||'');if(example===null)return;
+ const note=prompt('عدّل ملاحظتك (اختياري):',w.note||'');if(note===null)return;
+ if(!en.trim()||!ar.trim()){alert('الكلمة والمعنى مطلوبان.');return;}
+ Object.assign(w,{en:en.trim(),ar:ar.trim(),group:group.trim()||'كلماتي الشخصية',example:example.trim(),note:note.trim()});
+ if(!groupOrder.includes(w.group))groupOrder.unshift(w.group);
+ save();renderPersonalWords();renderLibrary();
+}
+function deletePersonalWord(index){
+ const w=words[index];if(!w||w.source!=='personal-vocab')return;
+ if(!confirm('تحذف "'+w.en+'" من قائمتك الشخصية؟'))return;
+ words.splice(index,1);save();renderPersonalWords();renderLibrary();
+}
+function togglePersonalMastered(index){
+ const w=words[index];if(!w||w.source!=='personal-vocab')return;
+ w.status=w.status==='mastered'?'new':'mastered';w.reviews=(Number(w.reviews)||0)+1;
+ save();renderPersonalWords();renderLibrary();
+}
 function playGroup(g){
 currentPlayGroup=g;
 refreshPlayGroups();
