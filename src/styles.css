@@ -2977,9 +2977,9 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .academy-vocab-review-meta{display:flex;justify-content:space-between;width:100%;font-size:12px;opacity:.75}
 .academy-vocab-grades{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .academy-vocab-grades button{border:1px solid var(--academy-line,#dce5ee);border-radius:10px;padding:10px 13px;background:var(--surface,#fff);color:inherit;font:inherit;font-weight:800;cursor:pointer}
-.student-learning-progress{display:grid;gap:9px;padding:14px 16px;border:1px solid var(--academy-line,#dce5ee);border-radius:14px;background:var(--surface,#fff)}
-.student-learning-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.student-learning-progress span{font-size:12px;opacity:.75}
+.student-course-progress{display:grid;gap:9px;padding:14px 16px;border:1px solid var(--academy-line,#dce5ee);border-radius:14px;background:var(--surface,#fff)}
+.student-course-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.student-course-progress span{font-size:12px;opacity:.75}
 .student-learning-summary{margin-top:12px}
 .student-learning-summary h4{margin:0 0 8px}
 .student-learning-summary p{white-space:pre-wrap;line-height:1.9;margin:0}
@@ -2987,7 +2987,7 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 .student-learning-assignment{display:flex;align-items:start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .student-learning-assignment p{margin:5px 0;line-height:1.7}
 .student-learning-assignment small{display:flex;align-items:center;gap:5px;opacity:.72}
-@media(max-width:700px){.academy-vocab-layout{grid-template-columns:1fr}.academy-vocab-toolbar{align-items:flex-start}.academy-vocab-actions{width:100%}.academy-vocab-actions button{flex:1}.student-learning-progress>div:first-child{display:grid}}
+@media(max-width:700px){.academy-vocab-layout{grid-template-columns:1fr}.academy-vocab-toolbar{align-items:flex-start}.academy-vocab-actions{width:100%}.academy-vocab-actions button{flex:1}.student-course-progress>div:first-child{display:grid}}
 
 .academy-challenge-center{display:grid;gap:18px;min-width:0}
 .academy-challenge-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
