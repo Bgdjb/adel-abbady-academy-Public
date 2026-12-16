@@ -2,8 +2,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {Award,BookOpen,Brain,CheckCircle2,ChevronLeft,ChevronRight,Flame,Pause,Play,RefreshCw,RotateCw,Star,Timer,Trophy} from 'lucide-react';
 type FlashCard={id:string;question:string;answer:string};
-type Progress={xp:number;streak:number;lastDay:string|null;quizScore:number;cards:FlashCard[];completedSessions:number};
-const defaults:Progress={xp:0,streak:0,lastDay:null,quizScore:0,completedSessions:0,cards:[{id:'demo-1',question:'What does “reliable” mean?',answer:'يمكن الاعتماد عليه'},{id:'demo-2',question:'What is the opposite of “ancient”?',answer:'Modern — حديث'},{id:'demo-3',question:'Complete: She is interested ___ science.',answer:'in'}]};
+type Progress={xp:number;streak:number;lastDay:string|null;quizScore:number;quizLastDay:string|null;cards:FlashCard[];completedSessions:number};
+const defaults:Progress={xp:0,streak:0,lastDay:null,quizScore:0,quizLastDay:null,completedSessions:0,cards:[{id:'demo-1',question:'What does “reliable” mean?',answer:'يمكن الاعتماد عليه'},{id:'demo-2',question:'What is the opposite of “ancient”?',answer:'Modern — حديث'},{id:'demo-3',question:'Complete: She is interested ___ science.',answer:'in'}]};
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const dayBefore=(v:string)=>{const d=new Date(v+'T12:00:00');d.setDate(d.getDate()-1);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 export default function AcademyStudyMotivation({studentId,supabase}:{studentId:string;supabase:SupabaseClient}){
@@ -15,8 +15,8 @@ export default function AcademyStudyMotivation({studentId,supabase}:{studentId:s
  useEffect(()=>{if(!running)return;timerRef.current=window.setInterval(()=>setSeconds(v=>{if(v<=1){setRunning(false);setData(d=>({...d,xp:d.xp+10,completedSessions:d.completedSessions+1}));setStatus('انتهت جلسة التركيز! أضفنا 10 XP. خذ استراحة قصيرة.');return 1500}return v-1}),1000);return()=>{if(timerRef.current!==null)window.clearInterval(timerRef.current)}},[running]);
  const level=Math.floor(data.xp/100)+1,inside=data.xp%100,card=data.cards[cardIndex];
  const clock=useMemo(()=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'),[seconds]);
- function recordStudy(){const t=today();setData(d=>({...d,streak:d.lastDay===t?d.streak:d.lastDay===dayBefore(t)?d.streak+1:1,lastDay:t,xp:d.xp+10}));setStatus('سجلنا يوم مذاكرة جديدًا وأضفنا 10 XP.')}
- function answer(correct:boolean){if(answered)return;setAnswered(true);if(correct){setQuizScore(v=>v+1);setData(d=>({...d,quizScore:d.quizScore+1,xp:d.xp+20}));setStatus('إجابة صحيحة! +20 XP.')}else setStatus('الإجابة الصحيحة هي Mars — المريخ. راجع المعلومة وجرب تاني.')}
+ function recordStudy(){const t=today();setData(d=>{if(d.lastDay===t){setStatus('تم تسجيل مذاكرة اليوم بالفعل؛ حافظ على استمراريتك غدًا.');return d}return {...d,streak:d.lastDay===dayBefore(t)?d.streak+1:1,lastDay:t,xp:d.xp+10}});}
+ function answer(correct:boolean){if(answered)return;setAnswered(true);if(correct){setQuizScore(v=>v+1);setData(d=>d.quizLastDay===today()?{...d,quizScore:d.quizScore+1}:{...d,quizScore:d.quizScore+1,quizLastDay:today(),xp:d.xp+20});setStatus(data.quizLastDay===today()?'إجابة صحيحة! نقاط الاختبار اليومية تم احتسابها بالفعل.':'إجابة صحيحة! +20 XP.')}else setStatus('الإجابة الصحيحة هي Mars — المريخ. راجع المعلومة وجرب تاني.')}
  function resetTimer(){setRunning(false);setSeconds(1500)}
  if(!loaded)return <section className="study-motivation"><p>جارٍ تحميل تقدمك...</p></section>;
  return <section className="study-motivation" dir="rtl">
