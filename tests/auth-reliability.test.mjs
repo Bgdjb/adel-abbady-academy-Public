@@ -46,15 +46,32 @@ test('student signup uses a server-side password-only flow without phone-provide
   assert.doesNotMatch(app, /signUp\(\{phone:normalizedPhone/);
 });
 
-test('student signup always creates a student account and stores the selected profile details', () => {
-  assert.match(signupFunction, /requested_role:\s*"student"/);
+test('student signup keeps student-only academic fields and submits an explicit role', () => {
+  assert.match(signupFunction, /requested_role:\s*requestedRole/);
+  assert.match(app, /requestedRole==='student'\?studentGrade:null/);
+  assert.match(app, /requestedRole==='student'\?genderChoice:null/);
   assert.match(app, /academic_track/);
   assert.match(app, /genderChoice/);
   assert.match(app, /studentGrade/);
-  assert.match(app, /كل حساب جديد يبدأ بصلاحيات طالب فقط/);
+  assert.match(app, /رقم ولي الأمر/);
   assert.doesNotMatch(app, /حساب متعلّم مجاني — لأي شخص/);
-  assert.doesNotMatch(app, /<option value="teacher">/);
-  assert.doesNotMatch(app, /<option value="parent">/);
+});
+
+test('teacher and parent signup requests stay pending until administrator approval', () => {
+  assert.match(app, /value:'teacher',label:'مدرس'/);
+  assert.match(app, /value:'parent',label:'ولي أمر'/);
+  assert.match(signupFunction, /requestedRole !== "student"/);
+  assert.match(signupFunction, /pending: true/);
+  assert.match(app, /profile\.requested_role==='teacher'\|\|profile\.requested_role==='parent'/);
+  assert.match(app, /teacher\.\'+digits\+'@teachers\.adelabbady\.invalid/);
+  assert.match(app, /parent\.\'+digits\+'@parents\.adelabbady\.invalid/);
+});
+
+test('new non-student accounts require eight-character passwords and a validated Egyptian mobile', () => {
+  assert.match(signupFunction, /password\.length < 8/);
+  assert.match(signupFunction, /normalizeEgyptianMobile/);
+  assert.match(signupFunction, /requested_role: requestedRole/);
+  assert.match(app, /minLength=\{mode==='signup'\?8:6\}/);
 });
 
 test('student signup offers conditional Egyptian secondary school tracks', () => {
@@ -106,4 +123,18 @@ test('parent invite UI selects an explicitly permitted student for staff account
   assert.match(invite, /p_student_id:targetStudentId/);
   assert.match(invite, /disabled=\{busy\|\|\(canCreateForStudents&&!selectedStudentId\)\}/);
   assert.doesNotMatch(invite, /p_student_id:profile\.academy_role==='student'\?profile\.id:null/);
+});
+
+test('new teacher and parent auth profiles are pending by default while students remain active', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261216134500_require_admin_review_for_parent_and_teacher_signup.sql', import.meta.url), 'utf8');
+  assert.match(migration, /requested in \('teacher','parent'\) then 'pending'/);
+  assert.match(migration, /requested = 'parent' then 'parent' else 'student'/);
+  assert.match(migration, /revoke all on function private\.create_academy_profile_for_auth_user\(\)/);
+});
+
+test('login role selector maps phone numbers to the matching internal account alias', () => {
+  assert.match(app, /value=\{requestedRole\} onChange=\{e=>setRequestedRole/);
+  assert.match(app, /teacher\.\'+digits\+'@teachers\.adelabbady\.invalid/);
+  assert.match(app, /parent\.\'+digits\+'@parents\.adelabbady\.invalid/);
+  assert.match(app, /student\.\'+digits\+'@students\.adelabbady\.invalid/);
 });
