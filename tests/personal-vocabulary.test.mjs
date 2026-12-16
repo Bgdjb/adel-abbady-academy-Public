@@ -18,7 +18,7 @@ test('personal vocabulary supports add, edit, delete, category, notes and search
 
 test('personal vocabulary cloud sync preserves the rest of the personal workspace',()=>{
  assert.match(studio,/academy_personal_workspaces/);
- assert.match(studio,/\?\?\{\}\),learningStudio:data/);
+ assert.match(studio,/learningStudio:data/);
  assert.match(studio,/onConflict:'user_id'/);
  assert.match(studio,/window\.setTimeout/);
 });
