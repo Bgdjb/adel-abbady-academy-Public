@@ -42,6 +42,16 @@
       "name": "الكورسات",
       "short_name": "الكورسات",
       "url": "/adel-abbady-academy-Public/?tab=courses"
+    },
+    {
+      "name": "مهامي اليومية والصلوات",
+      "short_name": "مهامي",
+      "url": "/adel-abbady-academy-Public/?tab=daily-life"
+    },
+    {
+      "name": "الجوائز والإنجازات",
+      "short_name": "إنجازاتي",
+      "url": "/adel-abbady-academy-Public/?tab=achievements"
     }
   ],
   "share_target": {
