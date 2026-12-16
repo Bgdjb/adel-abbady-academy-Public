@@ -3194,3 +3194,18 @@ img,video,canvas,svg{max-width:100%}
 .public-brain-points{justify-content:center}
 .public-brain-note{max-width:620px;margin-inline:auto!important}
 @media(max-width:560px){.public-brain-intro{width:calc(100% - 20px);margin:12px auto 8px;padding:12px;border-radius:17px;gap:4px}.public-brain-visual{min-height:150px}.public-brain-visual img{width:min(100%,300px);max-height:190px}.public-brain-copy h1{font-size:clamp(18px,5vw,23px)}.public-brain-points{gap:6px}.public-brain-points span{font-size:10px;padding:6px 8px}}
+
+
+/* Critical navigation layering fix: keep the sidebar above its page scrim */
+@media(max-width:900px){
+  .sidebar,
+  .sidebar.open{z-index:85!important;pointer-events:auto!important}
+  .sidebar-scrim{z-index:40!important;pointer-events:auto!important}
+  .side-edge-toggle{z-index:90!important;pointer-events:auto!important}
+  .sidebar .nav-search,
+  .sidebar .nav-master-toggle,
+  .sidebar .superman-cape-toggle,
+  .sidebar .nav-group-toggle,
+  .sidebar .nav-item,
+  .sidebar .mobile-close{position:relative;z-index:86;pointer-events:auto}
+}
