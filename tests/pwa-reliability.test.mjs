@@ -53,6 +53,11 @@ test('each release rotates the PWA shell cache and removes older academy caches'
 
 const academyQr = await readFile(new URL('../src/components/AcademyQR.tsx', import.meta.url), 'utf8');
 
+
+test('QR wordmark overlay is positioned relative to the QR image, not the dialog', () => {
+  assert.match(await readFile(new URL('../src/styles.css', import.meta.url), 'utf8'), /\.academy-qr-image\{position:relative/);
+});
+
 test('offline QR is embedded locally and branded with the Arabic academy name', () => {
   assert.match(academyQr, /data:image\/png;base64,/);
   assert.match(academyQr, /العبادي/);
