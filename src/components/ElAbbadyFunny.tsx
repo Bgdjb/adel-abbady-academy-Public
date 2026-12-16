@@ -54,7 +54,7 @@ export default function ElAbbadyFunny({profile,supabase}:Props){
   <div className="funny-ironman-stage" aria-label="Iron Man sitting beside the games area"><img src={import.meta.env.BASE_URL+'heroes/ironman-hero.svg'} alt="Iron Man" loading="lazy"/><div><b>IRON MAN</b><small>حارس منطقة الألعاب</small><span>اختار لعبة وابدأ التحدّي!</span></div></div>
   {syncError&&<p className="muted" role="status">{syncError}</p>}
   <div style={{position:'relative'}}>
-   <iframe key={profile.id} ref={frame} title="El ABBADY FUNNY" src="/adel-abbady-academy-Public/funny/index.html" loading="eager" onLoad={()=>setFrameReady(true)} style={{width:'100%',height:frameHeight,minHeight:900,border:'1px solid var(--line,#dce7ec)',borderRadius:18,background:'#f3f7f8',display:'block'}} />
+   <iframe key={profile.id} ref={frame} title="El ABBADY FUNNY" src={new URL('funny/index.html',new URL(import.meta.env.BASE_URL,window.location.origin)).toString()} loading="eager" onLoad={()=>setFrameReady(true)} style={{width:'100%',height:frameHeight,minHeight:900,border:'1px solid var(--line,#dce7ec)',borderRadius:18,background:'#f3f7f8',display:'block'}} />
    {(!loaded||!restored)&&<div role="status" style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'var(--surface,#f4f7fb)',border:'1px solid var(--line,#dce7ec)',borderRadius:18,zIndex:2}}><div style={{textAlign:'center',padding:20}}><span>{loaded?'جارٍ تجهيز بيانات حسابك...':'جارٍ تحميل تقدم حسابك بأمان...'}</span>{syncError&&<button className="ws-action" onClick={()=>void load()}><RefreshCw size={15}/> إعادة المحاولة</button>}</div></div>}
   </div>
  </section>;
