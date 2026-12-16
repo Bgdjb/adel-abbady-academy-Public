@@ -2849,3 +2849,14 @@ footer{border-top:1px solid var(--ea-line);color:#78869a}
 
 .brand-mark img.spider-drop-art{width:39px!important;height:48px!important;max-width:none!important;object-fit:contain!important;border-radius:0!important;position:absolute!important;z-index:8!important;right:-5px!important;top:-16px!important;background:transparent!important;padding:0!important;margin:0!important}
 @media(max-width:700px){.brand-mark img.spider-drop-art{width:34px!important;height:42px!important}}
+
+/* Gold signature also carries through the public welcome and sign-in screens */
+.public-nav{border-bottom:2px solid #d8b45c22}
+.public-links a{transition:color .2s}
+.public-links a:hover,.public-hero h1 em{color:#b78a32!important}
+.public-points span{background:#fff5d9!important;color:#85601e!important;border:1px solid #ead39b}
+.public-art{background:radial-gradient(circle at 70% 25%,#725a2d,#1c3558 45%,#101d36 100%)!important;border:1px solid #d8b45c66}
+.public-orbit{border-color:#d8b45c88!important;color:#f1d88c!important}
+.auth-brand{background:linear-gradient(145deg,#101d36,#1d3558 72%,#6f5527)!important}
+.auth-brand>span{color:#f1d88c!important}
+.auth-form .eyebrow{color:#9b7429!important}
