@@ -12,6 +12,6 @@ test('motivation tools include XP, levels, streak, flashcards, quiz and Pomodoro
  for(const token of ['xp:d.xp+10','Math.floor(data.xp/100)+1','streak','study-flashcard','quizScore','setInterval','1500']) assert.ok(source.includes(token),token);
 });
 test('daily study and quiz XP cannot be repeatedly farmed on the same day',()=>{
- assert.match(source,/d\.lastDay===t/);
+ assert.match(source,/data\.lastDay===t/);
  assert.match(source,/d\.quizLastDay===today\(\)/);
 });
