@@ -171,3 +171,21 @@
 3. يضبط مالك المشروع مزود SMTP/SMS/WhatsApp وأسرار AI/OCR/الصوت بنفسه في لوحات الخدمات؛ لا تُرسل المفاتيح السرية داخل المحادثة أو ملفات Git.
 4. مراجعة إعداد Leaked Password Protection وخطة النسخ الاحتياطي والاستعادة.
 5. تنفيذ اختبارات حمل وقياس التخزين/النقل قبل ادعاء دعم 10,000 طالب أو 100GB.
+
+## 13. إصلاح علامة الأكاديمية واختبارات CI — 17 ديسمبر 2026
+
+### ما تم إصلاحه
+- **صور الهوية كانت تالفة فعلًا**: ملفات `public/academy-brand.svg` و`public/academy-icon.svg` و`public/favicon.svg` كانت تحتوي على صورة WebP مقطوعة داخل data URI (7,071 حرف base64 تتحول إلى 5,303 بايت بينما ترويسة RIFF تطلب 7,768 بايت)، لذلك الرسم لم يكن يظهر في المتصفح. كما أن `public/favicon-96.png` كان تالفًا من أول استيراد (قائمة chunks تتوقف قبل نهاية الملف).
+- أُعيد بناء الرسم من المصدر الأصلي: الكأس الذهبي مع النجمة + الكتب + العقل + شاشة الجهاز، بعد إصلاح الجزء السفلي الأيمن المشوّه في النسخة المستخرجة. الملفات الجديدة كلها سليمة ومُتحقق منها برمجيًا:
+  - `public/academy-brand.png` / `academy-brand.svg` (768×768) — صورة الهبوط الرئيسية.
+  - `public/academy-icon.png` (512×512) و`academy-icon-192.png` (192×192) و`academy-icon.svg`.
+  - `public/favicon.svg` و`favicon-96.png` و`favicon-32.png` و`apple-touch-icon.png` (180×180).
+- `index.html` و`public/manifest.webmanifest` و`public/sw.js` أصبحوا يشيرون إلى الملفات السليمة، مع رفع رقم إصدار كاش الـ PWA من `adel-academy-shell-v24` إلى `adel-academy-shell-v25` حتى يستبدل المتصفح الملفات القديمة التالفة.
+- استرجاع جملة الزائر التي يتطلبها `tests/auth-reliability.test.mjs` في `src/App.tsx`: «تقدر تبدأ التعلّم والتدريب المتاح مباشرةً، بدون حساب» داخل `public-guest-note`، فعادت الاختبارات المحلية إلى النجاح.
+- إضافة `tests/brand-artwork.test.mjs`: يتحقق من أن الـ base64 داخل رسومات SVG مكتمل ومُبطَّن بشكل صحيح، وأن ملفات PNG سليمة فعلًا (وجود IDAT وIEND)، وأن `index.html` وmanifest والـ service worker لا يشيرون إلى ملفات غير موجودة.
+
+### الحالة
+- `npm test`: 69 اختبارًا، كلها ناجحة محليًا.
+- `npm run build`: ناجح (1692 module).
+- `npm audit --audit-level=high`: 0 ثغرات.
+- متبقٍ للمالك خارج الكود: مدخلات Supabase (Leaked Password Protection، المحتوى الدراسي، مزودو WhatsApp/SMS/AI)، واختبار المتصفح اليدوي — كما هو موضح في القسم 12.
